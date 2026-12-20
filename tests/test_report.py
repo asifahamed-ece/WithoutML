@@ -443,6 +443,25 @@ def test_synthetic_report_is_banner_wrapped(tmp_path: Path) -> None:
     assert "corpus: **synthetic**" in head
 
 
+def test_public_report_states_the_leakage_exclusion(tmp_path: Path) -> None:
+    manifest = _manifest_with(
+        tmp_path,
+        "public.jsonl",
+        [
+            {"item_id": "s1", "source_id": "public_siren_0000", "split": "test",
+             "mode": "clip", "label": 1, "siren_type": "public", "duration_s": 3.0},
+            {"item_id": "n1", "source_id": "public_noise_0000", "split": "test",
+             "mode": "clip", "label": 0, "noise_type": "public", "duration_s": 3.0},
+        ],
+    )
+    markdown = render_markdown(
+        _summaries(tmp_path), split="test", manifest_path=manifest, provenance="public"
+    )
+    assert "1 siren + 1 road-noise source recordings" in markdown
+    assert "training manifest" in markdown
+    assert "excluded before splitting" in markdown
+
+
 def test_public_report_has_no_banner(tmp_path: Path) -> None:
     manifest = _manifest_with(
         tmp_path,

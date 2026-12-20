@@ -521,6 +521,60 @@ def _by_name(summaries: Sequence[DetectorSummary], name: str) -> DetectorSummary
     return next((s for s in summaries if s.name == name), None)
 
 
+def _public_corpus_note(
+    manifest_path: str | Path | None,
+    provenance: str,
+    *,
+    stream_s: float | None = None,
+) -> list[str]:
+    """State where public audio came from and that training files were excluded.
+
+    ``corpus/README.md`` requires the leakage exclusion to be visible; a
+    reader must be able to tell the CNN was not scored on the recordings
+    its own training manifest lists.
+    """
+    if provenance not in ("public", "mixed") or manifest_path is None:
+        return []
+    path = Path(manifest_path)
+    if not path.is_file():
+        return []
+    rows = [
+        r
+        for r in load_manifest(path)
+        if "public" in (r.get("siren_type"), r.get("noise_type"))
+    ]
+    if not rows:
+        return []
+    siren_sources = {
+        str(r.get("source_id") or r.get("item_id"))
+        for r in rows
+        if int(r.get("label", 0)) == 1
+    }
+    noise_sources = {
+        str(r.get("source_id") or r.get("item_id"))
+        for r in rows
+        if int(r.get("label", 0)) == 0
+    }
+    length = _duration_label(stream_s)
+    stream_text = (
+        f"{length} s streams mix a real siren over a road-noise bed drawn from "
+        "the same split; a siren shorter than the post-onset window is looped "
+        "with a 10 ms crossfaded seam"
+        if length
+        else "streams mix a real siren over a road-noise bed from the same split"
+    )
+    return [
+        f"- Public audio: {len(siren_sources)} siren + {len(noise_sources)} "
+        "road-noise source recordings from the Sci Data 2022 release "
+        "(16 kHz mono), split by source. Every recording whose filename "
+        "appears in the upstream CNN's training manifest "
+        "(`datasets/manifest.csv`, pinned commit) was excluded before "
+        "splitting (`src/withoutml/leakage.py`), so neither path is scored "
+        "on the other's training audio.",
+        f"- Streams: {stream_text}.",
+    ]
+
+
 def _provenance_banner(provenance: str) -> list[str]:
     """Refuse to let synthetic numbers masquerade as benchmark evidence."""
     if provenance == "public":
@@ -588,6 +642,9 @@ def render_markdown(
         "",
         f"- Manifest: `{manifest_label}` (corpus: **{provenance}**)",
         "- Items scored: " + ", ".join(f"{k}={v}" for k, v in n_items.items()),
+    ]
+    lines += _public_corpus_note(manifest_path, provenance, stream_s=stream_s)
+    lines += [
         "- DSP thresholds tuned on the dev split only, then frozen in "
         "`configs/dsp_params.json`; the test split is evaluated once.",
         "",
