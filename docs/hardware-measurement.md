@@ -65,4 +65,4 @@ measurement is a distinct experiment and must not be mixed into the
 
 ---
 
-**Current status: speed test measured on 2026-12-20; live audio and power not measured.**
+**Current status: speed test and a short live check done on 2026-12-20; power not measured.**

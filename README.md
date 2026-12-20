@@ -27,7 +27,8 @@ RescuePulse: <https://github.com/asifahamed-ece/RescuePulse> (pinned in
   edgehax_esp32s3_pro_ml|_dsp -d firmware`).
 - **Results:** [`docs/results.md`](docs/results.md), from a held-out test on a
   PC and speed tests on a real ESP32-S3.
-- **Not done:** live microphone tests and power measurement.
+- **Live check:** both builds detect phone-played sirens through the microphones.
+- **Not done:** tests with real ambulances on a road, and power measurement.
 
 ## Measured results
 

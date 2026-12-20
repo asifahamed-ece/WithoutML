@@ -96,9 +96,29 @@ because upstream's FFT buffer is not aligned for the S3's SIMD instructions.
 Upstream RescuePulse has the same source line, so its builds may be affected,
 depending on where the linker places the buffer.
 
+## Live microphone check
+
+One informal session on 2026-12-20: a phone played the clips near the two
+INMP441 microphones, 120 s per recording, first with ML and then with DSP.
+
+| | ML | DSP |
+|---|---|---|
+| Siren recording: decisions that said siren | 16 of 18 | 52 of 93 |
+| Siren recording: 10 s periods with a detection | 10 of 12 | 12 of 12 |
+| First detection after listening began | 6.5 s | 4.2 s |
+| Horn and road noise: decisions that said siren | 0 of 23 | 6 of 106 |
+| Mean time per block, live audio | 330 ms | 131 ms |
+
+ML decides once per four blocks and DSP once per block, so the decision counts
+cannot be compared directly. First-detection times include the delay in
+pressing play. Playback was by hand, so the two runs were not identical; sirens
+were quiet, with typical levels close to the 0.02 RMS gate. The road noise was
+<https://youtu.be/9wbA9FVtWF4>, after a few short horn clips. This shows that
+both builds work end to end; it is too small to estimate accuracy.
+
 ## Not measured yet
 
-Live detection through the INMP441 microphones, and power use.
+Real ambulances on a road, and power use.
 
 ## Reproduce
 
