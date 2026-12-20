@@ -319,7 +319,16 @@ def test_render_markdown_explains_the_vote_window(tmp_path: Path) -> None:
 
 
 def test_render_markdown_verdict_follows_the_numbers(tmp_path: Path) -> None:
-    markdown = render_markdown(_summaries(tmp_path), split="test")
+    manifest, raw = _fixture(tmp_path)
+    summaries = [
+        load_summary(raw / "ml_test_default.csv", "test", "ml", manifest,
+                     operating_point="default", label="INT8 CNN (system vote)"),
+        load_summary(raw / "ml_test_raw.csv", "test", "ml-raw", manifest,
+                     operating_point="raw", label="INT8 CNN (raw block)"),
+        load_summary(raw / "dsp_test_default.csv", "test", "dsp", manifest,
+                     operating_point="default", label="Hand-written DSP"),
+    ]
+    markdown = render_markdown(summaries, split="test", manifest_path=manifest)
     verdict = markdown.split("## Where ML wins / where DSP wins")[1]
 
     # Fixture: DSP leads both clip (0.667 vs 1.0 precision aside) and stream F1,
@@ -373,6 +382,23 @@ def test_report_without_ml_raw_still_renders(tmp_path: Path) -> None:
     markdown = render_markdown(summaries, split="test", manifest_path=manifest)
     assert "3 s clips (ML raw block vs DSP)" not in markdown
     assert "12 s streams" in markdown
+
+
+def test_render_markdown_stream_length_follows_the_manifest(tmp_path: Path) -> None:
+    """Public corpus streams are 8 s; prose must not hard-code 12 s."""
+    summaries = _summaries(tmp_path)
+    manifest = tmp_path / "manifest.jsonl"
+    rows = [json.loads(line) for line in manifest.read_text().splitlines() if line.strip()]
+    for row in rows:
+        if row["mode"] in ("stream", "noise_stream"):
+            row["duration_s"] = 8.0
+    manifest.write_text(
+        "\n".join(json.dumps(r) for r in rows) + "\n", encoding="utf-8"
+    )
+    markdown = render_markdown(summaries, split="test", manifest_path=manifest)
+    assert "8 s streams" in markdown
+    assert "12 s streams" not in markdown
+    assert "`stream` = 8 s streams" in markdown
 
 
 # ---------------------------------------------------------------------------

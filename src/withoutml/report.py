@@ -70,11 +70,61 @@ DEFAULT_VARIANTS: tuple[tuple[str, str], ...] = (
     ("dsp", "Hand-written DSP"),
 )
 
-MODE_LABELS = {
-    "clip": "3 s clip",
-    "stream": "12 s stream",
-    "noise_stream": "noise-only stream",
-}
+def _duration_label(duration_s: float | None) -> str:
+    """Format a stream length for prose, e.g. ``12`` or ``8``."""
+    if duration_s is None:
+        return ""
+    if float(duration_s).is_integer():
+        return str(int(duration_s))
+    return f"{duration_s:g}"
+
+
+def mode_labels(stream_duration_s: float | None = None) -> dict[str, str]:
+    """Human labels per evaluation mode, with the measured stream length.
+
+    The synthetic corpus streams are 12 s and the public corpus streams are
+    8 s (real recordings are too short for 12 s streams once the upstream
+    CNN's training files are excluded), so the prose must not hard-code a
+    length that the manifest does not contain.
+    """
+    length = _duration_label(stream_duration_s)
+    stream = f"{length} s stream" if length else "stream"
+    return {
+        "clip": "3 s clip",
+        "stream": stream,
+        "noise_stream": "noise-only stream",
+    }
+
+
+def _stream_duration(
+    summaries: Sequence["DetectorSummary"],
+    manifest_path: str | Path | None,
+) -> float | None:
+    """Stream length from the manifest, falling back to the result rows.
+
+    The rows do not carry duration, so the manifest is the source of truth;
+    when it is absent (unit-test fixtures) the caller gets ``None`` and the
+    prose says "stream" without inventing a length.
+    """
+    if manifest_path is not None:
+        path = Path(manifest_path)
+        if path.is_file():
+            durations = {
+                float(rec["duration_s"])
+                for rec in load_manifest(path)
+                if rec.get("mode") in ("stream", "noise_stream")
+                and rec.get("duration_s") is not None
+            }
+            if len(durations) == 1:
+                return durations.pop()
+    lengths = {
+        float(r["duration_s"])
+        for s in summaries
+        for r in s.rows
+        if r.get("mode") in ("stream", "noise_stream")
+        and r.get("duration_s") not in (None, "")
+    }
+    return lengths.pop() if len(lengths) == 1 else None
 
 
 # ---------------------------------------------------------------------------
@@ -527,6 +577,9 @@ def render_markdown(
         "# ML vs non-ML siren detection on ESP32-S3",
         "",
     ]
+    stream_s = _stream_duration(summaries, manifest_path)
+    labels = mode_labels(stream_s)
+
     lines += _provenance_banner(provenance)
     lines += [
         "Comparison of RescuePulse's INT8 CNN siren classifier and a "
@@ -558,9 +611,9 @@ def render_markdown(
         "",
         _md_table(quality_table(summaries)),
         "",
-        "`clip` = isolated 3 s recordings; `stream` = 12 s recordings with a "
-        "siren onset at a randomised phase. Compare like with like: the "
-        "`clip` columns are ML-raw vs DSP, the `stream` columns are "
+        f"`clip` = isolated 3 s recordings; `stream` = {labels['stream']}s "
+        "with a siren onset at a randomised phase. Compare like with like: "
+        "the `clip` columns are ML-raw vs DSP, the `stream` columns are "
         "ML-system vs DSP.",
         "",
         "## False alarms and latency",
@@ -596,7 +649,7 @@ def render_markdown(
     ]
 
     lines += _device_section(device_metrics)
-    lines += _verdict(ml_system, ml_raw, dsp)
+    lines += _verdict(ml_system, ml_raw, dsp, stream_label=labels["stream"])
     lines += _reproduce()
     return "\n".join(lines)
 
@@ -657,6 +710,8 @@ def _verdict(
     ml_system: DetectorSummary | None,
     ml_raw: DetectorSummary | None,
     dsp: DetectorSummary | None,
+    *,
+    stream_label: str = "stream",
 ) -> list[str]:
     """Bullet points that follow only from the measured numbers."""
     lines = ["## Where ML wins / where DSP wins", ""]
@@ -688,11 +743,11 @@ def _verdict(
         if ml_f1 is not None and dsp_f1 is not None:
             better = "DSP" if dsp_f1 > ml_f1 else "ML" if ml_f1 > dsp_f1 else "neither"
             if better == "neither":
-                bullets.append(f"- 12 s streams: F1 is identical at {ml_f1:.3f}.")
+                bullets.append(f"- {stream_label}s: F1 is identical at {ml_f1:.3f}.")
             else:
                 winner, loser = (dsp_f1, ml_f1) if better == "DSP" else (ml_f1, dsp_f1)
                 bullets.append(
-                    f"- 12 s streams (ML system vs DSP): {better} leads on F1, "
+                    f"- {stream_label}s (ML system vs DSP): {better} leads on F1, "
                     f"{winner:.3f} vs {loser:.3f}."
                 )
 
