@@ -61,7 +61,13 @@ MISSING_FILE = "/tmp/this_file_does_not_exist_log_12345.txt"
 # Helper: capture CLI result
 # ---------------------------------------------------------------------------
 
-def _cli(log_path: str | None = None, *, stdout: bool = False, strict: bool = False) -> subprocess.CompletedProcess:
+def _cli(
+    log_path: str | None = None,
+    *,
+    stdout: bool = False,
+    strict: bool = False,
+    out: str | None = None,
+) -> subprocess.CompletedProcess:
     args = ["python", "-m", "scripts.parse_device_metrics"]
     if log_path:
         args.append(log_path)
@@ -69,7 +75,10 @@ def _cli(log_path: str | None = None, *, stdout: bool = False, strict: bool = Fa
         args.append("--stdout")
     if strict:
         args.append("--strict")
-    return subprocess.run(args, capture_output=True, text=True)
+    # Never write to the default --out: that is the real device_metrics.json.
+    with tempfile.TemporaryDirectory() as tmp:
+        out = os.path.join(tmp, "metrics.json") if out is None else out
+        return subprocess.run([*args, "--out", out], capture_output=True, text=True)
 
 
 # ---------------------------------------------------------------------------
@@ -284,24 +293,14 @@ def test_cli_smoke_stdout():
     os.unlink(f.name)
 
 
-def test_cli_smoke_file():
-    """CLI smoke test writing to --out file."""
-    with tempfile.NamedTemporaryFile(mode="w", suffix=".txt", delete=False) as f:
-        f.write(TWO_ENV_LOG)
-        f.flush()
-        outpath = f.name + ".json"
-    r = _cli(log_path=f.name, stdout=False)
-    # The --out default is "results/device_metrics.json", not the temp file path
-    # So it would use the default. Let me just test with --stdout instead.
-    os.unlink(f.name)
-    # Actually let me just test properly
-    with tempfile.NamedTemporaryFile(mode="w", suffix=".txt", delete=False) as f:
-        f.write(TWO_ENV_LOG)
-        f.flush()
-        r = _cli(log_path=f.name, stdout=True)
-        assert r.returncode == 0
-        parsed = json.loads(r.stdout)
-        assert parsed["status"] == "ok"
+def test_cli_smoke_file(tmp_path):
+    """The CLI writes its JSON to the --out file."""
+    log = tmp_path / "log.txt"
+    log.write_text(TWO_ENV_LOG)
+    out = tmp_path / "metrics.json"
+    r = _cli(log_path=str(log), out=str(out))
+    assert r.returncode == 0
+    assert json.loads(out.read_text())["status"] == "ok"
 
 
 def test_cli_strict_pending():
