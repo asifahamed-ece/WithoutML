@@ -13,6 +13,7 @@ dependencies = [
     "soundfile>=0.12",
     "matplotlib>=3.8",
     "tensorflow>=2.13",
+    "pyserial>=3.5",
     "pytest>=8",
 ]
 
