@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+dist/
+build/
+*.egg-info/
+
+# Corpus + generated data (never commit audio/features)
+corpus/raw/
+corpus/processed/
+corpus/manifests/*.jsonl
+!corpus/manifests/.gitkeep
+*.wav
+*.flac
+*.mp3
+*.npy
+*.npz
+
+# Upstream downloaded binaries (checksums + fetch script are committed instead)
+reference/assets/
+
+# Firmware build output
+firmware/.pio/
+firmware/build/
+*.elf
+*.bin
+*.map
+
+# Benchmark outputs are generated; keep tables/plots, ignore scratch
+results/raw/
+*.log
+.tmp/
+.env
+.env.*
