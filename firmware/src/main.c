@@ -18,6 +18,7 @@
 #include "traffic_ctrl.h"
 #ifdef CONFIG_RP_DETECTOR_DSP
 #include "siren_dsp.h"
+#include "siren_vote.h"
 #endif /* CONFIG_RP_DETECTOR_DSP */
 
 #if defined(RP_PARITY_TEST) || defined(RP_PERF)
@@ -403,6 +404,7 @@ static void inference_task_dsp(void *arg)
     static float block_score = 0.0f;
     static float block_f0_hz = 0.0f;
     int frame_idx = 0;
+    siren_vote_t vote = {0};
 
     ESP_LOGI(TAG, "inference_task (DSP) started on core %d", xPortGetCoreID());
 
@@ -452,6 +454,7 @@ static void inference_task_dsp(void *arg)
         /* ---- 2. Quiet blocks: reset the detector and show idle ---- */
         if (max_rms < RMS_THRESHOLD) {
             siren_dsp_reset();
+            siren_vote_reset(&vote);
             display_st7735s_show_idle(rms_l, rms_r);
             vTaskDelay(pdMS_TO_TICKS(1));
             continue;
@@ -477,10 +480,17 @@ static void inference_task_dsp(void *arg)
         rp_perf_record("block", s_perf_idx++, (int)(t1 - t0), max_rms, block_score, siren);
 #endif
 
-        if (siren) {
-            ESP_LOGW(TAG, "SIREN DETECTED (DSP) [%s] score=%.2f f0=%.0fHz "
+        /* ---- 5. Same 3-of-4 vote as the ML path ---- */
+        if (!siren_vote_add(&vote, siren)) {
+            vTaskDelay(pdMS_TO_TICKS(1));
+            continue;
+        }
+
+        if (vote.siren) {
+            ESP_LOGW(TAG, "SIREN DETECTED (DSP) [%s] [%d/%d] score=%.2f f0=%.0fHz "
                      "lag=%d maxpcm=%d block_us=%lld",
-                     doa_to_string(doa_dir), (double)block_score,
+                     doa_to_string(doa_dir), vote.last_votes, SIREN_VOTE_WINDOWS,
+                     (double)block_score,
                      (double)block_f0_hz, lag, active_max_pcm,
                      (long long)(t1 - t0));
             display_st7735s_show_siren((ui_direction_t)doa_dir, block_score,
@@ -493,9 +503,9 @@ static void inference_task_dsp(void *arg)
             };
             xQueueSend(g_traffic_queue, &msg, 0);
         } else {
-            ESP_LOGI(TAG, "Background Noise (DSP) score=%.2f f0=%.0fHz "
+            ESP_LOGI(TAG, "Background Noise (DSP) [%d/%d] score=%.2f f0=%.0fHz "
                      "[RMS L:%.3f R:%.3f] block_us=%lld",
-                     (double)block_score, (double)block_f0_hz, rms_l, rms_r,
+                     vote.last_votes, SIREN_VOTE_WINDOWS, (double)block_score, (double)block_f0_hz, rms_l, rms_r,
                      (long long)(t1 - t0));
             display_st7735s_show_noise(block_score, rms_l, rms_r);
 

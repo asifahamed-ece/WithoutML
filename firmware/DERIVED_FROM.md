@@ -32,6 +32,7 @@
    - src/mfcc.c       (16-byte align the FFT buffer; upstream's is unaligned, which breaks MFCC parity on the S3)
    - firmware/src/siren_dsp.h  (new DSP header)
    - firmware/src/siren_dsp.c  (new DSP source)
+   - firmware/src/siren_vote.h  (new, DSP block vote)
    - scripts/gen_dsp_params_header.py  (new)
    - tests/test_dsp_param_header.py  (new)
    - tests/test_firmware_selector.py  (new)

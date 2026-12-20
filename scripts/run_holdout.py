@@ -39,7 +39,7 @@ PRIMARY_LEVEL = 0.1
 SNRS_DB = (20.0, 10.0, 0.0)
 HORN_SNR_DB = 10.0
 SEED = 20261220
-DETECTORS = ("ml", "dsp")
+DETECTORS = ("ml", "dsp-vote", "ml-raw", "dsp")
 
 _ML = None
 _CFG = None
@@ -126,9 +126,12 @@ def run_job(job: dict) -> list[dict]:
     rows = []
     for level in LEVELS:
         pcm = h.to_pcm(stream, level)
+        dsp = h.dsp_block_decisions(pcm, _CFG)
         for name, decisions in (
             ("ml", h.ml_block_decisions(pcm, _ML)),
-            ("dsp", h.dsp_block_decisions(pcm, _CFG)),
+            ("dsp-vote", h.vote(dsp, h.loud_blocks(pcm))),
+            ("ml-raw", h.ml_raw_block_decisions(pcm, _ML)),
+            ("dsp", dsp),
         ):
             rows.append({
                 "detector": name, "category": job["category"], "id": job["id"],
@@ -158,8 +161,8 @@ def summarise(rows: list[dict]) -> str:
            "Percent of streams, with 95% intervals from resampling source groups.",
            "Streams are 20.8 s; decisions are taken at 1.04 s block ends, as on the device.",
            ""]
-    lines = ["| Measure (level 0.1) | n | groups | ML (4-window vote) | DSP |",
-             "|---|---|---|---|---|"]
+    lines = ["| Measure (level 0.1) | n | groups | ML, vote | DSP, vote "
+             "| ML, no vote | DSP, no vote |", "|---|---|---|---|---|---|---|"]
     base = {"level": PRIMARY_LEVEL}
 
     def add(label: str, test, **want) -> None:

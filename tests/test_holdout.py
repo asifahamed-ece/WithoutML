@@ -93,3 +93,40 @@ def test_confidence_interval_treats_one_recording_as_one_sample() -> None:
     values = np.repeat([0.0, 1.0], 50)
     low, high = grouped_ci(values, np.repeat([0, 1], 50))
     assert (low, high) == (0.0, 1.0)
+
+
+def test_vote_needs_three_of_four_and_restarts_on_quiet() -> None:
+    from withoutml.holdout import vote
+
+    on, loud = [1, 1, 0, 1, 1, 1, 0, 0], [1] * 8
+    assert vote(on, loud).tolist() == [False] * 3 + [True] + [False] * 4
+    # A quiet block throws away the votes collected so far.
+    assert not vote([1, 1, 0, 1, 1], [1, 1, 0, 1, 1]).any()
+
+
+def test_firmware_dsp_vote_matches_host(tmp_path) -> None:
+    import shutil
+    import subprocess
+
+    from withoutml.holdout import vote
+    from withoutml.paths import REPO_ROOT
+
+    if shutil.which("gcc") is None:
+        pytest.skip("gcc not available")
+    rng = np.random.default_rng(0)
+    on, loud = rng.random(400) < 0.7, rng.random(400) < 0.9
+    main_c = tmp_path / "t.c"
+    main_c.write_text(
+        '#include <stdio.h>\n#include "siren_vote.h"\n'
+        "int main(void){siren_vote_t v={0};int on,loud,siren;"
+        'while(scanf("%d %d",&on,&loud)==2){siren=0;'
+        "if(!loud)siren_vote_reset(&v);"
+        "else if(siren_vote_add(&v,on))siren=v.siren;"
+        'printf("%d\\n",siren);}return 0;}\n'
+    )
+    exe = tmp_path / "t"
+    src = REPO_ROOT / "firmware" / "src"
+    subprocess.run(["gcc", "-Wall", "-Werror", f"-I{src}", str(main_c), "-o", str(exe)], check=True)
+    feed = "".join(f"{int(a)} {int(b)}\n" for a, b in zip(on, loud, strict=True))
+    out = subprocess.run([str(exe)], input=feed, capture_output=True, text=True, check=True)
+    assert [x == "1" for x in out.stdout.split()] == vote(on, loud).tolist()
