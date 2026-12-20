@@ -29,6 +29,7 @@
  This tree is derived and must not be edited by hand except the files listed as intentionally modified:
    - src/main.c       (add CONFIG_RP_DETECTOR_ML / CONFIG_RP_DETECTOR_DSP switches)
    - platformio.ini   (add DSP envs and esp_dsp dependency)
+   - src/mfcc.c       (16-byte align the FFT buffer; upstream's is unaligned, which breaks MFCC parity on the S3)
    - firmware/src/siren_dsp.h  (new DSP header)
    - firmware/src/siren_dsp.c  (new DSP source)
    - scripts/gen_dsp_params_header.py  (new)

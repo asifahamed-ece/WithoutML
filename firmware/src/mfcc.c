@@ -11,7 +11,9 @@
 #define N_SAMPLES  ((N_WIN - 1) * HOP + N_FFT)   /* 16640 */
 
 /* All buffers static - no heap allocation after init */
-static float s_fft[2 * N_FFT];        /* 1024 */
+/* 1024 floats. The S3 FFT rounds addresses down to 8 bytes, so an unaligned
+ * buffer gives wrong MFCCs without any error. */
+static float s_fft[2 * N_FFT] __attribute__((aligned(16)));
 static float s_power[N_FFT / 2 + 1];  /* 257  */
 static float s_mel[N_MELS];           /* 40   */
 static float s_db[N_WIN][N_MELS];     /* 64x40 */
