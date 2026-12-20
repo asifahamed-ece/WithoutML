@@ -32,20 +32,23 @@ RescuePulse: <https://github.com/asifahamed-ece/RescuePulse> (pinned in
 
 ## Measured results
 
-| | ML (CNN + 4-window vote) | DSP |
+Both detectors use the same 3-of-4 block vote:
+
+| | ML (CNN) | DSP |
 |---|---|---|
-| Sirens detected within 10 s | 29% | **70%** |
-| Median delay, when detected | 4.6 s | **1.4 s** |
-| Horn streams with a false alarm | **0%** | 32% |
-| Traffic and engine streams with a false alarm | **0%** | 18% |
+| Sirens detected within 10 s | 29% | **53%** |
+| Median delay, when detected | 4.6 s | 4.4 s |
+| Horn streams with a false alarm | **0%** | 11% |
+| Traffic and engine streams with a false alarm | **0%** | 6% |
 | Time to process 1.04 s of audio on the ESP32-S3 | 330 ms | **145 ms** |
 | Load on one core at 160 MHz | 31.7% | **13.9%** |
 | Static RAM, whole firmware | 283.7 KB | **209.1 KB** |
 | Flash, whole firmware | 622 KB | **280 KB** |
 
-ML rarely raises a false alarm but misses most of these sirens. DSP is faster,
-smaller and finds more sirens, but false-alarms too often. Accuracy was scored
-once on recordings used for neither training nor tuning, as far as could be
+Under equal rules DSP finds more of these sirens and costs less, while ML raises
+fewer false alarms. Without the vote, both react in about 1.5 s but false-alarm
+more. Accuracy was scored
+on recordings used for neither training nor tuning, as far as could be
 checked. The sirens are worldwide, not specifically Indian ambulances. See
 [`docs/results.md`](docs/results.md) for intervals, method and limits.
 
