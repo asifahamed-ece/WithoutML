@@ -99,14 +99,15 @@ pio run -e edgehax_esp32s3_pro_dsp -> flash 26.6 % (279 KB), RAM 63.8 % (209 KB)
   weights.
 - **Corpus:** Sci Data 2022 emergency-siren/road-noise dataset (CC0)
   as primary source, with the upstream CNN's training files excluded by
-  filename before splitting; deterministic capped sample of 120 siren +
-  120 road-noise source recordings produces 1,190 rows (833 clips, 238
-  sirens-in-noise streams, 119 noise-only streams; 832 dev / 358 test).
-  Synthetic wail/yelp/hi-lo + noise remains as the offline fallback.
-  Streams are 8 s after resampling (real recordings are shorter than
-  12 s); a siren recording shorter than its stream is looped with a 10 ms
-  crossfaded seam so it fills the post-onset window. Both sides are
-  levelled to a fixed RMS before mixing so the declared SNR is exact.
+  filename before splitting; a deterministic capped sample (120 siren +
+  120 road-noise files, of which 119 + 119 are ≥ 3 s and usable) produces
+  1,190 rows (833 clips, 238 sirens-in-noise streams, 119 noise-only
+  streams; 832 dev / 358 test). Synthetic wail/yelp/hi-lo + noise remains
+  as the offline fallback. Streams are 8 s after resampling (real
+  recordings are shorter than 12 s); a siren recording shorter than its
+  stream is looped with a 10 ms crossfaded seam so it fills the
+  post-onset window. Both sides are levelled to a fixed RMS before mixing
+  so the declared SNR is exact.
 - **Metrics:** precision/recall/F1 per mode and SNR, false alarms/hour,
   onset-to-detection latency distribution, CPU/RAM/flash (+ power if
   hardware is available). Dev/test split by source clip; DSP tuned on
