@@ -50,6 +50,62 @@ python corpus/fetch_public.py --dataset synthetic
 size already matches the API listing, and guards zip extraction against
 path traversal.
 
+### Leakage guard (required before benchmarking)
+
+RescuePulse's pinned `datasets/manifest.csv`
+(`reference/UPSTREAM.md`) is **the manifest its CNN was trained from**:
+`scripts/extract_features.py` reads it and `scripts/train_model.py`
+trains on the features it writes. 730 of the 902 `Road Noises` files and
+50 of the 932 `Emergency Vehicle Sirens` files in the public release
+share an exact filename with a row of that manifest, and every overlap
+agrees with its class label. Scoring the CNN on those recordings would
+be scoring it on its own training data.
+
+`src/withoutml/leakage.py` reads the pinned manifest and the public
+builder drops every file whose basename appears in it — both classes,
+so the comparison stays on identical audio. The guard **fails closed**:
+if the pinned manifest has not been fetched the build stops and tells you
+to run `scripts/fetch_upstream_assets.py`. Upstream ships no audio, only
+filenames, so matching is by basename (content hashing is impossible).
+The build prints how many files were dropped. After exclusion 882 siren
+and 172 road-noise recordings remain (~1.66 h siren, ~0.47 h road noise).
+
+### Public corpus layout
+
+`build_public_corpus()` in `src/withoutml/corpus.py` mirrors the
+synthetic layout so the benchmark, tuner and report run unchanged:
+
+- **Sources:** a deterministic seeded sample capped at
+  `PUBLIC_MAX_SIREN_SOURCES = 120` siren files and
+  `PUBLIC_MAX_NOISE_SOURCES = 120` noise files (~2 minutes to build).
+  The cap exists because dev-only tuning re-scores every dev item at
+  ~2,000 grid points; it still covers every SNR bucket and both onset
+  phases.
+- **Per siren source:** 1 clean 3 s clip; 1 SNR-mixed 3 s clip per SNR in
+  {-5, 0, 5, 10, 15} dB; 2 **8 s** streams (`PUBLIC_STREAM_S`) with the
+  siren entering at 0.26 s and 0.52 s over a real road-noise bed, SNR
+  cycling through the mix list. Both the siren and the bed are levelled
+  to a fixed RMS before mixing so the SNR is set exactly, independent of
+  recording level (real files arrive at median AC RMS 0.17 vs 0.06).
+- **Per noise source:** 1 clean 3 s clip and 1 8 s
+  `noise_stream` (false-alarm rate).
+- **Stream length is 8 s, not 12 s:** after leakage exclusion the median
+  siren recording is 7.2 s and only 56 files reach 12 s. 8 s is still
+  7.7× the ML block and ~2× its 4.16 s vote window. Sirens are taken from
+  sample 0 of their file (measured median leading silence 0.00 s), so the
+  annotated onset is the real one. If the recording is shorter than the
+  post-onset window it is **looped with a 10 ms crossfaded seam** (not
+  zero-padded): padding would make the measured SNR higher than declared
+  and leave the CNN's vote window looking at silence, while a hard loop
+  seam would click. The crossfade keeps the loop click-free and the SNR
+  exact.
+- **Leakage safety:** the dev/test split is per `source_id`; every mixing
+  bed is drawn from noise sources in the **same split** as the siren, so
+  no waveform (siren or bed) crosses the boundary.
+- **Provenance fields:** `siren_type` / `noise_type` are `"public"` (so
+  `detect_provenance()` reports `public`, or `mixed` if synthetic rows
+  are merged in).
+
 ## Synthetic corpus (offline / CI path)
 
 Implemented in `src/withoutml/corpus.py`
@@ -92,9 +148,14 @@ python corpus/build_corpus.py \
 # Additionally process public WAVs found under corpus/raw/sci_data
 # (fetch + --extract first, see above). Files are classified by
 # path/name: siren|ambulance|emergency -> label 1; road|noise -> label 0;
-# others are skipped with a WARN. Each usable file >= 3 s becomes one
-# 3 s 16 kHz mono clip, split by source like the synthetic items.
+# others are skipped with a WARN. Every file the upstream CNN was trained
+# on is dropped (see the leakage guard above), then the remainder becomes
+# 3 s clips, SNR mixes and 8 s streams, split by source.
 python corpus/build_corpus.py --include-public
+
+# Public rows only (no synthetic rows) — the provenance the report calls
+# "public":
+python corpus/build_corpus.py --include-public --public-only
 ```
 
 If `--include-public` is given but no public WAVs are present, the build
@@ -111,12 +172,12 @@ One JSON object per line (`write_manifest(records, path)`). Every record:
 | `path` | string | WAV path **relative to the `--out` directory** (`<out>/<path>`) |
 | `label` | 0/1 | 1 = siren present, 0 = noise only |
 | `split` | `dev`/`test` | inherited from the item's source |
-| `mode` | `clip`/`stream`/`noise_stream` | 3 s clip / 12 s siren-in-noise stream / 12 s noise only |
+| `mode` | `clip`/`stream`/`noise_stream` | 3 s clip / siren-in-noise stream / noise-only stream |
 | `snr_db` | float or null | mixing SNR; null for clean items |
 | `siren_type` | string or null | `wail`/`yelp`/`hi_lo`/`public`; null for noise items |
 | `noise_type` | string or null | `white`/`pink`/`brown`/`public`; null for clean siren clips |
 | `onset_s` | float | siren onset within the item (0.0 for clips/noise) |
-| `duration_s` | float | 3.0 for clips, 12.0 for streams |
+| `duration_s` | float | 3.0 for clips; 12.0 for synthetic streams, 8.0 for public streams |
 | `source_id` | string | base clip this item was derived from |
 | `sha256` | string | hex sha256 of the WAV file bytes |
 

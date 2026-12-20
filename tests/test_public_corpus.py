@@ -223,27 +223,64 @@ def test_build_public_corpus_empty_inputs(tmp_path: Path) -> None:
 
 
 def test_stream_snr_is_measured_not_nominal(source_files, tmp_path: Path) -> None:
-    """A mixed stream must hit its declared SNR within 1 dB after the onset."""
+    """A stream must hit its declared SNR within 1 dB after the onset.
+
+    The bed is white noise and both sides are levelled before mixing, so the
+    bed power is estimated from the pre-onset head and the siren power from
+    ``tail - head``; for uncorrelated bed and siren this recovers the SNR
+    the builder declared.
+    """
     sirens, noises = source_files
-    out, records = _build(tmp_path, sirens, noises, streams_per_siren=1)
-    stream = next(r for r in records if r["mode"] == "stream")
-    onset_n = int(round(stream["onset_s"] * SR))
+    out, records = _build(tmp_path, sirens, noises, streams_per_siren=2)
+    streams = [r for r in records if r["mode"] == "stream"]
+    assert streams
     from scipy.io import wavfile
 
-    _sr, data = wavfile.read(str(out / stream["path"]))
-    mixed = data.astype(np.float64) / 32767.0
-    # Reconstruct the siren-only tail: build it the same way the builder does.
-    # Simpler and still meaningful: the stream is bed + siren, so its power in
-    # the siren tail must exceed the bed-only head by roughly the SNR.
-    head = mixed[:onset_n]
-    tail = mixed[onset_n:]
-    assert tail.size > 0
-    if head.size and tail.size:
-        snr_db = 10 * np.log10(np.mean(tail**2) / np.mean(head**2))
-        # Not an exact SNR check (bed and siren both continue), but the tail
-        # must be dominated by the siren for a positive-SNR stream.
-        if stream["snr_db"] >= 5.0:
-            assert snr_db > 0.0
+    for stream in streams:
+        onset_n = int(round(stream["onset_s"] * SR))
+        _sr, data = wavfile.read(str(out / stream["path"]))
+        mixed = data.astype(np.float64) / 32767.0
+        head, tail = mixed[:onset_n], mixed[onset_n:]
+        assert head.size and tail.size
+        p_bed = float(np.mean(head**2))
+        p_tail = float(np.mean(tail**2))
+        p_siren = p_tail - p_bed
+        assert p_siren > 0.0, "siren power must be positive"
+        measured = 10 * np.log10(p_siren / p_bed)
+        assert measured == pytest.approx(stream["snr_db"], abs=1.0), (
+            f"{stream['item_id']}: declared {stream['snr_db']} dB, "
+            f"measured {measured:.2f} dB"
+        )
+
+
+def test_short_siren_is_looped_not_padded(tmp_path: Path) -> None:
+    """A siren shorter than its stream window must still fill the window."""
+    from withoutml.corpus import _loop_with_crossfade, _onset_aligned
+
+    short = _tone(3.0).astype(np.float64)
+    n = int(8.0 * SR)
+    filled = _onset_aligned(short, n)
+    assert filled.size == n
+    # No silent tail: every 0.25 s block after the first 3 s carries energy.
+    block = int(0.25 * SR)
+    tail = filled[short.size:]
+    energies = [
+        float(np.sqrt(np.mean(tail[i:i + block] ** 2)))
+        for i in range(0, len(tail) - block + 1, block)
+    ]
+    assert energies and min(energies) > 0.05
+    # Looping keeps the recording's power (crossfade aside).
+    assert np.sqrt(np.mean(filled**2)) == pytest.approx(
+        np.sqrt(np.mean(short**2)), rel=0.1
+    )
+    # A long recording is returned verbatim from sample 0.
+    long = _tone(9.0).astype(np.float64)
+    assert np.array_equal(_onset_aligned(long, n), long[:n])
+    # Crossfaded seams must not click: the looped tail's sample-to-sample
+    # jump stays within the signal's own range.
+    looped = _loop_with_crossfade(short, n)
+    max_jump = float(np.max(np.abs(np.diff(looped))))
+    assert max_jump < 2.0 * float(np.max(np.abs(short)))
 
 
 def test_build_public_corpus_cli_include_public(

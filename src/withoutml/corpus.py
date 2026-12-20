@@ -622,22 +622,50 @@ def _segment(audio: np.ndarray, n: int, rng: np.random.Generator) -> np.ndarray:
     return _prepare_segment(x, n, rng)
 
 
+def _loop_with_crossfade(x: np.ndarray, n: int, fade_s: float = 0.01) -> np.ndarray:
+    """Repeat ``x`` to exactly ``n`` samples with short crossfaded seams.
+
+    Hard seams put a broadband click at every loop point, which a detector
+    could falsely treat as an onset.  A 10 ms equal-power crossfade keeps the
+    loop click-free.  The first ``x.size`` samples are the recording verbatim.
+    """
+    x = np.asarray(x, dtype=np.float64).ravel()
+    if x.size >= n:
+        return x[:n]
+    if x.size == 0:
+        return np.zeros(n, dtype=np.float64)
+    fade = min(int(round(fade_s * SR)), x.size // 4)
+    out = x.copy()
+    while out.size < n:
+        if fade >= 2 and out.size >= fade:
+            ramp = np.linspace(0.0, 1.0, fade, endpoint=False)
+            blended = out[-fade:] * (1.0 - ramp) + x[:fade] * ramp
+            out = np.concatenate([out[:-fade], blended, x[fade:]])
+        else:
+            out = np.concatenate([out, x])
+    return out[:n]
+
+
 def _onset_aligned(siren: np.ndarray, n_siren: int) -> np.ndarray:
-    """Take ``n_siren`` samples from ``siren`` starting at sample 0.
+    """Return ``n_siren`` samples of ``siren`` beginning at sample 0.
 
     Real siren recordings start essentially at the tone (measured median
     leading silence 0.00 s over 25 sampled files), so a stream onset
     annotation is only honest if the siren segment starts at its own
     beginning.  A random crop would shift the true onset inside the segment
-    and make the reported latency meaningless.  Shorter recordings are
-    zero-padded rather than tiled, so no tone is repeated.
+    and make the reported latency meaningless.
+
+    Real siren files are often shorter than a stream (median 7.2 s after the
+    leakage exclusion, streams are 8 s), so a short recording is looped
+    with a crossfaded seam rather than zero-padded.  Zero padding would
+    (a) make the measured SNR higher than the declared one — the declared
+    SNR divides siren power by the padded length — and (b) leave the ML
+    detector's 4.16 s vote window looking at silence at the end of the
+    stream, penalising it for the corpus construction rather than the
+    model.  Looping keeps the siren present throughout the post-onset
+    region and the SNR exact.
     """
-    x = np.asarray(siren, dtype=np.float64).ravel()
-    if x.size >= n_siren:
-        return x[:n_siren]
-    out = np.zeros(n_siren, dtype=np.float64)
-    out[: x.size] = x
-    return out
+    return _loop_with_crossfade(siren, n_siren)
 
 
 def _normalise_rms(x: np.ndarray, target: float = 0.1) -> np.ndarray:
