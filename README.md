@@ -38,6 +38,11 @@ All implementation tasks are complete except on-device measurement:
 
 ## Measured results — host software benchmark
 
+> **Outdated DSP numbers:** the DSP rows below and in `docs/results.md` come
+> from an earlier detector that fired on nearly all road noise (33 of 35 noise
+> clips, all 35 noise streams). Its scoring and tuning have since been fixed,
+> but the new detector has not been benchmarked on held-out test data yet.
+
 Run on the **public** Sci Data 2022 test split (358 items: 251 3 s clips,
 72 siren-in-noise 8 s streams, 35 noise-only 8 s streams), using the
 frozen `configs/dsp_params.json` tuned on the 832-item dev split only
