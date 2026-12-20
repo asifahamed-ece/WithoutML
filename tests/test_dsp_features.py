@@ -115,7 +115,30 @@ def test_stream_framing_times_and_trace() -> None:
     assert np.allclose(trace.times_s, times_s)
     assert np.all(np.abs(trace.f0_hz - 1000.0) <= 40.0)
     assert np.all(trace.scores > 0.5)
-    assert np.all(trace.decisions)  # Task 5 placeholder: raw_conf >= 0.5
+    # With the default steady-tone gate a constant F0 is rejected.
+    assert trace.decisions.dtype == bool
+    assert not trace.decisions.any()
+
+    cfg.gate_steady_tones = False
+    trace_off = DspDetector(cfg).process_stream(signal, sr=SR)
+    assert trace_off.decisions.any()
+
+
+def test_steady_tone_rejected_when_gate_enabled() -> None:
+    """A clean constant 1 kHz tone must NOT trigger the detector (anti-strawman)."""
+    from withoutml.corpus import make_synthetic_siren  # noqa: F401  (corpus sanity)
+
+    sr = SR
+    t = np.arange(3 * sr, dtype=float) / sr
+    steady = 0.3 * np.sin(2.0 * np.pi * 1000.0 * t)
+    cfg = DspConfig()
+    cfg.gate_steady_tones = True
+    trace = DspDetector(cfg).process_stream(steady, sr=sr)
+    assert not trace.decisions.any(), "steady tone must be gated out"
+
+    cfg.gate_steady_tones = False
+    trace_off = DspDetector(cfg).process_stream(steady, sr=sr)
+    assert trace_off.decisions.any(), "with gate disabled the tone should trigger"
 
 
 def test_sample_rate_mismatch_raises() -> None:
