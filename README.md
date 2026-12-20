@@ -71,8 +71,10 @@ python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 python scripts/fetch_upstream_assets.py
 PYTHONPATH=src python scripts/verify_ml_parity.py
+python corpus/fetch_public.py --dataset sci_data_2022 --extract
 python corpus/build_corpus.py --raw corpus/raw --out corpus/processed \
-  --manifest corpus/manifests/benchmark_v1.jsonl
+  --manifest corpus/manifests/benchmark_v1.jsonl \
+  --include-public --public-only
 PYTHONPATH=src python scripts/tune_dsp.py \
   --manifest corpus/manifests/benchmark_v1.jsonl \
   --split dev --out configs/dsp_params.json
