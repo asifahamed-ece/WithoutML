@@ -32,6 +32,16 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--detector", required=True, choices=["ml", "dsp", "both"])
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--params", type=Path, default=None)
+    parser.add_argument(
+        "--operating-point",
+        default="default",
+        choices=["default", "raw"],
+        help=(
+            "'default' uses each detector's debounced decision; 'raw' uses the "
+            "per-block classification (ML: no 4/3 vote), needed for clips "
+            "shorter than the 4.16 s vote window"
+        ),
+    )
     args = parser.parse_args(argv)
 
     if not args.manifest.is_file():
@@ -58,7 +68,7 @@ def main(argv: list[str] | None = None) -> int:
             split=args.split,
             out_dir=args.out,
             detector_name=name,
-            operating_point="default",
+            operating_point=args.operating_point,
         )
         summary = summarise(csv_path, manifest_path=args.manifest)
         overall = summary["overall"] or {}

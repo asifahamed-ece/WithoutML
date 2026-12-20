@@ -28,11 +28,13 @@ FRAME_END_S = 0.032  # end time of a 512-sample frame at 16 kHz
 
 
 class FakeTrace:
-    def __init__(self, times_s, scores, decisions):
+    def __init__(self, times_s, scores, decisions, raw_decisions=None):
         self.times_s = np.asarray(times_s, dtype=float)
         self.scores = np.asarray(scores, dtype=float)
         self.decisions = np.asarray(decisions, dtype=bool)
         self.f0_hz = np.zeros_like(self.times_s)
+        if raw_decisions is not None:
+            self.raw_decisions = np.asarray(raw_decisions, dtype=bool)
 
 
 class FakeDetector:
@@ -224,6 +226,43 @@ class TestRunBenchmark:
         b = run_benchmark(FakeDetector(), manifest, "test", tmp_path / "b", "fake")
         assert a.read_bytes() == b.read_bytes()
 
+    def test_raw_operating_point_uses_raw_decisions(self, tmp_path):
+        """ML clips are shorter than its vote window: raw blocks must be scoreable."""
+        rows, manifest = build_corpus(tmp_path)
+        # system vote never fires, raw per-block fires on both clips
+        trace = FakeTrace(
+            [1.5, 2.5, 3.5],
+            [0.9, 0.3, 0.8],
+            [False, False, False],
+            raw_decisions=[True, False, True],
+        )
+        default_csv = run_benchmark(
+            FakeDetector(trace), manifest, "test", tmp_path / "out", "fake"
+        )
+        raw_csv = run_benchmark(
+            FakeDetector(trace), manifest, "test", tmp_path / "out", "fake",
+            operating_point="raw",
+        )
+        assert default_csv.name == "fake_test_default.csv"
+        assert raw_csv.name == "fake_test_raw.csv"
+
+        default = {r["item_id"]: r for r in _read_csv(default_csv)}
+        raw = {r["item_id"]: r for r in _read_csv(raw_csv)}
+        assert default["s_clip"]["pred"] == "0"
+        assert raw["s_clip"]["pred"] == "1"
+        assert raw["s_clip"]["operating_point"] == "raw"
+        assert default["s_clip"]["operating_point"] == "default"
+
+    def test_raw_operating_point_without_raw_decisions_falls_back(self, tmp_path):
+        rows, manifest = build_corpus(tmp_path)
+        trace = FakeTrace([1.5, 2.5, 3.5], [0.9, 0.3, 0.8], [False, True, True])
+        raw_csv = run_benchmark(
+            FakeDetector(trace), manifest, "test", tmp_path / "out", "fake",
+            operating_point="raw",
+        )
+        raw = {r["item_id"]: r for r in _read_csv(raw_csv)}
+        assert raw["s_stream"]["pred"] == "1"
+
 
 class TestResolveAudioPath:
     def test_relative_to_corpus_dir(self, tmp_path):
@@ -282,6 +321,14 @@ class TestSummarise:
         s = self._run(tmp_path, FakeTrace([2.5], [0.9], [True]))
         assert s["latency"]["n"] == 1
         assert s["latency"]["mean"] == pytest.approx(0.5)
+
+    def test_by_siren_type_counts_positive_rows_only(self, tmp_path):
+        """Noise clips have no siren_type; they must not create an 'unknown' bucket."""
+        s = self._run(tmp_path, FakeTrace([1.0], [0.8], [True]))
+        assert "unknown" not in s["by_siren_type"]
+        assert set(s["by_siren_type"]) == {"wail"}
+        # two siren rows (clip + stream), both detected -> recall 1.0
+        assert s["by_siren_type"]["wail"]["recall"] == 1.0
 
     def test_missing_manifest_leaves_fa_none(self, tmp_path):
         # no manifest reachable from the CSV directory -> no fabricated zero

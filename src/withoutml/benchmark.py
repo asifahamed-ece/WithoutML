@@ -275,7 +275,17 @@ def _evaluate_item(
         return ItemResult(pred=0, score=0.0, detected=False, latency_s=None, **common)
 
     trace = detector.process_stream(pcm, sr=TARGET_SR)
-    decisions = np.asarray(trace.decisions, dtype=bool).ravel()
+    if operating_point == "raw":
+        # Raw per-block operating point: skip the temporal debounce and use
+        # the detector's per-block classification. Only detectors that expose
+        # ``raw_decisions`` (the ML CNN) support it; for the DSP path the
+        # per-frame decision already is the raw one.
+        raw = getattr(trace, "raw_decisions", None)
+        decisions = np.asarray(
+            trace.decisions if raw is None else raw, dtype=bool
+        ).ravel()
+    else:
+        decisions = np.asarray(trace.decisions, dtype=bool).ravel()
     scores = np.asarray(trace.scores, dtype=float).ravel()
     times = np.asarray(trace.times_s, dtype=float).ravel()
     if not (len(decisions) == len(scores) == len(times)):
@@ -443,8 +453,12 @@ def summarise(
     by_snr = _group_metrics(
         clip_rows, lambda r: "clean" if r["snr_db"] is None else f"{r['snr_db']:g}"
     )
+    # Siren-type recall is only meaningful over positive rows: a noise clip
+    # has no siren type, and including it would add an "unknown" bucket whose
+    # recall is 0 by construction.
     by_siren_type = _group_metrics(
-        detection_rows, lambda r: r["siren_type"] or "unknown"
+        [r for r in detection_rows if r["label"] == 1],
+        lambda r: r["siren_type"] or "unknown",
     )
     by_noise_type = _group_metrics(noise_rows, lambda r: r["noise_type"] or "unknown")
 
