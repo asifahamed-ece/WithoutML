@@ -12,13 +12,17 @@ Design choices:
   (default 0.0, off) but deliberately not applied -- this extractor
   works on raw PCM, unlike the ML front-end.
 - ``peak_hz`` is the frequency of the largest PSD bin among bins >= 1.
+- ``snr`` is the strongest siren-band bin over the *median* siren-band bin,
+  in dB. The floor must come from inside the band: recordings with little
+  content above a few kHz have near-empty top bins, and a full-spectrum
+  percentile then makes every frame look like a huge SNR.
 - Stream times are frame-end times, ``(start + frame_size) / sr``.
 """
 
 from __future__ import annotations
 
 from collections import deque
-from dataclasses import dataclass, fields, asdict
+from dataclasses import dataclass, fields, replace
 from pathlib import Path
 import json
 
@@ -31,6 +35,7 @@ __all__ = [
     "DetectionTrace",
     "extract_frame_features",
     "frame_features_stream",
+    "rescore_features",
     "DspDetector",
     "run_state_machine",
 ]
@@ -53,8 +58,9 @@ class DspConfig:
     f0_min_hz: float = 300.0
     f0_max_hz: float = 1800.0
     harmonics: int = 4
-    harm_ref: float = 4.5
-    snr_ref: float = 25.0
+    harm_ref: float = 16.0
+    snr_min_db: float = 20.0
+    snr_ref_db: float = 40.0
     pre_emph: float = 0.0
 
     # Task 6 temporal logic defaults
@@ -180,6 +186,43 @@ def _peak_psd(psd: np.ndarray) -> np.ndarray:
     return np.maximum(np.maximum(padded[:-2], padded[1:-1]), padded[2:])
 
 
+def _raw_confidence(
+    rms: float, band_ratio: float, snr_db: float, harmonic_score: float, cfg: DspConfig
+) -> float:
+    """Combine one frame's features into a 0..1 siren confidence."""
+    if rms < cfg.rms_min:
+        return 0.0
+
+    def ramp(value: float, low: float, high: float) -> float:
+        if high <= low:
+            return 0.0
+        return min(max((value - low) / (high - low), 0.0), 1.0)
+
+    return (
+        0.5 * ramp(harmonic_score, 0.0, cfg.harm_ref)
+        + 0.3 * ramp(snr_db, cfg.snr_min_db, cfg.snr_ref_db)
+        + 0.2 * ramp(band_ratio, 0.35, 0.55)
+    )
+
+
+def rescore_features(
+    features: list[FrameFeatures], cfg: DspConfig
+) -> list[FrameFeatures]:
+    """Recompute ``raw_conf`` for already extracted features.
+
+    Lets the tuner vary the scoring references without repeating the FFTs.
+    """
+    return [
+        replace(
+            f,
+            raw_conf=_raw_confidence(
+                f.rms, f.band_ratio, f.snr, f.harmonic_score, cfg
+            ),
+        )
+        for f in features
+    ]
+
+
 def extract_frame_features(
     frame: np.ndarray, cfg: DspConfig | None = None
 ) -> FrameFeatures:
@@ -208,20 +251,17 @@ def extract_frame_features(
 
     non_dc = psd[1:] if psd.size > 1 else np.empty(0, dtype=float)
     total_power = float(np.sum(non_dc)) if non_dc.size else 0.0
+    band_mask = (freqs >= cfg.band_low_hz) & (freqs <= cfg.band_high_hz)
+    band_mask[0] = False  # total power is over bins >= 1
     if total_power > 0.0:
-        band_mask = (freqs >= cfg.band_low_hz) & (freqs <= cfg.band_high_hz)
-        band_mask[0] = False  # total power is over bins >= 1
         band_ratio = float(np.sum(psd[band_mask]) / total_power)
     else:
         band_ratio = 0.0
 
-    noise_floor = float(np.percentile(non_dc, 20)) if non_dc.size else 0.0
+    band_psd = psd[band_mask]
+    noise_floor = float(np.median(band_psd)) if band_psd.size else 0.0
     mean_psd = float(np.mean(non_dc)) if non_dc.size else 0.0
     peak_arr = _peak_psd(psd) if psd.size else np.empty(0, dtype=float)
-
-    def peak_at(bin_value: float) -> float:
-        idx = int(np.clip(int(round(float(bin_value))), 0, psd.size - 1))
-        return float(peak_arr[idx])
 
     candidates = np.flatnonzero(
         (freqs >= cfg.f0_min_hz) & (freqs <= cfg.f0_max_hz)
@@ -255,23 +295,15 @@ def extract_frame_features(
     peak_hz = (
         float(freqs[int(np.argmax(non_dc)) + 1]) if non_dc.size and psd.size > 1 else 0.0
     )
-    snr = float(peak_at(best_bin) / noise_floor) if noise_floor > 0.0 else 0.0
+    snr = (
+        float(10.0 * np.log10(np.max(band_psd) / noise_floor))
+        if noise_floor > 0.0
+        else 0.0
+    )
     if not np.isfinite(snr):
         snr = 0.0
 
-    harm_term = (
-        float(np.clip(harmonic_score / cfg.harm_ref, 0.0, 1.0))
-        if cfg.harm_ref > 0
-        else 0.0
-    )
-    snr_term = (
-        float(np.clip(snr / cfg.snr_ref, 0.0, 1.0)) if cfg.snr_ref > 0 else 0.0
-    )
-    band_term = float(np.clip((band_ratio - 0.35) / 0.20, 0.0, 1.0))
-    raw_conf = 0.5 * harm_term + 0.3 * snr_term + 0.2 * band_term
-    if rms < cfg.rms_min:
-        raw_conf = 0.0
-    raw_conf = float(np.clip(raw_conf, 0.0, 1.0))
+    raw_conf = _raw_confidence(rms, band_ratio, snr, harmonic_score, cfg)
 
     return FrameFeatures(
         rms=float(rms),

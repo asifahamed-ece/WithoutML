@@ -6,12 +6,13 @@
  *
  *   frame (512 samples, periodic Hann) -> rFFT -> |X|^2 PSD ->
  *     band_ratio (non-DC power in [band_low_hz, band_high_hz])
- *     noise_floor = 20th percentile of non-DC bins
+ *     noise_floor = median of the bins inside that band
  *     harmonic comb over candidate f0 bins in [f0_min_hz, f0_max_hz]:
  *         sum_h peak(h*f0) - peak((h+0.5)*f0), normalised by
  *         harmonics * mean_psd, where peak(b) = max(psd[b-1..b+1])
- *     snr = peak(best_f0_bin) / noise_floor
- *     raw_conf = 0.5*clip(harm/harm_ref) + 0.3*clip(snr/snr_ref)
+ *     snr = 10*log10(strongest band bin / noise_floor)
+ *     raw_conf = 0.5*clip(harm/harm_ref)
+ *                + 0.3*clip((snr-snr_min_db)/(snr_ref_db-snr_min_db))
  *                + 0.2*clip((band_ratio-0.35)/0.20); 0 if rms < rms_min
  *   temporal: quiet reset, EMA, rolling F0-span gate (closed during
  *     warm-up), hysteresis, sustain counters -- identical rules to
@@ -127,7 +128,8 @@ static void copy_cfg(siren_dsp_config_t *dst, const siren_dsp_config_t *src)
     dst->f0_max_hz = src->f0_max_hz;
     dst->harmonics = src->harmonics;
     dst->harm_ref = src->harm_ref;
-    dst->snr_ref = src->snr_ref;
+    dst->snr_min_db = src->snr_min_db;
+    dst->snr_ref_db = src->snr_ref_db;
     dst->ema_alpha = src->ema_alpha;
     dst->conf_on = src->conf_on;
     dst->conf_off = src->conf_off;
@@ -151,7 +153,8 @@ static void default_cfg(siren_dsp_config_t *cfg)
     cfg->f0_max_hz = RP_DSP_F0_MAX_HZ;
     cfg->harmonics = RP_DSP_HARMONICS;
     cfg->harm_ref = RP_DSP_HARM_REF;
-    cfg->snr_ref = RP_DSP_SNR_REF;
+    cfg->snr_min_db = RP_DSP_SNR_MIN_DB;
+    cfg->snr_ref_db = RP_DSP_SNR_REF_DB;
     cfg->ema_alpha = RP_DSP_EMA_ALPHA;
     cfg->conf_on = RP_DSP_CONF_ON;
     cfg->conf_off = RP_DSP_CONF_OFF;
@@ -219,26 +222,20 @@ static void extract_frame_features(const float *frame, int n,
         total_power += s_psd[k];
     }
     float band_power = 0.0f;
-    if (total_power > 0.0f) {
-        for (int k = 1; k <= half; k++) {
-            float f = (float)k * bin_hz;
-            if (f >= cfg->band_low_hz && f <= cfg->band_high_hz) {
-                band_power += s_psd[k];
-            }
+    float band_max = 0.0f;
+    int m = 0; /* bins inside the siren band, copied for the median */
+    for (int k = 1; k <= half; k++) {
+        float f = (float)k * bin_hz;
+        if (f >= cfg->band_low_hz && f <= cfg->band_high_hz) {
+            band_power += s_psd[k];
+            if (s_psd[k] > band_max) band_max = s_psd[k];
+            s_sort_tmp[m++] = s_psd[k];
         }
-        out->band_ratio = band_power / total_power;
-    } else {
-        out->band_ratio = 0.0f;
     }
+    out->band_ratio = (total_power > 0.0f) ? (band_power / total_power) : 0.0f;
+    const float mean_psd = total_power / (float)half;
 
-    /* 20th percentile of non-DC bins (nearest-rank on a sorted copy,
-     * matching numpy.percentile's linear interpolation closely enough
-     * for the quantised firmware path; exact indices are computed). */
-    int m = half; /* bins 1..half -> m values */
-    for (int k = 0; k < m; k++) {
-        s_sort_tmp[k] = s_psd[k + 1];
-    }
-    /* Insertion sort: m <= 256, cheap and branch-friendly. */
+    /* Noise floor: median band bin. Insertion sort, m is ~119 by default. */
     for (int i = 1; i < m; i++) {
         float v = s_sort_tmp[i];
         int j = i - 1;
@@ -248,18 +245,10 @@ static void extract_frame_features(const float *frame, int n,
         }
         s_sort_tmp[j + 1] = v;
     }
-    float mean_psd = 0.0f;
-    for (int k = 0; k < m; k++) {
-        mean_psd += s_sort_tmp[k];
+    float noise_floor = 0.0f;
+    if (m > 0) {
+        noise_floor = 0.5f * (s_sort_tmp[(m - 1) / 2] + s_sort_tmp[m / 2]);
     }
-    mean_psd /= (float)m;
-
-    /* numpy.percentile(x, 20) with linear interpolation on m values. */
-    float pos = 0.20f * (float)(m - 1);
-    int lo = (int)floorf(pos);
-    int hi = (lo + 1 < m) ? lo + 1 : lo;
-    float frac = pos - (float)lo;
-    float noise_floor = s_sort_tmp[lo] * (1.0f - frac) + s_sort_tmp[hi] * frac;
     out->noise_floor = noise_floor;
 
     /* peak(b) = max(psd[b-1], psd[b], psd[b+1]) with edge clamping. */
@@ -289,8 +278,9 @@ static void extract_frame_features(const float *frame, int n,
             float score = 0.0f;
             if (denom > 0.0f && isfinite(denom)) {
                 for (int h = 1; h <= harmonics; h++) {
-                    int hi_idx = (int)lroundf((float)h * (float)k);
-                    int lo_idx = (int)lroundf(((float)h + 0.5f) * (float)k);
+                    int hi_idx = h * k;
+                    /* lrintf rounds half to even, like numpy.rint. */
+                    int lo_idx = (int)lrintf(((float)h + 0.5f) * (float)k);
                     if (hi_idx < 0) hi_idx = 0;
                     if (hi_idx > half) hi_idx = half;
                     if (lo_idx < 0) lo_idx = 0;
@@ -322,14 +312,15 @@ static void extract_frame_features(const float *frame, int n,
     }
     out->peak_hz = (float)peak_arg * bin_hz;
 
-    float snr = (noise_floor > 0.0f) ? (s_peak[best_bin] / noise_floor) : 0.0f;
+    float snr = (noise_floor > 0.0f) ? 10.0f * log10f(band_max / noise_floor) : 0.0f;
     if (!isfinite(snr)) snr = 0.0f;
     out->snr = snr;
 
     float harm_term = (cfg->harm_ref > 0.0f)
         ? clipf(out->harmonic_score / cfg->harm_ref, 0.0f, 1.0f) : 0.0f;
-    float snr_term = (cfg->snr_ref > 0.0f)
-        ? clipf(snr / cfg->snr_ref, 0.0f, 1.0f) : 0.0f;
+    float snr_span = cfg->snr_ref_db - cfg->snr_min_db;
+    float snr_term = (snr_span > 0.0f)
+        ? clipf((snr - cfg->snr_min_db) / snr_span, 0.0f, 1.0f) : 0.0f;
     float band_term = clipf((out->band_ratio - 0.35f) / 0.20f, 0.0f, 1.0f);
     float raw_conf = 0.5f * harm_term + 0.3f * snr_term + 0.2f * band_term;
     if (rms < cfg->rms_min) raw_conf = 0.0f;
@@ -352,7 +343,7 @@ static bool state_machine_step(const frame_features_t *feat,
         s_state.state_on = false;
         s_state.on_count = 0;
         s_state.off_count = 0;
-        s_state.ema_valid = false;
+        s_state.ema_valid = true; /* smooth up from zero, as on the host */
         s_state.ema = 0.0f;
         s_state.f0_hist_len = 0;
         s_state.f0_hist_head = 0;

@@ -1,18 +1,21 @@
 #!/usr/bin/env python3
 """Tune DSP siren detector parameters on the manifest dev split.
 
-Grid-searches the temporal state-machine parameters (EMA, hysteresis,
-sustain counters, F0-span gate) by dev-split F1, with mean stream
-latency as tie-break, then writes the chosen :class:`DspConfig` plus a
-``_meta`` block to ``configs/dsp_params.json``.
+Grid-searches the harmonic scoring reference and the temporal
+state-machine parameters. The winner has the highest siren recall among
+candidates whose false-alarm rate on noise items stays within
+``--max-false-alarm-rate`` (mean stream latency breaks ties). F1 is
+reported but not optimised: the corpus is mostly sirens, so a detector
+that always fires scores a high F1. The chosen :class:`DspConfig` plus a
+``_meta`` block is written to ``configs/dsp_params.json``.
 
 Guards
 ------
 * ``--split test`` is refused with ``SystemExit("refusing to tune on test")``.
 * Only rows whose ``split == "dev"`` are scored; any other row in the
   manifest is ignored and reported.
-* Frame features are extracted once per dev item with the default
-  feature configuration; the grid only re-runs ``run_state_machine``.
+* Frame features are extracted once per dev item; the grid only rescores
+  them and re-runs ``run_state_machine``.
 
 Usage::
 
@@ -42,6 +45,7 @@ from withoutml.corpus import build_synthetic_corpus, write_manifest  # noqa: E40
 from withoutml.dsp_detector import (  # noqa: E402
     DspConfig,
     frame_features_stream,
+    rescore_features,
     run_state_machine,
 )
 
@@ -50,41 +54,34 @@ from withoutml.dsp_detector import (  # noqa: E402
 # Grids
 # ---------------------------------------------------------------------------
 
+# conf_off and sustain_off_frames are not searched: they only affect when a
+# detection ends, and scoring looks at the first detection of each item.
 FULL_GRID = {
-    "conf_on": [0.45, 0.55, 0.65],
-    "conf_off": [0.25, 0.35, 0.45],
-    "sustain_on_frames": [2, 3, 4],
-    "sustain_off_frames": [5, 8, 12],
-    "ema_alpha": [0.25, 0.35, 0.5],
+    "harm_ref": [12.0, 16.0, 20.0, 24.0],
+    "conf_on": [0.55, 0.65, 0.75],
+    "ema_alpha": [0.05, 0.1, 0.25],
+    "sustain_on_frames": [3, 10, 20],
     # min_span_hz = 0 would disable the steady-tone gate; the DSP contract
     # requires steady tones to be rejected, so it is never a candidate.
-    "min_span_hz": [80.0, 120.0, 160.0],
-    "span_window_frames": [50, 100, 150],
+    "min_span_hz": [80.0, 160.0],
+    "span_window_frames": [50, 100],
 }
 
-QUICK_GRID = {
-    "conf_on": [0.55],
-    "conf_off": [0.35],
-    "sustain_on_frames": [3],
-    "sustain_off_frames": [8],
-    "ema_alpha": [0.35],
-    "min_span_hz": [120.0],
-    "span_window_frames": [100],
-}
+QUICK_GRID = {name: [getattr(DspConfig(), name)] for name in FULL_GRID}
+
+DEFAULT_MAX_FALSE_ALARM_RATE = 0.05
 
 
 def _build_param_grid(quick: bool = False) -> list[dict]:
-    """Cartesian product of the temporal parameter grid.
+    """Cartesian product of the parameter grid.
 
-    ``--quick`` uses a single-point grid (the defaults) for a fast smoke
-    run; the full grid is 3*3*3*3*3*4*3 = 2,916 raw points, filtered to
-    ``conf_off < conf_on``.
+    ``--quick`` uses a single-point grid (the defaults) for a smoke run.
     """
     axes = QUICK_GRID if quick else FULL_GRID
     grid: list[dict] = [{}]
     for name, values in axes.items():
         grid = [{**cand, name: value} for cand in grid for value in values]
-    return [c for c in grid if c["conf_off"] < c["conf_on"]]
+    return grid
 
 
 # ---------------------------------------------------------------------------
@@ -152,34 +149,40 @@ def _load_dev_items(
 def _score_candidate(
     items: list[dict], cfg: DspConfig
 ) -> dict[str, float | int]:
-    """Item-level score for one candidate state machine."""
-    tp = fp = fn = 0
+    """Item-level score for one candidate.
+
+    A stream that fires before its siren starts is a miss, not a detection:
+    the detector reacted to the noise bed.
+    """
+    tp = fp = fn = tn = n_early = 0
     latencies: list[float] = []
     for item in items:
-        decisions = run_state_machine(item["features"], cfg)
-        detected = bool(decisions.any()) if decisions.size else False
-        if item["label"] == 1 and detected:
-            tp += 1
-        elif item["label"] == 0 and detected:
-            fp += 1
-        elif item["label"] == 1 and not detected:
-            fn += 1
+        decisions = run_state_machine(rescore_features(item["features"], cfg), cfg)
+        fired = np.flatnonzero(decisions)
+        detected = fired.size > 0
+        if item["label"] == 0:
+            fp += detected
+            tn += not detected
+            continue
 
-        onset = item["onset_s"]
-        if (
-            item["label"] == 1
-            and item["mode"] == "stream"
-            and detected
-            and onset is not None
-        ):
-            first = int(np.flatnonzero(decisions)[0])
-            times = item["times_s"]
-            if first < times.size:
-                # Negative latency is preserved (benchmark contract).
-                latencies.append(float(times[first] - float(onset)))
+        latency = None
+        if detected and item["mode"] == "stream" and item["onset_s"] is not None:
+            latency = float(item["times_s"][fired[0]]) - float(item["onset_s"])
+            if latency < 0.0:
+                n_early += 1
+                detected = False
+        tp += detected
+        fn += not detected
+        if detected and latency is not None:
+            latencies.append(latency)
 
     metrics = _prf(tp, fp, fn)
+    far = fp / (fp + tn) if (fp + tn) else 0.0
     return {
+        "tn": tn,
+        "n_early": n_early,
+        "false_alarm_rate": far,
+        "balanced_accuracy": 0.5 * (metrics["recall"] + 1.0 - far),
         "tp": tp,
         "fp": fp,
         "fn": fn,
@@ -220,6 +223,12 @@ def main(argv: list[str] | None = None) -> int:
         default=None,
         help="Optional root directory for manifest audio paths",
     )
+    parser.add_argument(
+        "--max-false-alarm-rate",
+        type=float,
+        default=DEFAULT_MAX_FALSE_ALARM_RATE,
+        help="Largest fraction of noise items allowed to trigger",
+    )
     args = parser.parse_args(argv)
 
     if args.split == "test":
@@ -253,12 +262,13 @@ def main(argv: list[str] | None = None) -> int:
         cfg = replace(base_cfg, **cand)
         score = _score_candidate(items, cfg)
         score["grid_idx"] = idx
-        if best is None or _is_better(score, best):
+        if best is None or _is_better(score, best, args.max_false_alarm_rate):
             best = score
             best_cfg = cfg
         if (idx + 1) % max(1, len(grid) // 10) == 0 or idx == 0:
             print(
-                f"  {idx + 1}/{len(grid)} best F1={best['f1']:.4f} "
+                f"  {idx + 1}/{len(grid)} best recall={best['recall']:.4f} "
+                f"false alarms={best['false_alarm_rate']:.4f} "
                 f"lat={best['mean_latency_s']:.3f}s"
             )
 
@@ -277,6 +287,11 @@ def main(argv: list[str] | None = None) -> int:
         "dev_tp": best["tp"],
         "dev_fp": best["fp"],
         "dev_fn": best["fn"],
+        "dev_tn": best["tn"],
+        "dev_early": best["n_early"],
+        "dev_false_alarm_rate": best["false_alarm_rate"],
+        "dev_balanced_accuracy": best["balanced_accuracy"],
+        "max_false_alarm_rate": args.max_false_alarm_rate,
         "mean_latency_s": (
             None if np.isnan(best["mean_latency_s"]) else best["mean_latency_s"]
         ),
@@ -297,19 +312,30 @@ def main(argv: list[str] | None = None) -> int:
     print(f"\nWrote {out_path}")
     print(
         f"dev_f1={best['f1']:.4f} dev_precision={best['precision']:.4f} "
-        f"dev_recall={best['recall']:.4f} mean_latency_s={best['mean_latency_s']:.3f}"
+        f"dev_recall={best['recall']:.4f} "
+        f"dev_false_alarm_rate={best['false_alarm_rate']:.4f} "
+        f"dev_balanced_accuracy={best['balanced_accuracy']:.4f} "
+        f"mean_latency_s={best['mean_latency_s']:.3f}"
     )
+    if best["false_alarm_rate"] > args.max_false_alarm_rate:
+        print("WARN: no candidate met the false-alarm cap; wrote the lowest one")
     for key, value in out_dict.items():
         if not key.startswith("_"):
             print(f"  {key}: {value}")
     return 0
 
 
-def _is_better(candidate: dict, incumbent: dict) -> bool:
-    """Higher F1 wins; then lower mean latency (missing latency last);
-    then higher conf_on for a more conservative operating point."""
-    if candidate["f1"] != incumbent["f1"]:
-        return candidate["f1"] > incumbent["f1"]
+def _is_better(candidate: dict, incumbent: dict, max_far: float) -> bool:
+    """Within the false-alarm cap beats outside it; then higher recall, lower
+    mean latency (missing latency last) and grid order. When neither meets
+    the cap, the lower false-alarm rate wins first."""
+    cand_far, inc_far = candidate["false_alarm_rate"], incumbent["false_alarm_rate"]
+    if (cand_far <= max_far) != (inc_far <= max_far):
+        return cand_far <= max_far
+    if cand_far > max_far and cand_far != inc_far:
+        return cand_far < inc_far
+    if candidate["recall"] != incumbent["recall"]:
+        return candidate["recall"] > incumbent["recall"]
 
     def _lat_key(score: dict) -> float:
         lat = score["mean_latency_s"]

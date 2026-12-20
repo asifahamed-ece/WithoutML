@@ -155,7 +155,7 @@ def test_quick_grid_is_small() -> None:
     for cand in full:
         # the steady-tone gate can never be disabled by tuning
         assert cand["min_span_hz"] > 0.0
-        assert cand["conf_off"] < cand["conf_on"]
+        assert DspConfig().conf_off < cand["conf_on"]
 
 
 def test_tuned_config_is_valid_dspconfig() -> None:

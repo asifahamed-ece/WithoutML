@@ -7,10 +7,10 @@
  *
  * The maths mirrors the host reference implementation in
  * src/withoutml/dsp_detector.py exactly (periodic Hann, 512-pt rFFT,
- * PSD power, 20th-percentile noise floor, harmonic comb with valley
+ * PSD power, in-band median noise floor, harmonic comb with valley
  * subtraction, EMA + F0-span gate + hysteresis + sustain).  Keep the
- * two in sync; tests/test_firmware_dsp_parity.py checks the shared
- * constants.
+ * two in sync; tests/test_firmware_dsp_parity.py compiles siren_dsp.c on
+ * the host and compares it with Python frame by frame.
  */
 
 #pragma once
@@ -34,7 +34,8 @@ typedef struct {
 
     int   harmonics;            /* comb harmonics examined */
     float harm_ref;             /* harmonic score at full confidence */
-    float snr_ref;              /* peak/noise-floor ratio at full confidence */
+    float snr_min_db;           /* in-band peak/floor giving zero confidence */
+    float snr_ref_db;           /* in-band peak/floor at full confidence */
 
     float ema_alpha;            /* EMA smoothing factor (0 < a <= 1) */
     float conf_on;              /* EMA threshold to count as ON */
@@ -85,10 +86,13 @@ typedef struct {
 #define RP_DSP_HARMONICS                  4
 #endif
 #ifndef RP_DSP_HARM_REF
-#define RP_DSP_HARM_REF                4.5f
+#define RP_DSP_HARM_REF               16.0f
 #endif
-#ifndef RP_DSP_SNR_REF
-#define RP_DSP_SNR_REF                25.0f
+#ifndef RP_DSP_SNR_MIN_DB
+#define RP_DSP_SNR_MIN_DB             20.0f
+#endif
+#ifndef RP_DSP_SNR_REF_DB
+#define RP_DSP_SNR_REF_DB             40.0f
 #endif
 #ifndef RP_DSP_EMA_ALPHA
 #define RP_DSP_EMA_ALPHA              0.35f
