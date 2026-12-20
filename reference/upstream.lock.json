@@ -31,6 +31,12 @@
       "size": 668643,
       "sha256": "ce7fcfb1cff594f635cde0314e0842de950bfe7c13b7d7328a3bbb1792070085",
       "commit": "4f580a6d646d8baa831073b49fee791f3e9b249f"
+    },
+    {
+      "path": "datasets/manifest.csv",
+      "size": 88992,
+      "sha256": "b809bafa8b3aa62d8c6a456e0deee06ab5c775b00df7ab93993971a68fe5911d",
+      "commit": "4f580a6d646d8baa831073b49fee791f3e9b249f"
     }
   ]
 }

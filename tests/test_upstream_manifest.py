@@ -30,6 +30,7 @@ EXPECTED_ASSETS: dict[str, int] = {
     "Rescue_Pulse_PIO/src/mel_tables.h": 206851,
     "Rescue_Pulse_PIO/src/test_vectors.h": 259366,
     "Rescue_Pulse_PIO/src/model_data.cc": 668643,
+    "datasets/manifest.csv": 88992,
 }
 LOCKFILE_PATH = REPO_ROOT / "reference" / "upstream.lock.json"
 UPSTREAM_MD_PATH = REPO_ROOT / "reference" / "UPSTREAM.md"

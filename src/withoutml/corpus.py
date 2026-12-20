@@ -18,6 +18,7 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import sys
 from collections.abc import Iterable, Mapping, Sequence
 from pathlib import Path
 
@@ -32,6 +33,9 @@ __all__ = [
     "write_manifest",
     "write_pcm16_wav",
     "build_synthetic_corpus",
+    "build_public_corpus",
+    "PUBLIC_STREAM_S",
+    "PUBLIC_STREAM_ONSETS_S",
 ]
 
 SR = 16000
@@ -54,6 +58,22 @@ _STREAM_S = 12.0
 _N_PER_SIREN_KIND = 3
 _N_PER_NOISE_KIND = 3
 _TEST_FRAC = 0.3
+
+# Public-corpus layout. Real recordings are shorter than the synthetic ones
+# (after leakage exclusion: median 7.2 s siren / 9.8 s road noise, and only
+# ~56 siren files reach 12 s), so streams are 8 s: still 7.7x the ML block
+# and ~2x its 4.16 s vote window, while keeping enough stream rows to measure
+# latency and false alarms.
+PUBLIC_STREAM_S = 8.0
+PUBLIC_STREAM_ONSETS_S = (0.26, 0.52, 0.78, 1.04)
+PUBLIC_SNR_MIXES_DB = (-5.0, 0.0, 5.0, 10.0, 15.0)
+_PUBLIC_CLIP_S = 3.0
+# Dev-only tuning re-scores every dev item once per candidate (~1,900 grid
+# points), so the public build caps source counts to keep tuning in minutes
+# while covering every SNR bucket and several onset phases.
+PUBLIC_MAX_SIREN_SOURCES = 120
+PUBLIC_MAX_NOISE_SOURCES = 120
+PUBLIC_STREAMS_PER_SIREN = 2
 
 
 # ---------------------------------------------------------------------------
@@ -582,6 +602,284 @@ def build_synthetic_corpus(out_dir, seed: int = 42) -> list[dict]:
             item_id=f"{source_id}__noise_stream", label=0, source_id=source_id,
             mode="noise_stream", snr_db=None, siren_type=None,
             noise_type=kind, onset_s=0.0, duration_s=_STREAM_S,
+        )
+
+    return records
+
+
+# ---------------------------------------------------------------------------
+# Public-corpus builder
+# ---------------------------------------------------------------------------
+
+def _segment(audio: np.ndarray, n: int, rng: np.random.Generator) -> np.ndarray:
+    """Return exactly ``n`` samples of ``audio``: random crop, else tiled."""
+    x = np.asarray(audio, dtype=np.float64).ravel()
+    if x.size == n:
+        return x
+    if x.size > n:
+        start = int(rng.integers(0, x.size - n + 1))
+        return x[start:start + n]
+    return _prepare_segment(x, n, rng)
+
+
+def _onset_aligned(siren: np.ndarray, n_siren: int) -> np.ndarray:
+    """Take ``n_siren`` samples from ``siren`` starting at sample 0.
+
+    Real siren recordings start essentially at the tone (measured median
+    leading silence 0.00 s over 25 sampled files), so a stream onset
+    annotation is only honest if the siren segment starts at its own
+    beginning.  A random crop would shift the true onset inside the segment
+    and make the reported latency meaningless.  Shorter recordings are
+    zero-padded rather than tiled, so no tone is repeated.
+    """
+    x = np.asarray(siren, dtype=np.float64).ravel()
+    if x.size >= n_siren:
+        return x[:n_siren]
+    out = np.zeros(n_siren, dtype=np.float64)
+    out[: x.size] = x
+    return out
+
+
+def _normalise_rms(x: np.ndarray, target: float = 0.1) -> np.ndarray:
+    """Scale to a fixed RMS so mixing SNR is independent of recording level.
+
+    Real siren and road-noise files arrive at very different levels (median
+    AC RMS 0.17 vs 0.06 in this release), so an SNR specified against the raw
+    recording level would vary per file.  Both sides are levelled before
+    mixing; the uniform gain preserves the SNR that ``mix_at_snr`` then sets.
+    """
+    a = np.asarray(x, dtype=np.float64).ravel()
+    if a.size == 0:
+        return a
+    rms = float(np.sqrt(np.mean(np.square(a))))
+    if rms <= 0.0:
+        return a
+    return a * (float(target) / rms)
+
+
+def _read_audio_any(path):
+    """Return ``(audio, sr)`` via soundfile, falling back to scipy."""
+    try:
+        import soundfile as sf
+
+        data, sr = sf.read(str(path), always_2d=False)
+        return data, int(sr)
+    except ImportError:
+        from scipy.io import wavfile
+
+        sr, data = wavfile.read(str(path))
+        return data, int(sr)
+
+
+def _load_16k(path) -> np.ndarray | None:
+    """Decode one file to 16 kHz mono float32, or ``None`` if unreadable/short."""
+    try:
+        audio, sr = _read_audio_any(path)
+    except Exception as exc:  # noqa: BLE001 - unreadable file: warn and skip
+        print(f"WARN: could not read {path}: {exc}", file=sys.stderr)
+        return None
+    x = resample_mono_16k(audio, sr)
+    if x.size == 0:
+        return None
+    return _normalise_rms(x).astype(np.float32)
+
+
+def build_public_corpus(
+    siren_files,
+    noise_files,
+    out_dir,
+    *,
+    seed: int = 42,
+    stream_s: float = PUBLIC_STREAM_S,
+    onsets_s: Sequence[float] = PUBLIC_STREAM_ONSETS_S,
+    snr_mixes_db: Sequence[float] = PUBLIC_SNR_MIXES_DB,
+    max_siren_sources: int = PUBLIC_MAX_SIREN_SOURCES,
+    max_noise_sources: int = PUBLIC_MAX_NOISE_SOURCES,
+    streams_per_siren: int = PUBLIC_STREAMS_PER_SIREN,
+) -> list[dict]:
+    """Build clips, SNR mixes and streams from real siren/noise recordings.
+
+    Layout mirrors :func:`build_synthetic_corpus` so the same benchmark,
+    tuner and report run unchanged::
+
+        out_dir/siren/<item_id>.wav
+        out_dir/noise/<item_id>.wav
+
+    Per siren source: 1 clean 3 s clip, one 3 s clip per SNR in
+    ``snr_mixes_db``, and ``streams_per_siren`` ``stream_s``-long streams
+    whose siren enters at consecutive values of ``onsets_s`` over a real
+    road-noise bed.  Per noise source: 1 clean 3 s clip and 1 noise-only
+    stream (used for the false-alarm rate).
+
+    Source counts are capped (``max_siren_sources`` /
+    ``max_noise_sources``) with a deterministic seeded sample, because the
+    dev-only tuner grid re-scores every dev item ~2,000 times: the cap keeps
+    tuning to minutes while still covering the whole SNR range and several
+    onset phases.  The chosen counts are reported by the CLI.
+
+    ``siren_files`` / ``noise_files`` must already be leakage-filtered by the
+    caller (see :mod:`withoutml.leakage`); this function never reads the
+    upstream manifest.
+
+    Leakage safety: the dev/test split is assigned per *source id*, and every
+    mixing bed is drawn from noise sources in the same split as the siren, so
+    no waveform (siren or bed) crosses the dev/test boundary.  All mixing is
+    seeded per item, so the build is deterministic.
+    """
+    out = Path(out_dir)
+    (out / "siren").mkdir(parents=True, exist_ok=True)
+    (out / "noise").mkdir(parents=True, exist_ok=True)
+
+    siren_files = list(siren_files)
+    noise_files = list(noise_files)
+    if not siren_files or not noise_files:
+        return []
+
+    rng_master = np.random.default_rng(np.random.SeedSequence([int(seed), 7000]))
+    if len(siren_files) > max_siren_sources:
+        pick = rng_master.permutation(len(siren_files))[:max_siren_sources]
+        siren_files = [siren_files[int(i)] for i in sorted(pick)]
+    if len(noise_files) > max_noise_sources:
+        pick = rng_master.permutation(len(noise_files))[:max_noise_sources]
+        noise_files = [noise_files[int(i)] for i in sorted(pick)]
+
+    stream_s = float(stream_s)
+    n_stream = int(round(stream_s * SR))
+    n_clip = int(round(_PUBLIC_CLIP_S * SR))
+
+    siren_ids = [f"public_siren_{i:04d}" for i in range(len(siren_files))]
+    noise_ids = [f"public_noise_{i:04d}" for i in range(len(noise_files))]
+
+    labels: dict[str, int] = {}
+    labels.update({sid: 1 for sid in siren_ids})
+    labels.update({sid: 0 for sid in noise_ids})
+
+    dev_ids, test_ids = split_sources(
+        siren_ids + noise_ids, labels, seed=int(seed), test_frac=_TEST_FRAC
+    )
+    split_of = {sid: "dev" for sid in dev_ids}
+    split_of.update({sid: "test" for sid in test_ids})
+
+    # Decode every noise file once; each is reused as a bed for many streams.
+    noise_audio: dict[str, np.ndarray] = {}
+    for sid, path in zip(noise_ids, noise_files):
+        x = _load_16k(path)
+        if x is not None:
+            noise_audio[sid] = x
+    beds_by_split: dict[str, list[str]] = {"dev": [], "test": []}
+    for sid in noise_ids:
+        if sid in noise_audio:
+            beds_by_split[split_of[sid]].append(sid)
+    if not beds_by_split["dev"] or not beds_by_split["test"]:
+        print(
+            "WARN: public build needs noise sources in both splits; "
+            f"dev={len(beds_by_split['dev'])} test={len(beds_by_split['test'])}",
+            file=sys.stderr,
+        )
+        return []
+
+    records: list[dict] = []
+
+    def add(
+        *, audio, subdir, item_id, label, source_id, mode, snr_db,
+        onset_s, duration_s,
+    ) -> None:
+        x = np.asarray(audio, dtype=np.float64).ravel()
+        peak = float(np.max(np.abs(x))) if x.size else 0.0
+        if peak > 0.95:  # uniform scale: preserves SNR exactly
+            x = x * (0.95 / peak)
+        rel_path = f"{subdir}/{item_id}.wav"
+        sha = write_pcm16_wav(out / rel_path, x.astype(np.float32), SR)
+        records.append({
+            "item_id": item_id,
+            "path": rel_path,
+            "label": int(label),
+            "split": split_of[source_id],
+            "mode": mode,
+            "snr_db": None if snr_db is None else float(snr_db),
+            "siren_type": "public" if label == 1 else None,
+            "noise_type": "public" if label == 0 else None,
+            "onset_s": float(onset_s),
+            "duration_s": float(duration_s),
+            "source_id": source_id,
+            "sha256": sha,
+        })
+
+    def bed_for(split: str, key: int) -> np.ndarray:
+        pool = beds_by_split[split]
+        return noise_audio[pool[key % len(pool)]]
+
+    # --- siren sources ------------------------------------------------------
+    for s_idx, (source_id, path) in enumerate(zip(siren_ids, siren_files)):
+        x = _load_16k(path)
+        if x is None or x.size < n_clip:
+            continue
+        split = split_of[source_id]
+
+        add(
+            audio=x[:n_clip], subdir="siren", item_id=f"{source_id}__clip_clean",
+            label=1, source_id=source_id, mode="clip", snr_db=None,
+            onset_s=0.0, duration_s=_PUBLIC_CLIP_S,
+        )
+
+        for snr_idx, snr in enumerate(snr_mixes_db):
+            bed = bed_for(split, s_idx + snr_idx)
+            mixed = mix_at_snr(
+                x[:n_clip], bed, float(snr),
+                _rng_for(int(seed), 7100, s_idx, snr_idx),
+            )
+            tag = f"m{int(-snr)}" if snr < 0 else f"{int(snr)}"
+            add(
+                audio=mixed, subdir="siren",
+                item_id=f"{source_id}__clip_snr{tag}db", label=1,
+                source_id=source_id, mode="clip", snr_db=float(snr),
+                onset_s=0.0, duration_s=_PUBLIC_CLIP_S,
+            )
+
+        for k in range(max(0, int(streams_per_siren))):
+            onset = float(onsets_s[k % len(onsets_s)])
+            onset_n = int(round(onset * SR))
+            n_siren = n_stream - onset_n
+            if n_siren <= 0:
+                continue
+            snr = float(snr_mixes_db[(s_idx + k) % len(snr_mixes_db)])
+            bed = bed_for(split, s_idx + k + 1)
+            bed_seg = _segment(
+                bed, n_stream, _rng_for(int(seed), 7200, s_idx, k)
+            )
+            siren_seg = _onset_aligned(x, n_siren)
+            scale = _noise_scale(
+                siren_seg, bed_seg[onset_n:onset_n + n_siren], snr
+            )
+            stream = bed_seg * scale
+            stream[onset_n:onset_n + n_siren] += siren_seg
+            tag = f"m{int(-snr)}" if snr < 0 else f"{int(snr)}"
+            add(
+                audio=stream.astype(np.float32), subdir="siren",
+                item_id=(
+                    f"{source_id}__stream_on{int(round(onset * 100)):03d}"
+                    f"_snr{tag}db"
+                ),
+                label=1, source_id=source_id, mode="stream", snr_db=snr,
+                onset_s=onset, duration_s=stream_s,
+            )
+
+    # --- noise sources ------------------------------------------------------
+    for n_idx, source_id in enumerate(noise_ids):
+        x = noise_audio.get(source_id)
+        if x is None or x.size < n_clip:
+            continue
+        add(
+            audio=x[:n_clip], subdir="noise", item_id=f"{source_id}__clip_clean",
+            label=0, source_id=source_id, mode="clip", snr_db=None,
+            onset_s=0.0, duration_s=_PUBLIC_CLIP_S,
+        )
+        bed = _segment(x, n_stream, _rng_for(int(seed), 7300, n_idx))
+        add(
+            audio=bed.astype(np.float32), subdir="noise",
+            item_id=f"{source_id}__noise_stream", label=0,
+            source_id=source_id, mode="noise_stream", snr_db=None,
+            onset_s=0.0, duration_s=stream_s,
         )
 
     return records

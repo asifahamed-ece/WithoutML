@@ -9,8 +9,21 @@ Always builds the synthetic corpus (deterministic, offline -- see
 ``src/withoutml/corpus.py``). With ``--include-public``, WAVs found under
 ``<raw>/sci_data`` (fetch them with ``corpus/fetch_public.py
 --dataset sci_data_2022 --extract``) are additionally resampled to 16 kHz
-mono, written as 3 s clips, split by source, and merged into the same
-manifest. Classification heuristic for public files: path/name containing
+mono and turned into 3 s clips, SNR mixes and 8 s streams, split by
+source, and merged into the same manifest.
+
+Train-set leakage guard
+-----------------------
+RescuePulse's pinned ``datasets/manifest.csv`` is the manifest its CNN was
+trained from. 730 of the 902 ``Road Noises`` files and 50 of the 932
+``Emergency Vehicle Sirens`` files in this public release share an exact
+filename with a row in that manifest, so scoring the CNN on them would be
+scoring it on its own training data. Every such file is dropped from the
+public corpus (both classes, so the comparison stays on identical audio)
+and reported. The guard fails closed: if the pinned manifest is missing the
+build stops and tells you to run ``scripts/fetch_upstream_assets.py``.
+
+Classification heuristic for public files: path/name containing
 "siren"/"ambulance"/"emergency" -> label 1; "road"/"noise" -> label 0;
 anything else is skipped with a warning.
 
@@ -31,30 +44,17 @@ if _SRC not in sys.path:
     sys.path.insert(0, _SRC)
 
 from withoutml.corpus import (  # noqa: E402
-    SR,
+    build_public_corpus,
     build_synthetic_corpus,
-    resample_mono_16k,
-    split_sources,
     write_manifest,
-    write_pcm16_wav,
+)
+from withoutml.leakage import (  # noqa: E402
+    load_upstream_training_names,
+    split_leaked,
 )
 
 _SIREN_TOKENS = ("siren", "ambulance", "emergency")
 _NOISE_TOKENS = ("road", "noise")
-
-
-def _read_audio(path: Path):
-    """Return (audio_float_mono_or_multi, sr) via soundfile, else scipy."""
-    try:
-        import soundfile as sf
-
-        data, sr = sf.read(str(path), always_2d=False)
-        return data, int(sr)
-    except ImportError:
-        from scipy.io import wavfile
-
-        sr, data = wavfile.read(str(path))
-        return data, int(sr)
 
 
 def _classify(path: Path) -> int | None:
@@ -66,8 +66,13 @@ def _classify(path: Path) -> int | None:
     return None
 
 
-def discover_public_wavs(raw_dir: Path) -> list[tuple[Path, int]]:
-    """Sorted [(path, label)] for classifiable WAVs under <raw>/sci_data* (or raw)."""
+def discover_public_wavs(raw_dir: Path) -> tuple[list[Path], list[Path]]:
+    """Sorted ``(siren_paths, noise_paths)`` for classifiable WAVs under raw_dir.
+
+    Looks for ``<raw>/sci_data_2022`` then ``<raw>/sci_data``; falls back to
+    scanning ``raw_dir`` itself. Unclassifiable files are skipped with a
+    warning. Leakage filtering happens in :func:`filter_leaked`.
+    """
     candidates: list[Path] = []
     for base_name in ("sci_data_2022", "sci_data"):
         base = raw_dir / base_name
@@ -76,72 +81,32 @@ def discover_public_wavs(raw_dir: Path) -> list[tuple[Path, int]]:
             break
     if not candidates and raw_dir.is_dir():
         candidates = sorted(raw_dir.rglob("*.wav"))
-    out: list[tuple[Path, int]] = []
+
+    sirens: list[Path] = []
+    noises: list[Path] = []
     for p in candidates:
         label = _classify(p)
         if label is None:
             print(f"WARN: skipping unclassifiable public wav: {p}", file=sys.stderr)
             continue
-        out.append((p, label))
-    return out
+        (sirens if label == 1 else noises).append(p)
+    return sirens, noises
 
 
-def build_public_corpus(raw_dir: Path, out_dir: Path, seed: int = 42) -> list[dict]:
-    """Resample public WAVs to 16 kHz mono 3 s clips under out_dir; return records."""
-    found = discover_public_wavs(raw_dir)
-    if not found:
-        return []
-
-    source_ids: list[str] = []
-    labels: dict[str, int] = {}
-    usable: list[tuple[str, Path, int]] = []
-    for i, (path, label) in enumerate(found):
-        source_id = f"public_{i:05d}_{path.stem.lower().replace(' ', '_')}"
-        source_ids.append(source_id)
-        labels[source_id] = label
-        usable.append((source_id, path, label))
-
-    dev_ids, test_ids = split_sources(source_ids, labels, seed=int(seed), test_frac=0.3)
-    split_of = {sid: "dev" for sid in dev_ids}
-    split_of.update({sid: "test" for sid in test_ids})
-
-    records: list[dict] = []
-    skipped = 0
-    for source_id, path, label in usable:
-        try:
-            audio, sr = _read_audio(path)
-        except Exception as exc:  # unreadable file: warn and continue
-            print(f"WARN: could not read {path}: {exc}", file=sys.stderr)
-            skipped += 1
-            continue
-        x = resample_mono_16k(audio, sr)
-        n_clip = 3 * SR
-        if x.size < n_clip:
-            print(f"WARN: skipping {path}: only {x.size / SR:.2f}s after resample (< 3s clip)", file=sys.stderr)
-            skipped += 1
-            continue
-        clip = x[:n_clip]
-        subdir = "siren" if label == 1 else "noise"
-        item_id = f"{source_id}__clip"
-        rel_path = f"{subdir}/{item_id}.wav"
-        sha = write_pcm16_wav(out_dir / rel_path, clip, SR)
-        records.append({
-            "item_id": item_id,
-            "path": rel_path,
-            "label": int(label),
-            "split": split_of[source_id],
-            "mode": "clip",
-            "snr_db": None,
-            "siren_type": "public" if label == 1 else None,
-            "noise_type": "public" if label == 0 else None,
-            "onset_s": 0.0,
-            "duration_s": 3.0,
-            "source_id": source_id,
-            "sha256": sha,
-        })
-    if skipped:
-        print(f"WARN: skipped {skipped} public file(s); built {len(records)} public clips.", file=sys.stderr)
-    return records
+def filter_leaked(
+    sirens: list[Path], noises: list[Path], manifest_path: str | Path | None = None
+) -> tuple[list[Path], list[Path]]:
+    """Drop every file the upstream CNN was trained on (fails closed)."""
+    blocked = load_upstream_training_names(manifest_path)
+    kept_s, leaked_s = split_leaked(sirens, blocked)
+    kept_n, leaked_n = split_leaked(noises, blocked)
+    if leaked_s or leaked_n:
+        print(
+            f"leakage guard: dropped {len(leaked_s)} siren + {len(leaked_n)} "
+            f"noise file(s) present in the upstream CNN training manifest "
+            f"({len(kept_s)} siren + {len(kept_n)} noise kept)"
+        )
+    return kept_s, kept_n
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -155,16 +120,30 @@ def main(argv: list[str] | None = None) -> int:
                         help="output JSONL manifest path")
     parser.add_argument("--include-public", action="store_true",
                         help="also process public WAVs under <raw>/sci_data if present")
+    parser.add_argument("--public-only", action="store_true",
+                        help="build only the public corpus (no synthetic rows)")
     parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args(argv)
 
     records: list[dict] = []
 
-    public_paths = discover_public_wavs(args.raw) if args.raw.is_dir() else []
-    if args.include_public and public_paths:
-        print(f"found {len(public_paths)} public WAV(s) under {args.raw}; processing (16kHz mono, 3s clips)...")
-        records.extend(build_public_corpus(args.raw, args.out, seed=args.seed))
-    elif args.include_public and not public_paths:
+    sirens, noises = (
+        discover_public_wavs(args.raw) if args.raw.is_dir() else ([], [])
+    )
+    if args.include_public and (sirens or noises):
+        try:
+            sirens, noises = filter_leaked(sirens, noises)
+        except FileNotFoundError as exc:
+            print(f"ERROR: {exc}", file=sys.stderr)
+            return 1
+        print(
+            f"building public corpus from {len(sirens)} siren + {len(noises)} "
+            f"noise recording(s) (16 kHz mono, clips + SNR mixes + streams)..."
+        )
+        records.extend(
+            build_public_corpus(sirens, noises, args.out, seed=args.seed)
+        )
+    elif args.include_public:
         print(
             "WARN: --include-public requested but no public WAVs found under "
             f"{args.raw} (expected e.g. {args.raw / 'sci_data'}). "
@@ -172,7 +151,7 @@ def main(argv: list[str] | None = None) -> int:
             "to download them (~2.29 GB). Building synthetic corpus instead.",
             file=sys.stderr,
         )
-    elif not public_paths:
+    elif not (sirens or noises):
         print(
             "WARN: public corpus not found under "
             f"{args.raw} (expected e.g. {args.raw / 'sci_data'}); building synthetic "
@@ -182,11 +161,15 @@ def main(argv: list[str] | None = None) -> int:
             file=sys.stderr,
         )
     else:
-        print(f"INFO: {len(public_paths)} public WAV(s) present but --include-public not set; "
-              "building synthetic corpus only.")
+        print(f"INFO: {len(sirens) + len(noises)} public WAV(s) present but "
+              "--include-public not set; building synthetic corpus only.")
 
-    print("building synthetic corpus...")
-    records.extend(build_synthetic_corpus(args.out, seed=args.seed))
+    if not args.public_only:
+        print("building synthetic corpus...")
+        records.extend(build_synthetic_corpus(args.out, seed=args.seed))
+    elif not records:
+        print("ERROR: --public-only produced no rows", file=sys.stderr)
+        return 1
 
     args.manifest.parent.mkdir(parents=True, exist_ok=True)
     gitkeep = args.manifest.parent / ".gitkeep"
@@ -197,8 +180,11 @@ def main(argv: list[str] | None = None) -> int:
     n_dev = sum(1 for r in records if r["split"] == "dev")
     n_test = sum(1 for r in records if r["split"] == "test")
     n_pos = sum(1 for r in records if r["label"] == 1)
+    modes: dict[str, int] = {}
+    for r in records:
+        modes[r["mode"]] = modes.get(r["mode"], 0) + 1
     print(f"wrote {len(records)} records ({n_pos} siren / {len(records) - n_pos} noise; "
-          f"{n_dev} dev / {n_test} test) -> {args.manifest}")
+          f"{n_dev} dev / {n_test} test; modes={modes}) -> {args.manifest}")
     print(f"processed WAVs under {args.out} (manifest paths are relative to this dir)")
     return 0
 

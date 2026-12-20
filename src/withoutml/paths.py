@@ -21,6 +21,7 @@ REQUIRED_ASSETS: tuple[str, ...] = (
     "Rescue_Pulse_PIO/src/mel_tables.h",
     "Rescue_Pulse_PIO/src/test_vectors.h",
     "Rescue_Pulse_PIO/src/model_data.cc",
+    "datasets/manifest.csv",
 )
 
 EXPECTED_ASSET_SIZES: dict[str, int] = {
@@ -29,4 +30,5 @@ EXPECTED_ASSET_SIZES: dict[str, int] = {
     "Rescue_Pulse_PIO/src/mel_tables.h": 206851,
     "Rescue_Pulse_PIO/src/test_vectors.h": 259366,
     "Rescue_Pulse_PIO/src/model_data.cc": 668643,
+    "datasets/manifest.csv": 88992,
 }
