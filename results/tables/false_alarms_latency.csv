@@ -1,4 +1,4 @@
 detector,operating_point,n_false_alarms,noise_hours,false_alarms_per_hour,latency_n,latency_mean_s,latency_median_s,latency_p95_s,latency_max_s
-ml,default,0,0.0100,0.00,12,3.662,3.640,4.160,4.160
-ml-raw,raw,0,0.0100,0.00,14,1.356,1.300,2.080,2.080
-dsp,default,2,0.0100,200.00,15,0.031,0.042,0.526,0.582
+ml,default,0,0.0778,0.00,35,3.759,3.640,3.900,3.900
+ml-raw,raw,0,0.0778,0.00,62,1.589,1.560,2.860,3.900
+dsp,default,35,0.0778,450.00,72,0.110,0.047,0.721,1.882

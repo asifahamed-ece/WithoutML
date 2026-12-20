@@ -36,24 +36,55 @@ All implementation tasks are complete except on-device measurement:
   No ESP32-S3 was attached, so `results/device_metrics.json` is explicitly
   `PENDING`; `docs/hardware-measurement.md` is the runbook to fill it in.
 
-## Measured results (test split, 39 items)
+## Measured results — host software benchmark
 
-| operating point | 3 s clip F1 | 12 s stream F1 | stream latency (mean) | false alarms/h |
+Run on the **public** Sci Data 2022 test split (358 items: 251 3 s clips,
+72 siren-in-noise 8 s streams, 35 noise-only 8 s streams), using the
+frozen `configs/dsp_params.json` tuned on the 832-item dev split only
+(dev F1 0.887). Test split scored once.
+
+| operating point | 3 s clip F1 | 8 s stream F1 | stream latency (mean) | false alarms/h |
 |---|---|---|---|---|
-| INT8 CNN, system vote | 0.000 | 0.889 | 3.662 s | 0.00 |
-| INT8 CNN, raw block | 0.941 | 0.966 | 1.356 s | 0.00 |
-| Hand-written DSP | 0.973 | 1.000 | 0.031 s | 200.00 |
+| INT8 CNN, system vote | 0.000 | 0.654 | 3.759 s | 0.00 |
+| INT8 CNN, raw block | 0.884 | 0.925 | 1.589 s | 0.00 |
+| Hand-written DSP | 0.915 | 1.000 | 0.110 s | 450.00 |
+
+Recall @ SNR (clips):
+
+| detector | −5 dB | 0 dB | 5 dB | 10 dB | 15 dB | clean |
+|---|---|---|---|---|---|---|
+| INT8 CNN, raw block | 0.528 | 0.750 | 0.806 | 0.889 | 0.889 | 0.889 |
+| Hand-written DSP | 1.000 | 1.000 | 0.972 | 0.972 | 0.944 | 0.944 |
 
 Read `docs/results.md` before quoting these numbers — it explains why ML
-is reported twice (3 s clips are shorter than its 4.16 s vote window) and
-carries a corpus-provenance warning.
+is reported twice (3 s clips are shorter than the 4.16 s vote window),
+carries the full tables/plots, and states the leakage guard.
 
-> **Corpus caveat:** the audio on disk is the **synthetic fallback
-> corpus** (`corpus/manifests/benchmark_v1.jsonl`, 78 dev / 39 test rows),
-> not the 2.29 GB public Sci Data 2022 dataset. `corpus/README.md` states
-> that synthetic numbers are a pipeline smoke test and must not be
-> reported as ML-vs-DSP findings. The firmware build sizes (flash 59.3 %
-> ML / 26.6 % DSP, RAM 86.6 % / 63.8 %) are real and measured.
+> **Corpus and leakage caveat:** the manifest
+> (`corpus/manifests/benchmark_v1.jsonl`, 832 dev / 358 test rows) is
+> built from the Sci Data 2022 public recordings (119 siren + 119
+> road-noise source recordings after exclusion). RescuePulse's pinned
+> `datasets/manifest.csv` is the manifest its CNN was trained from;
+> 730 of 902 road-noise and 50 of 932 siren files in this release share
+> an exact filename with it, so every one of those files was **excluded
+> before splitting** (`src/withoutml/leakage.py`) — the CNN is never
+> scored on its own training audio. Streams are 8 s (real recordings are
+> too short for 12 s); short sirens are looped with a 10 ms crossfade so
+> they fill the post-onset window. The DSP was tuned on dev only; the
+> test split was evaluated once. On-device measurements remain
+> `PENDING` (no ESP32-S3 attached); the firmware sizes below are from
+> `pio run` and are real.
+
+### Host software test suite
+
+```text
+PYTHONPATH=src python -m pytest tests -q      -> 208 passed (offline, no network)
+PYTHONPATH=src python scripts/verify_ml_parity.py -> PASS
+    MFCC rel L2 8.44e-8 (siren) / 7.36e-8 (noise), class match
+PYTHONPATH=src python scripts/gen_dsp_params_header.py --check -> up to date
+pio run -e edgehax_esp32s3_pro_ml  -> flash 59.3 % (622 KB), RAM 86.6 % (284 KB)
+pio run -e edgehax_esp32s3_pro_dsp -> flash 26.6 % (279 KB), RAM 63.8 % (209 KB)
+```
 
 ## Approach
 
