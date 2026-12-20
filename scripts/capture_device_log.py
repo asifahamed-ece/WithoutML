@@ -41,9 +41,12 @@ def _show_bar(percent: int) -> None:
 
 
 def find_port(by_id: Path = Path("/dev/serial/by-id")) -> str | None:
-    """The ESP32-S3's stable USB name; its ttyACM number can change."""
-    matches = sorted(by_id.glob("usb-Espressif*")) if by_id.is_dir() else []
-    return str(matches[0]) if matches else None
+    """Stable name of the board's native USB port, else its USB-UART bridge."""
+    if by_id.is_dir():
+        for pattern in ("usb-Espressif*", "usb-1a86*", "usb-Silicon_Labs_CP210*"):
+            for match in sorted(by_id.glob(pattern)):
+                return str(match)
+    return None
 
 
 def _reset(link: serial.Serial) -> None:

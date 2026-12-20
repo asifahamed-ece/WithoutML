@@ -220,6 +220,8 @@ def test_perf_env_only_adds_instrumentation(detector: str) -> None:
     assert f"sdkconfig_path = sdkconfig.{base}" in block
     flags = re.findall(r"-D\w+", block)
     assert flags == ["-DRP_PERF"]
+    # esptool works through either USB socket; esp-builtin needs the native one
+    assert "upload_protocol = esptool" in block
 
 
 def test_serial_output_is_one_line_per_block_not_per_frame() -> None:

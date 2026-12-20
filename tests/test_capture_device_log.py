@@ -33,7 +33,11 @@ def test_board_is_found_by_usb_id_whatever_its_port_number(tmp_path) -> None:
     from scripts.capture_device_log import find_port
 
     assert find_port(tmp_path) is None
-    (tmp_path / "usb-Other_Serial-if00").symlink_to("/dev/ttyUSB0")
+    (tmp_path / "usb-Other_Device-if00").symlink_to("/dev/ttyUSB7")
+    assert find_port(tmp_path) is None
+    uart = tmp_path / "usb-1a86_USB_Serial-if00-port0"  # the board's second socket
+    uart.symlink_to("/dev/ttyUSB0")
+    assert find_port(tmp_path) == str(uart)
     board = tmp_path / "usb-Espressif_USB_JTAG_serial_debug_unit_AA-if00"
     board.symlink_to("/dev/ttyACM1")
     assert find_port(tmp_path) == str(board)
