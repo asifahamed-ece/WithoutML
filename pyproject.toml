@@ -10,7 +10,6 @@ requires-python = ">=3.11"
 dependencies = [
     "numpy>=1.26",
     "scipy>=1.11",
-    "librosa>=0.10",
     "soundfile>=0.12",
     "matplotlib>=3.8",
     "tensorflow>=2.13",

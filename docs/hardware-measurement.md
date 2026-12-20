@@ -19,7 +19,7 @@ pio device monitor -e edgehax_esp32s3_pro_ml > results/device_log_ml.txt
 pio device monitor -e edgehax_esp32s3_pro_dsp > results/device_log_dsp.txt
 ```
 
-Logs are gitignored except for a tiny committed fixture (used in tests).
+Logs are gitignored via the `*.log` rule in `.gitignore`; no log fixture is committed — `tests/test_parse_device_metrics.py` uses inline string fixtures instead.
 
 ### How to run the benchmark
 
@@ -42,8 +42,8 @@ The parser script lives at `scripts/parse_device_metrics.py`:
 # Parse a single log file, output JSON
 python scripts/parse_device_metrics.py results/device_log_ml.txt --out results/device_metrics.json
 
-# Parse both envs, output to stdout
-python scripts/parse_device_metrics.py results/device_log_ml.txt results/device_log_dsp.txt --stdout
+# Parse both envs, output to stdout (pipe both logs into stdin)
+cat results/device_log_ml.txt results/device_log_dsp.txt | python scripts/parse_device_metrics.py - --stdout
 
 # Parse with strict mode (exit 2 on PENDING)
 python scripts/parse_device_metrics.py results/device_log_ml.txt --strict
