@@ -20,8 +20,11 @@
 #include "siren_dsp.h"
 #endif /* CONFIG_RP_DETECTOR_DSP */
 
-#ifdef RP_PARITY_TEST
+#if defined(RP_PARITY_TEST) || defined(RP_PERF)
 #include "test_vectors.h"
+#endif
+#ifdef RP_PERF
+#include "rp_perf.h"
 #endif
 
 static const char *TAG = "rescuepulse";
@@ -222,6 +225,32 @@ static void audio_capture_task(void *arg)
  *   -DCONFIG_RP_DETECTOR_ML=1   upstream INT8 CNN path (unchanged)
  *   -DCONFIG_RP_DETECTOR_DSP=1  hand-written DSP detector path
  */
+#if defined(RP_PERF) && defined(CONFIG_RP_DETECTOR_ML)
+/* Time the ML path without touching inference_task(): the two calls that
+ * bracket it are redirected here. Covers MFCC + quantise + CNN. */
+static const char *s_perf_type = "block";
+static int64_t s_perf_start_us;
+static int s_perf_idx;
+
+static void perf_mfcc_extract_block(const int16_t *pcm, float out[N_WIN][N_MFCC])
+{
+    s_perf_start_us = esp_timer_get_time();
+    mfcc_extract_block(pcm, out);
+}
+
+static bool perf_inference_run(const int8_t *input, int8_t *output)
+{
+    bool ok = inference_run(input, output);
+    int us = (int)(esp_timer_get_time() - s_perf_start_us);
+    float siren = ((float)output[1] - (float)g_out_zp) * g_out_scale;
+    rp_perf_record(s_perf_type, s_perf_idx++, us, 0.0f, siren, output[1] > output[0]);
+    return ok;
+}
+
+#define mfcc_extract_block perf_mfcc_extract_block
+#define inference_run perf_inference_run
+#endif
+
 #ifdef CONFIG_RP_DETECTOR_ML
 static void inference_task(void *arg)
 {
@@ -443,6 +472,10 @@ static void inference_task_dsp(void *arg)
                                        &block_score, &block_f0_hz, &frames);
         int64_t t1 = esp_timer_get_time();
         frame_idx += frames;
+#ifdef RP_PERF
+        static int s_perf_idx = 0;
+        rp_perf_record("block", s_perf_idx++, (int)(t1 - t0), max_rms, block_score, siren);
+#endif
 
         if (siren) {
             ESP_LOGW(TAG, "SIREN DETECTED (DSP) [%s] score=%.2f f0=%.0fHz "
@@ -477,6 +510,38 @@ static void inference_task_dsp(void *arg)
     }
 }
 #endif /* CONFIG_RP_DETECTOR_DSP */
+
+#ifdef RP_PERF
+/* Repeatable benchmark on the two upstream test vectors, run before any
+ * other task starts. Needs no microphones or display. */
+#define RP_PERF_BENCH_BLOCKS 100
+
+static void run_perf_bench(void)
+{
+    for (int i = 0; i < RP_PERF_BENCH_BLOCKS; i++) {
+        const int16_t *pcm = (i % 2) ? tv_noise_pcm : tv_siren_pcm;
+#if defined(CONFIG_RP_DETECTOR_ML)
+        s_perf_type = "bench";
+        mfcc_extract_block(pcm, s_mfcc);
+        quantize_mfcc(s_mfcc, s_q_in);
+        inference_run(s_q_in, s_q_out);
+#else
+        float score = 0.0f;
+        siren_dsp_reset();
+        int64_t t0 = esp_timer_get_time();
+        bool siren = siren_dsp_process(pcm, N_SAMPLES, &score, NULL, NULL);
+        int64_t t1 = esp_timer_get_time();
+        rp_perf_record("bench", i, (int)(t1 - t0), 0.0f, score, siren);
+#endif
+        vTaskDelay(1); /* feed the idle watchdog between blocks */
+    }
+#if defined(CONFIG_RP_DETECTOR_ML)
+    s_perf_type = "block";
+    s_perf_idx = 0;
+#endif
+    rp_perf_boot();
+}
+#endif /* RP_PERF */
 
 /* ------------------------------------------------------------------ */
 /*  app_main                                                          */
@@ -529,6 +594,10 @@ void app_main(void)
 
 #ifdef RP_PARITY_TEST
     run_parity_test();
+#endif
+
+#ifdef RP_PERF
+    run_perf_bench();
 #endif
 
     xTaskCreatePinnedToCore(audio_capture_task, "audio_capture",

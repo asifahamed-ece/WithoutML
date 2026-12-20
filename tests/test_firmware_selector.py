@@ -210,12 +210,22 @@ def test_siren_dsp_matches_host_thresholds() -> None:
     assert "(out->band_ratio - 0.35f) / 0.20f" in c_src
 
 
-def test_rp_perf_macros_are_syntactically_valid() -> None:
-    content = _read(SIREN_H)
-    # the disabled branch must be a valid do/while block, not 'do {}/(void)x'
-    assert "do {}/(void)" not in content
-    assert "#define RP_PERF_BLOCK" in content
-    assert "while (0)" in content
+@pytest.mark.parametrize("detector", ["ml", "dsp"])
+def test_perf_env_only_adds_instrumentation(detector: str) -> None:
+    """Timing builds must use the same settings as the build they measure."""
+    base = f"edgehax_esp32s3_pro_{detector}"
+    block = _env_block(_read(PLATFORMIO), f"{base}_perf")
+    assert f"extends = env:{base}" in block
+    assert "-DRP_PERF" in block
+    assert f"sdkconfig_path = sdkconfig.{base}" in block
+    flags = re.findall(r"-D\w+", block)
+    assert flags == ["-DRP_PERF"]
+
+
+def test_serial_output_is_one_line_per_block_not_per_frame() -> None:
+    """Printing 100 frames/s at 115200 baud would distort the measurement."""
+    assert "RP_PERF" not in _read(SIREN_C)
+    assert "printf" not in _read(SIREN_C)
 
 
 def test_dsp_params_header_is_generated() -> None:

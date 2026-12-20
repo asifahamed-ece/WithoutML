@@ -332,3 +332,39 @@ def test_cli_missing_file_no_strict():
     """Missing file without --strict: exit 0."""
     r = _cli(log_path=MISSING_FILE, strict=False)
     assert r.returncode == 0
+
+def test_cycles_use_the_reported_cpu_clock() -> None:
+    """The board runs at 160 MHz; cycles must not assume 240."""
+    from scripts.parse_device_metrics import parse_log
+
+    log = (
+        "RP_PERF boot env=ml free_heap=1 min_free_heap=1 stack_main=1 "
+        "reset_reason=1 cpu_mhz=160\n"
+        "RP_PERF block env=ml idx=0 kind=ml_block us=1000 rms=0.5 score=0.8 decision=1\n"
+    )
+    result = parse_log(log)
+    assert result["boot_ml"]["cpu_mhz"] == 160
+    assert result["blocks_ml"]["mean_cycles"] == 160_000
+
+
+def test_bench_records_are_kept_apart_from_live_blocks() -> None:
+    from scripts.parse_device_metrics import parse_log
+
+    log = (
+        "RP_PERF bench env=dsp idx=0 kind=dsp_block us=100 rms=0.1 score=0.8 decision=1\n"
+        "RP_PERF bench env=dsp idx=1 kind=dsp_block us=300 rms=0.1 score=0.8 decision=1\n"
+        "RP_PERF block env=dsp idx=0 kind=dsp_block us=900 rms=0.1 score=0.8 decision=0\n"
+    )
+    result = parse_log(log)
+    assert result["bench_dsp"]["count"] == 2
+    assert result["bench_dsp"]["mean_us"] == 200
+    assert result["blocks_dsp"]["count"] == 1
+    assert result["blocks_dsp"]["kind_counts"]["dsp_block"] == 1
+
+
+def test_cpu_load_is_time_per_second_of_audio() -> None:
+    """One block is 16640 samples = 1.04 s, for either detector."""
+    from scripts.parse_device_metrics import parse_log
+
+    log = "RP_PERF bench env=ml idx=0 kind=ml_block us=104000 rms=0 score=0 decision=0\n"
+    assert parse_log(log)["bench_ml"]["cpu_load_percent"] == 10.0

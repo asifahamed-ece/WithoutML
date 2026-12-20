@@ -30,7 +30,6 @@
 
 #include "esp_dsp.h"
 #include "esp_log.h"
-#include "esp_timer.h"
 #include "freertos/FreeRTOS.h"
 
 static const char *TAG = "siren_dsp";
@@ -79,11 +78,6 @@ typedef struct {
 static siren_dsp_state_t s_state;
 static int s_window_len = 0;
 
-/* RP_PERF accumulation */
-static int s_perf_frames = 0;
-static int64_t s_perf_total_us = 0;
-static int64_t s_perf_max_us = 0;
-
 /* ------------------------------------------------------------------ */
 /*  Helpers                                                           */
 /* ------------------------------------------------------------------ */
@@ -122,9 +116,6 @@ static void reset_state(void)
     s_state.off_count = 0;
     glide_reset();
     s_state.frame_idx = 0;
-    s_perf_frames = 0;
-    s_perf_total_us = 0;
-    s_perf_max_us = 0;
 }
 
 static void copy_cfg(siren_dsp_config_t *dst, const siren_dsp_config_t *src)
@@ -219,12 +210,10 @@ static void extract_frame_features(const float *frame, int n,
         s_fft_buf[2 * i + 1] = 0.0f;
     }
 
-    int64_t t_fft0 = esp_timer_get_time();
     dsps_fft2r_fc32(s_fft_buf, n);
     dsps_bit_rev_fc32(s_fft_buf, n);
     /* One real-input FFT: the result is already the full complex
      * spectrum in s_fft_buf[2*i], s_fft_buf[2*i+1] for bins 0..n-1. */
-    int64_t t_fft1 = esp_timer_get_time();
 
     /* Power spectral density |X[k]|^2 for bins 0..n/2. */
     for (int k = 0; k <= half; k++) {
@@ -349,8 +338,6 @@ static void extract_frame_features(const float *frame, int n,
     out->rms = rms;
     out->raw_conf = clipf(raw_conf, 0.0f, 1.0f);
 
-    (void)t_fft0;
-    (void)t_fft1;
 }
 
 /* ------------------------------------------------------------------ */
@@ -557,19 +544,11 @@ bool siren_dsp_process(const int16_t *pcm, int n,
         }
 
         frame_features_t feat;
-        int64_t t0 = esp_timer_get_time();
         extract_frame_features(s_frame, frame_size, &s_state.cfg, &feat);
         bool on = state_machine_step(&feat, &s_state.cfg);
-        int64_t t1 = esp_timer_get_time();
-        int us = (int)(t1 - t0);
 
         if (on) any_on = true;
         frames++;
-        s_perf_frames++;
-        s_perf_total_us += (t1 - t0);
-        if ((t1 - t0) > s_perf_max_us) s_perf_max_us = (t1 - t0);
-
-        RP_PERF_BLOCK(s_state.frame_idx, us, feat.rms, feat.raw_conf, on ? 1 : 0);
         s_state.frame_idx++;
 
         if (out_score != NULL) *out_score = feat.raw_conf;
