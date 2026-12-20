@@ -11,17 +11,27 @@ RescuePulse: <https://github.com/asifahamed-ece/RescuePulse> (pinned in
 
 ## Status
 
-All implementation tasks are complete:
+All implementation tasks are complete except on-device measurement:
 
 - **Host paths:** exact ML replica (parity rel-L2 ≈ 8e-8, class match) and
   hand-written DSP detector, tuned on dev only and frozen in
   `configs/dsp_params.json`.
+- **Public corpus:** built from the Sci Data 2022 emergency-siren and
+  road-noise recordings (`corpus/fetch_public.py --dataset sci_data_2022
+  --extract`), resampled to 16 kHz mono, split by source recording, with
+  3 s clips, SNR mixes and 8 s streams. A **leakage guard** drops every
+  file listed in the upstream CNN's own training manifest
+  (`datasets/manifest.csv`, pinned in `reference/UPSTREAM.md`) before
+  splitting — 50 siren + 730 road-noise files — so the ML model is never
+  scored on audio it was trained on.
 - **Firmware:** derived PlatformIO project with a compile-time ML/DSP
   selector; both environments build clean (`pio run -e
   edgehax_esp32s3_pro_ml|_dsp -d firmware`).
 - **Results:** `docs/results.md` — generated from `results/raw` by
   `scripts/make_report.py`, with tables in `results/tables/` and plots in
   `results/plots/`.
+- **Host test suite:** `PYTHONPATH=src python -m pytest tests -q` —
+  208 offline tests pass (no network, no audio download required).
 - **Not done (needs hardware):** on-device timing/CPU/RAM measurements.
   No ESP32-S3 was attached, so `results/device_metrics.json` is explicitly
   `PENDING`; `docs/hardware-measurement.md` is the runbook to fill it in.
@@ -56,9 +66,16 @@ carries a corpus-provenance warning.
   hop, adaptive noise floor, harmonic comb + valley subtraction,
   F0/modulation tracking, EMA + hysteresis + sustain debounce. No trained
   weights.
-- **Corpus:** Sci Data 2022 emergency-siren/road-noise dataset (CC0,
-  1800 WAVs) as primary source; synthetic wail/yelp/hi-lo + noise as
-  offline fallback; controlled SNR mixes.
+- **Corpus:** Sci Data 2022 emergency-siren/road-noise dataset (CC0)
+  as primary source, with the upstream CNN's training files excluded by
+  filename before splitting; deterministic capped sample of 120 siren +
+  120 road-noise source recordings produces 1,190 rows (833 clips, 238
+  sirens-in-noise streams, 119 noise-only streams; 832 dev / 358 test).
+  Synthetic wail/yelp/hi-lo + noise remains as the offline fallback.
+  Streams are 8 s after resampling (real recordings are shorter than
+  12 s); a siren recording shorter than its stream is looped with a 10 ms
+  crossfaded seam so it fills the post-onset window. Both sides are
+  levelled to a fixed RMS before mixing so the declared SNR is exact.
 - **Metrics:** precision/recall/F1 per mode and SNR, false alarms/hour,
   onset-to-detection latency distribution, CPU/RAM/flash (+ power if
   hardware is available). Dev/test split by source clip; DSP tuned on
