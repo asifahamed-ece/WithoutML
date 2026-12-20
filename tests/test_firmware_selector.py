@@ -196,7 +196,7 @@ def test_siren_dsp_matches_host_thresholds() -> None:
         "RP_DSP_HARMONICS": cfg.harmonics,
         "RP_DSP_SUSTAIN_ON_FRAMES": cfg.sustain_on_frames,
         "RP_DSP_SUSTAIN_OFF_FRAMES": cfg.sustain_off_frames,
-        "RP_DSP_SPAN_WINDOW_FRAMES": cfg.span_window_frames,
+        "RP_DSP_GLIDE_HOLD_FRAMES": cfg.glide_hold_frames,
     }
     for macro, expected in defaults.items():
         match = re.search(rf"#define\s+{macro}\s+([0-9.]+)f?", header)
@@ -208,18 +208,6 @@ def test_siren_dsp_matches_host_thresholds() -> None:
     # Same confidence weighting as extract_frame_features().
     assert "0.5f * harm_term + 0.3f * snr_term + 0.2f * band_term" in c_src
     assert "(out->band_ratio - 0.35f) / 0.20f" in c_src
-
-
-def test_siren_dsp_span_gate_closed_during_warmup() -> None:
-    """A steady tone must not fire: the gate stays closed before enough history."""
-    content = _read(SIREN_C)
-    assert "warm-up" in content.lower()
-    assert "min_f0_frames" in content
-    # the warm-up branch must set the gate closed, not open
-    assert re.search(
-        r"f0_hist_len\s*<\s*min_f0_frames\s*\)\s*\{\s*gate_open\s*=\s*false",
-        content,
-    ), "gate must be closed while the F0 history is still short"
 
 
 def test_rp_perf_macros_are_syntactically_valid() -> None:

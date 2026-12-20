@@ -40,7 +40,8 @@ commit only (see `reference/UPSTREAM.md`).
 - Features: RMS gate, siren-band energy ratio, noise-floor SNR,
   harmonic comb with valley subtraction, F0 tracking.
 - Temporal logic: EMA confidence + hysteresis + sustain counters +
-  F0-modulation (span) gate so steady tones do not trigger.
+  pitch-glide gate (`GlideGate`) so steady tones and horns do not trigger.
+  Two-tone (hi-lo) sirens do not glide and are a known miss.
 - All thresholds tuned on the **dev split only**, then frozen in
   `configs/dsp_params.json`. Test split is evaluated once, never tuned on.
 - Source clips (and everything derived from them) must not cross the

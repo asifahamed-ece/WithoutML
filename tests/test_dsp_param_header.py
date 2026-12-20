@@ -38,9 +38,9 @@ EXPECTED_MACROS = [
     "RP_DSP_CONF_OFF",
     "RP_DSP_SUSTAIN_ON_FRAMES",
     "RP_DSP_SUSTAIN_OFF_FRAMES",
-    "RP_DSP_SPAN_WINDOW_FRAMES",
-    "RP_DSP_MIN_SPAN_HZ",
-    "RP_DSP_SPAN_MIN_RAW_CONF",
+    "RP_DSP_GLIDE_HOLD_FRAMES",
+    "RP_DSP_MIN_GLIDE_HZ",
+    "RP_DSP_GLIDE_MIN_RAW_CONF",
     "RP_DSP_GATE_STEADY_TONES",
 ]
 
@@ -66,9 +66,12 @@ def _params() -> dict:
         "conf_off": 0.35,
         "sustain_on_frames": 3,
         "sustain_off_frames": 8,
-        "span_window_frames": 100,
-        "min_span_hz": 120.0,
-        "span_min_raw_conf": 0.25,
+        "track_keep_ratio": 0.4,
+        "track_max_step_bins": 1,
+        "track_max_gap_frames": 3,
+        "glide_hold_frames": 50,
+        "min_glide_hz": 120.0,
+        "glide_min_raw_conf": 0.25,
         "gate_steady_tones": True,
         "_meta": {
             "tuned_on": "dev",
@@ -111,7 +114,7 @@ def test_generator_basic_output(tmp_path: Path) -> None:
 
     assert "#define RP_DSP_CONF_ON 0.55f" in content
     assert "#define RP_DSP_CONF_OFF 0.35f" in content
-    assert "#define RP_DSP_MIN_SPAN_HZ 120.0f" in content
+    assert "#define RP_DSP_MIN_GLIDE_HZ 120.0f" in content
     assert "#define RP_DSP_GATE_STEADY_TONES 1" in content
     assert "#define RP_DSP_FRAME_SIZE 512" in content
     assert "#define RP_DSP_SAMPLE_RATE 16000" in content
@@ -147,8 +150,8 @@ def test_float_values_stay_float_literals(tmp_path: Path) -> None:
         "RP_DSP_EMA_ALPHA",
         "RP_DSP_CONF_ON",
         "RP_DSP_CONF_OFF",
-        "RP_DSP_MIN_SPAN_HZ",
-        "RP_DSP_SPAN_MIN_RAW_CONF",
+        "RP_DSP_MIN_GLIDE_HZ",
+        "RP_DSP_GLIDE_MIN_RAW_CONF",
         "RP_DSP_PRE_EMPH",
     ):
         line = next(l for l in content.splitlines() if l.startswith(f"#define {macro} "))

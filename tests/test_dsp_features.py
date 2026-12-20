@@ -92,7 +92,7 @@ def test_200hz_tone_not_found_below_search_band() -> None:
 def test_silence_no_nan_anywhere() -> None:
     cfg = DspConfig()
     feat = extract_frame_features(np.zeros(FRAME), cfg)
-    assert all(math.isfinite(value) for value in dataclasses.astuple(feat))
+    assert all(np.all(np.isfinite(value)) for value in dataclasses.astuple(feat))
     trace = DspDetector(cfg).process_stream(np.zeros(SR), sr=SR)
     assert np.all(np.isfinite(trace.times_s))
     assert np.all(np.isfinite(trace.scores))
@@ -178,3 +178,22 @@ def test_rescore_matches_extraction_with_the_same_config() -> None:
     assert [f.raw_conf for f in rescored] == pytest.approx(
         [f.raw_conf for f in expected]
     )
+
+
+def _horn(seconds: float) -> np.ndarray:
+    """Two-trumpet car horn: steady 400 + 500 Hz with strong overtones."""
+    t = np.arange(int(seconds * SR)) / SR
+    x = sum(np.sin(2 * np.pi * f * h * t + h) / h for f in (400.0, 500.0) for h in range(1, 8))
+    x = x + 0.2 * np.random.default_rng(5).standard_normal(t.size)
+    return 0.1 * x / np.sqrt(np.mean(x**2))
+
+
+def test_car_horn_audio_is_rejected() -> None:
+    assert not DspDetector(DspConfig()).process_stream(_horn(4.0), sr=SR).decisions.any()
+
+
+def test_wail_audio_is_detected() -> None:
+    from withoutml.corpus import make_synthetic_siren
+
+    wail = make_synthetic_siren("wail", 4.0, SR, np.random.default_rng(0))
+    assert DspDetector(DspConfig()).process_stream(0.3 * wail, sr=SR).decisions.any()

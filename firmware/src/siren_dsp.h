@@ -8,7 +8,7 @@
  * The maths mirrors the host reference implementation in
  * src/withoutml/dsp_detector.py exactly (periodic Hann, 512-pt rFFT,
  * PSD power, in-band median noise floor, harmonic comb with valley
- * subtraction, EMA + F0-span gate + hysteresis + sustain).  Keep the
+ * subtraction, EMA + pitch-glide gate + hysteresis + sustain).  Keep the
  * two in sync; tests/test_firmware_dsp_parity.py compiles siren_dsp.c on
  * the host and compares it with Python frame by frame.
  */
@@ -43,9 +43,12 @@ typedef struct {
     int   sustain_on_frames;    /* consecutive ON frames to latch ON */
     int   sustain_off_frames;   /* consecutive OFF frames to drop to IDLE */
 
-    int   span_window_frames;   /* rolling window for the F0-span gate */
-    float min_span_hz;          /* required F0 span (0 disables the gate) */
-    float span_min_raw_conf;    /* min raw_conf for a frame to enter the span */
+    float track_keep_ratio;     /* keep the track at this share of the best score */
+    int   track_max_step_bins;  /* largest pitch change per frame, in FFT bins */
+    int   track_max_gap_frames; /* frames a track survives without support */
+    float min_glide_hz;         /* smooth movement that opens the gate (0 = off) */
+    int   glide_hold_frames;    /* frames the gate stays open after a glide */
+    float glide_min_raw_conf;   /* min raw_conf for a frame to extend a track */
     int   gate_steady_tones;    /* 1 = require F0 modulation */
 } siren_dsp_config_t;
 
@@ -109,14 +112,23 @@ typedef struct {
 #ifndef RP_DSP_SUSTAIN_OFF_FRAMES
 #define RP_DSP_SUSTAIN_OFF_FRAMES         8
 #endif
-#ifndef RP_DSP_SPAN_WINDOW_FRAMES
-#define RP_DSP_SPAN_WINDOW_FRAMES       100
+#ifndef RP_DSP_TRACK_KEEP_RATIO
+#define RP_DSP_TRACK_KEEP_RATIO             0.4f
 #endif
-#ifndef RP_DSP_MIN_SPAN_HZ
-#define RP_DSP_MIN_SPAN_HZ            120.0f
+#ifndef RP_DSP_TRACK_MAX_STEP_BINS
+#define RP_DSP_TRACK_MAX_STEP_BINS             1
 #endif
-#ifndef RP_DSP_SPAN_MIN_RAW_CONF
-#define RP_DSP_SPAN_MIN_RAW_CONF       0.25f
+#ifndef RP_DSP_TRACK_MAX_GAP_FRAMES
+#define RP_DSP_TRACK_MAX_GAP_FRAMES            3
+#endif
+#ifndef RP_DSP_MIN_GLIDE_HZ
+#define RP_DSP_MIN_GLIDE_HZ               125.0f
+#endif
+#ifndef RP_DSP_GLIDE_HOLD_FRAMES
+#define RP_DSP_GLIDE_HOLD_FRAMES              50
+#endif
+#ifndef RP_DSP_GLIDE_MIN_RAW_CONF
+#define RP_DSP_GLIDE_MIN_RAW_CONF           0.3f
 #endif
 #ifndef RP_DSP_GATE_STEADY_TONES
 #define RP_DSP_GATE_STEADY_TONES          1
@@ -146,7 +158,7 @@ void siren_dsp_init(const siren_dsp_config_t *cfg);
 bool siren_dsp_process(const int16_t *pcm, int n,
                        float *out_score, float *out_f0_hz, int *out_frames);
 
-/* Clear EMA, counters and the F0-span history. */
+/* Clear EMA, counters and the pitch track. */
 void siren_dsp_reset(void);
 
 /* Frame size / hop used by the detector. */

@@ -12,7 +12,9 @@ CFG = DspConfig(ema_alpha=1.0, conf_on=0.5, sustain_on_frames=3, gate_steady_ton
 N = 100
 
 
-def _item(label: int, mode: str, loud_from: int | None, onset_s: float = 0.0) -> dict:
+def _item(
+    label: int, mode: str, loud_from: int | None, onset_s: float = 0.0, group: str = "a"
+) -> dict:
     """Features that rescore to full confidence from ``loud_from`` onwards."""
     feats = []
     for i in range(N):
@@ -25,7 +27,7 @@ def _item(label: int, mode: str, loud_from: int | None, onset_s: float = 0.0) ->
             )
         )
     return {
-        "item_id": "x", "label": label, "mode": mode, "onset_s": onset_s,
+        "item_id": "x", "group": group, "label": label, "mode": mode, "onset_s": onset_s,
         "times_s": np.arange(N) * 0.01, "features": feats,
     }
 
@@ -73,3 +75,25 @@ def test_lowest_false_alarm_rate_wins_when_nothing_meets_the_cap() -> None:
 
 def test_latency_breaks_recall_ties() -> None:
     assert _is_better(_score(0.8, 0.0, 1, 0.2), _score(0.8, 0.0, 0, 0.9), max_far=0.05)
+
+
+def test_false_alarm_rate_is_the_worst_capped_noise_group() -> None:
+    """Many road-noise clips must not hide a detector that fires on horns."""
+    items = [_item(0, "clip", None, group="public") for _ in range(9)]
+    items += [_item(0, "clip", 0, group="car_horn")]
+    score = _score_candidate(items, CFG)
+    assert score["false_alarm_rate"] == 1.0
+    assert score["group_rates"] == {"public": 0.0, "car_horn": 1.0}
+
+
+def test_uncapped_sounds_are_reported_but_do_not_drive_the_cap() -> None:
+    items = [_item(0, "clip", None, group="public"), _item(0, "clip", 0, group="church_bells")]
+    score = _score_candidate(items, CFG)
+    assert score["false_alarm_rate"] == 0.0
+    assert score["group_rates"]["church_bells"] == 1.0
+
+
+def test_recall_averages_siren_groups_equally() -> None:
+    items = [_item(1, "clip", 0, group="public") for _ in range(3)]
+    items += [_item(1, "clip", None, group="esc50")]
+    assert _score_candidate(items, CFG)["recall"] == 0.5

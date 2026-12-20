@@ -3,10 +3,12 @@
 
 Grid-searches the harmonic scoring reference and the temporal
 state-machine parameters. The winner has the highest siren recall among
-candidates whose false-alarm rate on noise items stays within
-``--max-false-alarm-rate`` (mean stream latency breaks ties). F1 is
+candidates whose false-alarm rate stays within
+``--max-false-alarm-rate`` for every capped noise group (mean stream latency breaks ties). F1 is
 reported but not optimised: the corpus is mostly sirens, so a detector
-that always fires scores a high F1. The chosen :class:`DspConfig` plus a
+that always fires scores a high F1. Rows are grouped by ``siren_type`` or
+``noise_type``; recall averages the siren groups, so a large group cannot
+hide a failure on a small one. ``--manifest`` can be given several times. The chosen :class:`DspConfig` plus a
 ``_meta`` block is written to ``configs/dsp_params.json``.
 
 Guards
@@ -28,6 +30,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import multiprocessing
 import sys
 from dataclasses import replace
 from datetime import datetime, timezone
@@ -57,15 +60,22 @@ from withoutml.dsp_detector import (  # noqa: E402
 # conf_off and sustain_off_frames are not searched: they only affect when a
 # detection ends, and scoring looks at the first detection of each item.
 FULL_GRID = {
-    "harm_ref": [12.0, 16.0, 20.0, 24.0],
-    "conf_on": [0.55, 0.65, 0.75],
-    "ema_alpha": [0.05, 0.1, 0.25],
-    "sustain_on_frames": [3, 10, 20],
-    # min_span_hz = 0 would disable the steady-tone gate; the DSP contract
+    "harm_ref": [16.0, 20.0],
+    "conf_on": [0.45, 0.55, 0.65],
+    "ema_alpha": [0.1, 0.25],
+    "sustain_on_frames": [3, 10],
+    "track_keep_ratio": [0.4, 0.6],
+    # min_glide_hz = 0 would disable the steady-tone gate; the DSP contract
     # requires steady tones to be rejected, so it is never a candidate.
-    "min_span_hz": [80.0, 160.0],
-    "span_window_frames": [50, 100],
+    "min_glide_hz": [93.75, 125.0, 156.25],
+    "glide_hold_frames": [50, 100],
 }
+
+# Everyday tonal sounds that really do glide or ring like a siren. They are
+# reported, but the cap is for what a roadside detector must reject.
+UNCAPPED_GROUPS = frozenset(
+    {"engine", "train", "clock_alarm", "church_bells", "crying_baby"}
+)
 
 QUICK_GRID = {name: [getattr(DspConfig(), name)] for name in FULL_GRID}
 
@@ -138,6 +148,10 @@ def _load_dev_items(
                 "item_id": record["item_id"],
                 "label": int(record["label"]),
                 "mode": record.get("mode", "clip"),
+                "group": str(
+                    record.get("siren_type" if int(record["label"]) else "noise_type")
+                    or ""
+                ),
                 "onset_s": record.get("onset_s"),
                 "times_s": np.asarray(times_s, dtype=float),
                 "features": features,
@@ -155,6 +169,7 @@ def _score_candidate(
     the detector reacted to the noise bed.
     """
     tp = fp = fn = tn = n_early = 0
+    hits: dict[tuple[int, str], list[bool]] = {}
     latencies: list[float] = []
     for item in items:
         decisions = run_state_machine(rescore_features(item["features"], cfg), cfg)
@@ -163,6 +178,7 @@ def _score_candidate(
         if item["label"] == 0:
             fp += detected
             tn += not detected
+            hits.setdefault((0, item["group"]), []).append(detected)
             continue
 
         latency = None
@@ -173,25 +189,53 @@ def _score_candidate(
                 detected = False
         tp += detected
         fn += not detected
+        hits.setdefault((1, item["group"]), []).append(detected)
         if detected and latency is not None:
             latencies.append(latency)
 
     metrics = _prf(tp, fp, fn)
-    far = fp / (fp + tn) if (fp + tn) else 0.0
+    rates = {key: float(np.mean(values)) for key, values in hits.items()}
+    capped = [v for (y, g), v in rates.items() if y == 0 and g not in UNCAPPED_GROUPS]
+    recalls = [v for (y, _), v in rates.items() if y == 1]
+    far = max(capped, default=0.0)
+    recall = float(np.mean(recalls)) if recalls else 0.0
+    specificity = tn / (tn + fp) if (tn + fp) else 0.0
     return {
         "tn": tn,
         "n_early": n_early,
         "false_alarm_rate": far,
-        "balanced_accuracy": 0.5 * (metrics["recall"] + 1.0 - far),
+        "balanced_accuracy": 0.5 * (metrics["recall"] + specificity),
         "tp": tp,
         "fp": fp,
         "fn": fn,
         "precision": metrics["precision"],
-        "recall": metrics["recall"],
+        "recall": recall,
+        "group_rates": {
+            f"siren:{g}" if y and (0, g) in rates else g: v
+            for (y, g), v in rates.items()
+        },
         "f1": metrics["f1"],
         "mean_latency_s": float(np.mean(latencies)) if latencies else float("nan"),
         "n_latencies": len(latencies),
     }
+
+
+_WORKER_ITEMS: list[dict] = []
+
+
+def _score_worker(cfg: DspConfig) -> dict:
+    return _score_candidate(_WORKER_ITEMS, cfg)
+
+
+def _score_all(items: list[dict], configs: list[DspConfig]):
+    """Score every config in order, in parallel when there are several."""
+    global _WORKER_ITEMS
+    if len(configs) == 1:
+        yield _score_candidate(items, configs[0])
+        return
+    _WORKER_ITEMS = items  # inherited by the forked workers, not pickled
+    with multiprocessing.get_context("fork").Pool() as pool:
+        yield from pool.imap(_score_worker, configs)
 
 
 # ---------------------------------------------------------------------------
@@ -201,7 +245,8 @@ def _score_candidate(
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Tune DSP siren detector parameters")
-    parser.add_argument("--manifest", required=True, help="Manifest JSONL path")
+    parser.add_argument("--manifest", required=True, action="append",
+                        help="Manifest JSONL path (repeatable)")
     parser.add_argument(
         "--split",
         required=True,
@@ -234,7 +279,8 @@ def main(argv: list[str] | None = None) -> int:
     if args.split == "test":
         raise SystemExit("refusing to tune on test")
 
-    manifest_path = Path(args.manifest)
+    manifest_paths = [Path(m) for m in args.manifest]
+    manifest_path = manifest_paths[0]
     out_path = Path(args.out)
     audio_root = Path(args.audio_root) if args.audio_root else None
 
@@ -249,8 +295,10 @@ def main(argv: list[str] | None = None) -> int:
         print(f"WARN: wrote {len(records)} synthetic rows to {manifest_path}")
 
     base_cfg = DspConfig()
-    print(f"Extracting frame features for dev rows of {manifest_path} ...")
-    items = _load_dev_items(manifest_path, base_cfg, audio_root=audio_root)
+    items = []
+    for path in manifest_paths:
+        print(f"Extracting frame features for dev rows of {path} ...")
+        items += _load_dev_items(path, base_cfg, audio_root=audio_root)
     print(f"  extracted features for {len(items)} dev items")
 
     grid = _build_param_grid(quick=args.quick)
@@ -258,9 +306,8 @@ def main(argv: list[str] | None = None) -> int:
 
     best: dict | None = None
     best_cfg: DspConfig | None = None
-    for idx, cand in enumerate(grid):
-        cfg = replace(base_cfg, **cand)
-        score = _score_candidate(items, cfg)
+    configs = [replace(base_cfg, **cand) for cand in grid]
+    for idx, (cfg, score) in enumerate(zip(configs, _score_all(items, configs))):
         score["grid_idx"] = idx
         if best is None or _is_better(score, best, args.max_false_alarm_rate):
             best = score
@@ -277,7 +324,7 @@ def main(argv: list[str] | None = None) -> int:
     out_dict = best_cfg.to_json()
     out_dict["_meta"] = {
         "tuned_on": "dev",
-        "manifest": str(manifest_path),
+        "manifest": ", ".join(str(p) for p in manifest_paths),
         "n_items": len(items),
         "grid_size": len(grid),
         "quick": bool(args.quick),
@@ -291,6 +338,7 @@ def main(argv: list[str] | None = None) -> int:
         "dev_early": best["n_early"],
         "dev_false_alarm_rate": best["false_alarm_rate"],
         "dev_balanced_accuracy": best["balanced_accuracy"],
+        "dev_group_rates": best["group_rates"],
         "max_false_alarm_rate": args.max_false_alarm_rate,
         "mean_latency_s": (
             None if np.isnan(best["mean_latency_s"]) else best["mean_latency_s"]

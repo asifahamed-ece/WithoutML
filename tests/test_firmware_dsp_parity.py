@@ -78,7 +78,10 @@ def _signals() -> dict[str, np.ndarray]:
     wail = np.asarray(make_synthetic_siren("wail", 2.0, SR, rng), dtype=float)
     wail = 0.2 * wail / np.sqrt(np.mean(wail**2))
     silence = np.zeros(SR // 4)
+    t = np.arange(2 * SR) / SR
+    horn = sum(np.sin(2 * np.pi * f * h * t) / h for f in (400, 500) for h in range(1, 8))
     return {
+        "horn_in_noise": 0.05 * horn + 0.3 * noise,
         "noise": noise,
         "wail": wail,
         "wail_in_noise": wail + noise,

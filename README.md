@@ -42,6 +42,8 @@ All implementation tasks are complete except on-device measurement:
 > from an earlier detector that fired on nearly all road noise (33 of 35 noise
 > clips, all 35 noise streams). Its scoring and tuning have since been fixed,
 > but the new detector has not been benchmarked on held-out test data yet.
+> It now needs a smoothly gliding pitch, which rejects horns but also misses
+> two-tone (hi-lo) sirens.
 
 Run on the **public** Sci Data 2022 test split (358 items: 251 3 s clips,
 72 siren-in-noise 8 s streams, 35 noise-only 8 s streams), using the
@@ -129,8 +131,10 @@ python corpus/fetch_public.py --dataset sci_data_2022 --extract
 python corpus/build_corpus.py --raw corpus/raw --out corpus/processed \
   --manifest corpus/manifests/benchmark_v1.jsonl \
   --include-public --public-only
+python corpus/build_esc50_dev.py   # labelled sirens + horns, dev only
 PYTHONPATH=src python scripts/tune_dsp.py \
   --manifest corpus/manifests/benchmark_v1.jsonl \
+  --manifest corpus/manifests/esc50_dev.jsonl \
   --split dev --out configs/dsp_params.json
 PYTHONPATH=src python scripts/gen_dsp_params_header.py
 PYTHONPATH=src python scripts/run_benchmark.py \

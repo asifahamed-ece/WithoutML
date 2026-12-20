@@ -1,7 +1,7 @@
 """Host DSP siren detector: per-frame features and raw confidence (Task 5).
 
 Scope is frame features + raw score only. Temporal logic (EMA,
-hysteresis, sustain counters, F0-span gate) is Task 6;
+hysteresis, sustain counters, pitch-glide gate) is Task 6;
 :meth:`DspDetector._decide` is the single replacement point for it.
 
 Design choices:
@@ -21,7 +21,6 @@ Design choices:
 
 from __future__ import annotations
 
-from collections import deque
 from dataclasses import dataclass, fields, replace
 from pathlib import Path
 import json
@@ -37,6 +36,7 @@ __all__ = [
     "frame_features_stream",
     "rescore_features",
     "DspDetector",
+    "GlideGate",
     "run_state_machine",
 ]
 
@@ -69,9 +69,13 @@ class DspConfig:
     conf_off: float = 0.35
     sustain_on_frames: int = 3
     sustain_off_frames: int = 8
-    span_window_frames: int = 100      # 1.0 s at 10 ms hop
-    min_span_hz: float = 120.0
-    span_min_raw_conf: float = 0.25    # frames counted in the span estimate
+    # Pitch tracker and glide gate (see GlideGate)
+    track_keep_ratio: float = 0.4      # keep the track if it scores this much of the best
+    track_max_step_bins: int = 1       # pitch change per frame, in 31.25 Hz bins
+    track_max_gap_frames: int = 3      # frames a track survives without support
+    min_glide_hz: float = 125.0        # smooth movement that marks a siren
+    glide_hold_frames: int = 50        # gate stays open this long after a glide
+    glide_min_raw_conf: float = 0.3    # weaker frames cannot extend a track
     gate_steady_tones: bool = True
 
     def to_json(self) -> dict:
@@ -126,6 +130,8 @@ class FrameFeatures:
     f0_hz: float
     raw_conf: float
     peak_hz: float
+    #: Comb score of every F0 candidate bin, for the pitch tracker.
+    comb_scores: np.ndarray | None = None
 
 
 @dataclass(eq=False)
@@ -287,6 +293,7 @@ def extract_frame_features(
         best_bin = int(candidates[best_pos])
         best_score = float(score_arr[best_pos])
     else:
+        score_arr = np.zeros(candidates.size, dtype=float)
         best_bin = int(candidates[0])
         best_score = 0.0
 
@@ -314,6 +321,7 @@ def extract_frame_features(
         f0_hz=float(f0_hz),
         raw_conf=float(raw_conf),
         peak_hz=float(peak_hz),
+        comb_scores=score_arr,
     )
 
 
@@ -346,6 +354,78 @@ def frame_features_stream(
 # ---------------------------------------------------------------------------
 
 
+class GlideGate:
+    """Opens when the tracked pitch glides smoothly, as a siren's does.
+
+    Horns, alarms and bells hold their pitch, but the frame-by-frame F0
+    estimate hops between multiples of it, so the plain range of recent F0
+    values looks like modulation. This gate follows one pitch instead: the
+    track moves at most ``track_max_step_bins`` per frame, keeps going while
+    its comb score is at least ``track_keep_ratio`` of the best candidate,
+    and restarts on the best candidate after ``track_max_gap_frames``
+    unsupported frames. Once one unbroken track covers ``min_glide_hz`` the
+    gate is open for ``glide_hold_frames`` frames.
+
+    Two-tone (hi-lo) sirens jump between fixed pitches and do not open it.
+    """
+
+    def __init__(self, cfg: DspConfig) -> None:
+        self.cfg = cfg
+        self.bin_hz = float(cfg.sample_rate) / float(cfg.frame_size)
+        self.first_bin = int(np.ceil(cfg.f0_min_hz / self.bin_hz))
+        self.reset()
+
+    def reset(self) -> None:
+        self.track: int | None = None
+        self.gap = 0
+        self.low = self.high = 0
+        self.hold = 0
+
+    def _start(self, position: int) -> None:
+        self.track = self.low = self.high = position
+        self.gap = 0
+
+    def _supported_position(self, feat: FrameFeatures, best: int) -> int | None:
+        """Where the track continues in this frame, or None."""
+        step = int(self.cfg.track_max_step_bins)
+        if feat.comb_scores is None:  # only the best pitch is known
+            return best if abs(best - self.track) <= step else None
+        low = max(0, self.track - step)
+        near = feat.comb_scores[low : self.track + step + 1]
+        offset = int(np.argmax(near))
+        if near[offset] < self.cfg.track_keep_ratio * feat.harmonic_score:
+            return None
+        return low + offset
+
+    def update(self, feat: FrameFeatures) -> bool:
+        cfg = self.cfg
+        strong = feat.raw_conf >= cfg.glide_min_raw_conf
+        best = int(round(feat.f0_hz / self.bin_hz)) - self.first_bin
+        position = None
+        if strong and self.track is not None:
+            position = self._supported_position(feat, best)
+
+        if position is not None:
+            self.track = position
+            self.gap = 0
+            self.low = min(self.low, position)
+            self.high = max(self.high, position)
+            if (self.high - self.low) * self.bin_hz >= cfg.min_glide_hz:
+                self.hold = int(cfg.glide_hold_frames)
+                self._start(position)
+        else:
+            self.gap += 1
+            if self.track is None or self.gap > cfg.track_max_gap_frames:
+                self.track = None
+                if strong:
+                    self._start(best)
+
+        is_open = self.hold > 0
+        if is_open:
+            self.hold -= 1
+        return is_open
+
+
 def run_state_machine(features_list: list[FrameFeatures], cfg: DspConfig) -> np.ndarray:
     """Run the temporal state machine over a list of ``FrameFeatures``.
 
@@ -359,16 +439,10 @@ def run_state_machine(features_list: list[FrameFeatures], cfg: DspConfig) -> np.
        zero and emits ``False``.
     2. **EMA:** ``ema = alpha*raw_conf + (1-alpha)*ema``; before the first
        non-quiet frame, ``ema`` is the frame's own ``raw_conf``.
-    3. **F0 modulation (span) gate:** a rolling window of recent F0
-       values (frames with ``raw_conf >= span_min_raw_conf``) is kept for
-       ``span_window_frames`` frames. Until the window holds at least
-       ``max(10, span_window_frames // 4)`` values the gate is closed, so
-       a steady tone cannot slip through during warm-up. Once enough
-       history exists, the span ``max(f0) - min(f0)`` must be at least
-       ``min_span_hz``; otherwise the gate is closed for this frame.
-       With the gate closed, IDLE gets no credit and ON counts the frame
-       as an off frame. Setting ``min_span_hz = 0.0`` or
-       ``gate_steady_tones = False`` disables the gate.
+    3. **Glide gate:** open for a while after the tracked pitch has moved
+       smoothly by ``min_glide_hz`` (see :class:`GlideGate`). With the gate
+       closed, IDLE gets no credit and ON counts the frame as an off frame.
+       ``min_glide_hz = 0.0`` or ``gate_steady_tones = False`` disables it.
     4. **Hysteresis + sustain:**
        - IDLE: an open gate and ``ema >= conf_on`` increments
          ``on_count``; at ``sustain_on_frames`` the state becomes ON and
@@ -387,15 +461,14 @@ def run_state_machine(features_list: list[FrameFeatures], cfg: DspConfig) -> np.
 
     decisions = np.zeros(n, dtype=bool)
     ema: float | None = None
-    f0_window: deque[float] = deque(maxlen=int(cfg.span_window_frames))
-    min_f0_frames = max(10, int(cfg.span_window_frames) // 4)
+    gate = GlideGate(cfg)
+    gate_enabled = bool(cfg.gate_steady_tones) and cfg.min_glide_hz > 0.0
     state_on = False
     on_count = 0
     off_count = 0
 
     for i, feat in enumerate(features_list):
         raw_conf = float(feat.raw_conf)
-        f0_hz = float(feat.f0_hz)
 
         # --- Rule 1: Quiet reset ---
         if raw_conf <= 0.0:
@@ -403,7 +476,7 @@ def run_state_machine(features_list: list[FrameFeatures], cfg: DspConfig) -> np.
             on_count = 0
             off_count = 0
             ema = 0.0
-            f0_window.clear()
+            gate.reset()
             decisions[i] = False
             continue
 
@@ -413,20 +486,8 @@ def run_state_machine(features_list: list[FrameFeatures], cfg: DspConfig) -> np.
         else:
             ema = cfg.ema_alpha * raw_conf + (1.0 - cfg.ema_alpha) * ema
 
-        # --- Rule 3: F0 modulation (span) gate ---
-        if raw_conf >= cfg.span_min_raw_conf:
-            f0_window.append(f0_hz)
-
-        gate_enabled = bool(cfg.gate_steady_tones) and cfg.min_span_hz > 0.0
-        if not gate_enabled:
-            gate_open = True
-        elif len(f0_window) < min_f0_frames:
-            # Not enough modulation history yet: stay closed so a steady
-            # tone cannot slip through during warm-up.
-            gate_open = False
-        else:
-            span = max(f0_window) - min(f0_window)
-            gate_open = span >= cfg.min_span_hz
+        # --- Rule 3: glide gate ---
+        gate_open = gate.update(feat) if gate_enabled else True
 
         # --- Rule 4: Hysteresis + sustain ---
         if not state_on:

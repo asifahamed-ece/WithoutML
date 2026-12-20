@@ -44,9 +44,12 @@ FIELDS: list[tuple[str, str]] = [
     ("conf_off", "float"),
     ("sustain_on_frames", "int"),
     ("sustain_off_frames", "int"),
-    ("span_window_frames", "int"),
-    ("min_span_hz", "float"),
-    ("span_min_raw_conf", "float"),
+    ("track_keep_ratio", "float"),
+    ("track_max_step_bins", "int"),
+    ("track_max_gap_frames", "int"),
+    ("min_glide_hz", "float"),
+    ("glide_hold_frames", "int"),
+    ("glide_min_raw_conf", "float"),
     ("gate_steady_tones", "bool"),
 ]
 
