@@ -19,7 +19,8 @@ cat results/raw/device_ml.txt results/raw/device_dsp.txt \
 `grep "Test: L2" results/raw/device_ml.txt` must show `PASS` twice. If not, the
 board's MFCCs are wrong and the ML results are invalid.
 
-With microphones connected, add `--seconds 300` to record live audio.
+With microphones connected, add `--seconds 60` to record live audio. Wait for
+`PLAY THE SOUND NOW`: the board does not listen during its self-test.
 
 ### Expected fields in `results/device_metrics.json`
 

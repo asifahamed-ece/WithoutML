@@ -62,14 +62,17 @@ def capture(port: str | None, out: Path, seconds: float | None, timeout: float) 
     """Return True when the end marker (or the requested duration) was reached."""
     out.parent.mkdir(parents=True, exist_ok=True)
     start = time.monotonic()
-    limit = seconds if seconds is not None else timeout
+    limit = timeout  # for the self-test; live recording restarts the clock
+    live = False
     link = None
     reset_sent = False
     pending = b""
     with open(out, "w", encoding="utf-8") as log:
+        if seconds is not None:
+            print("Self-test running, the board is not listening yet. Wait...")
         _show_bar(0)
         while time.monotonic() - start < limit:
-            if seconds is not None:
+            if live:
                 _show_bar(int(100 * (time.monotonic() - start) / seconds))
             try:
                 if link is None:
@@ -93,16 +96,19 @@ def capture(port: str | None, out: Path, seconds: float | None, timeout: float) 
                 line = raw.decode("utf-8", errors="replace").rstrip("\r")
                 log.write(line + "\n")
                 percent = bench_percent(line)
-                if seconds is None and percent is not None:
+                if not live and percent is not None:
                     _show_bar(percent)
                 elif re.search(r"\bE \(\d+\)|Guru Meditation|SIREN DETECTED", line):
                     print(f"\r{line:<{BAR_WIDTH + 8}}", flush=True)
-                if seconds is None and END_MARKER in line:
+                if not live and END_MARKER in line:
                     _show_bar(100)
-                    return True
-    if seconds is not None:
+                    if seconds is None:
+                        return True
+                    print(f"\n\a>>> PLAY THE SOUND NOW: listening for {seconds:g} s")
+                    live, start, limit = True, time.monotonic(), seconds
+    if live:
         _show_bar(100)
-    return seconds is not None
+    return live
 
 
 def main() -> int:
@@ -111,7 +117,7 @@ def main() -> int:
     parser.add_argument("--port", default=None,
                         help="serial port (default: find the ESP32-S3 by its USB name)")
     parser.add_argument("--seconds", type=float, default=None,
-                        help="record for this long instead of stopping after the speed test")
+                        help="after the self-test, keep recording live audio for this long")
     parser.add_argument("--timeout", type=float, default=180.0,
                         help="give up if the speed test has not finished by then")
     args = parser.parse_args()

@@ -41,3 +41,32 @@ def test_board_is_found_by_usb_id_whatever_its_port_number(tmp_path) -> None:
     board = tmp_path / "usb-Espressif_USB_JTAG_serial_debug_unit_AA-if00"
     board.symlink_to("/dev/ttyACM1")
     assert find_port(tmp_path) == str(board)
+
+
+def test_live_recording_is_timed_from_the_end_of_the_self_test(tmp_path, capsys) -> None:
+    """The board hears nothing during its ~36 s self-test, so it must not count."""
+    import os
+    import pty
+    import threading
+    import time
+    import tty
+
+    from scripts.capture_device_log import capture
+
+    master, slave = pty.openpty()
+    tty.setraw(slave)
+
+    def board() -> None:
+        time.sleep(1.0)
+        os.write(master, b"RP_PERF bench env=ml idx=49 kind=ml_block us=1 decision=0\r\n")
+        time.sleep(1.5)  # longer than the live recording below
+        os.write(master, b"RP_PERF boot env=ml cpu_mhz=160\r\n")
+        time.sleep(0.5)
+        os.write(master, b"W (40000) rescuepulse: SIREN DETECTED [CENTER]\r\n")
+
+    threading.Thread(target=board, daemon=True).start()
+    log = tmp_path / "live.txt"
+    assert capture(os.ttyname(slave), log, seconds=1.2, timeout=10)
+    assert "SIREN DETECTED" in log.read_text()
+    shown = capsys.readouterr().out
+    assert shown.index("PLAY THE SOUND NOW") < shown.index("SIREN DETECTED")
