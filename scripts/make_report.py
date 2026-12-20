@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Generate ``docs/results.md``, ``results/tables/*.csv`` and plots.
+"""Generate ``docs/results_v1.md``, ``results/tables/*.csv`` and plots.
 
 Reads the results CSVs produced by ``scripts/run_benchmark.py`` and writes
 the comparison document plus its tables and plots:
 
-* ``docs/results.md`` — measured ML-vs-DSP comparison
+* ``docs/results_v1.md`` — measured ML-vs-DSP comparison
 * ``results/tables/{quality,false_alarms_latency,by_snr,by_mode,by_siren_type}.csv``
 * ``results/plots/{recall_vs_snr,pr_curve,latency_cdf}.png``
 
@@ -58,7 +58,7 @@ def main(argv: list[str] | None = None) -> int:
         help="directory holding <detector>_<split>_<operating_point>.csv files",
     )
     parser.add_argument(
-        "--out", type=Path, default=REPO_ROOT / "docs" / "results.md"
+        "--out", type=Path, default=REPO_ROOT / "docs" / "results_v1.md"
     )
     parser.add_argument(
         "--tables", type=Path, default=REPO_ROOT / "results" / "tables"

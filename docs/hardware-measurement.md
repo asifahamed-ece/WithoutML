@@ -2,52 +2,24 @@
 
 **Board:** ESP32-S3 N16R8 (as in RescuePulse)
 
-## Capturing a Session
+## Speed test (USB only)
 
-The firmware (to be implemented by another agent) will emit single-line serial records
-prefixed with `RP_PERF`. Capture them with `pio device monitor` at 115200 baud.
-
-### ML environment
+The `_perf` builds time 100 stored audio blocks at startup, so no microphones
+or display are needed. The recorder resets the board and stops by itself.
 
 ```bash
-pio device monitor -e edgehax_esp32s3_pro_ml > results/device_log_ml.txt
+pio run -e edgehax_esp32s3_pro_ml_perf -d firmware -t upload
+python scripts/capture_device_log.py results/raw/device_ml.txt
+pio run -e edgehax_esp32s3_pro_dsp_perf -d firmware -t upload
+python scripts/capture_device_log.py results/raw/device_dsp.txt
+cat results/raw/device_ml.txt results/raw/device_dsp.txt \
+  | python scripts/parse_device_metrics.py - --out results/device_metrics.json
 ```
 
-### DSP environment
+`grep "Test: L2" results/raw/device_ml.txt` must show `PASS` twice. If not, the
+board's MFCCs are wrong and the ML results are invalid.
 
-```bash
-pio device monitor -e edgehax_esp32s3_pro_dsp > results/device_log_dsp.txt
-```
-
-Logs are gitignored via the `*.log` rule in `.gitignore`; no log fixture is committed — `tests/test_parse_device_metrics.py` uses inline string fixtures instead.
-
-### How to run the benchmark
-
-1. Flash the appropriate PlatformIO env (`edgehax_esp32s3_pro_ml` or
-   `edgehax_esp32s3_pro_dsp`).
-2. Start the serial monitor **before** starting the device so the boot log is captured.
-3. Play a siren clip into the mic (or line-in). 3-second clips are recommended.
-4. Speak or play the clip until you have at least ~200 blocks recorded in **both**
-   environments, e.g. `blocks > 200` each.
-5. Stop the monitor (Ctrl+C).
-
-A "good capture" has blocks from the same clip in both envs, with enough data points
-for statistical analysis.
-
-## Parsing
-
-The parser script lives at `scripts/parse_device_metrics.py`:
-
-```bash
-# Parse a single log file, output JSON
-python scripts/parse_device_metrics.py results/device_log_ml.txt --out results/device_metrics.json
-
-# Parse both envs, output to stdout (pipe both logs into stdin)
-cat results/device_log_ml.txt results/device_log_dsp.txt | python scripts/parse_device_metrics.py - --stdout
-
-# Parse with strict mode (exit 2 on PENDING)
-python scripts/parse_device_metrics.py results/device_log_ml.txt --strict
-```
+With microphones connected, add `--seconds 300` to record live audio.
 
 ### Expected fields in `results/device_metrics.json`
 
@@ -80,8 +52,7 @@ When no board is attached, the file contains:
 { "status": "PENDING", "reason": "no board attached on 2026-12-20" }
 ```
 
-The `"Current status: PENDING (no board attached on 2026-12-20)"` line is intended for
-the top of this runbook; update the date when a board becomes available.
+The status line at the end of this runbook says what has been measured.
 
 ## Power Measurement (optional, equipment required)
 
@@ -93,4 +64,4 @@ measurement is a distinct experiment and must not be mixed into the
 
 ---
 
-**Current status: PENDING (no board attached on 2026-12-20)**
+**Current status: speed test measured on 2026-12-20; live audio and power not measured.**
