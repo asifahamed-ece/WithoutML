@@ -54,14 +54,13 @@ def _modulated_features(raw_conf: float = 0.8, n_frames: int = 297,
 def test_sustained_wail() -> None:
     """sustained wail-like F0 sweep -> >=1 decision True.
 
-    The F0-span gate needs ``max(10, span_window_frames // 4)`` frames of
-    modulation history before it opens, so the first True index is at
-    least ``min_f0_frames - 1`` and at least ``sustain_on_frames - 1``.
+    The glide gate opens only once the tracked pitch has moved by
+    ``min_glide_hz``, and ``sustain_on_frames`` frames must follow.
     """
     cfg = DspConfig(ema_alpha=0.35, conf_on=0.55, conf_off=0.35,
                     sustain_on_frames=3, sustain_off_frames=8,
-                    span_window_frames=100, min_span_hz=120.0,
-                    span_min_raw_conf=0.25, gate_steady_tones=True)
+                    glide_hold_frames=50, min_glide_hz=125.0,
+                    glide_min_raw_conf=0.25, gate_steady_tones=True)
     features = _modulated_features(raw_conf=0.8)
     decisions = run_state_machine(features, cfg)
     assert decisions.any(), "Expected at least one True decision for sustained wail"
@@ -74,15 +73,13 @@ def test_sustained_wail() -> None:
 def test_steady_tone_gate_on() -> None:
     """steady 1000 Hz pure tone, RMS 0.3, 3 s -> zero True decisions with gate on.
 
-    The F0-span gate stays closed until the rolling window holds
-    ``max(10, span_window_frames // 4)`` frames, then stays closed while
-    the span is below ``min_span_hz``.  A constant F0 therefore never
-    opens the gate, so no frame may fire -- including during warm-up.
+    A constant F0 never glides, so the gate never opens and no frame may
+    fire, including at the start.
     """
     cfg = DspConfig(ema_alpha=0.35, conf_on=0.55, conf_off=0.35,
                     sustain_on_frames=3, sustain_off_frames=8,
-                    span_window_frames=100, min_span_hz=120.0,
-                    span_min_raw_conf=0.25, gate_steady_tones=True)
+                    glide_hold_frames=50, min_glide_hz=125.0,
+                    glide_min_raw_conf=0.25, gate_steady_tones=True)
     features = _make_features(raw_conf=0.8, f0_hz=1000.0, rms=0.3)
     decisions = run_state_machine(features, cfg)
     assert not decisions.any(), (
@@ -94,8 +91,8 @@ def test_steady_tone_gate_off() -> None:
     """same tone with gate_steady_tones=False fires (proves the gate is the rejector)."""
     cfg = DspConfig(ema_alpha=0.35, conf_on=0.55, conf_off=0.35,
                     sustain_on_frames=3, sustain_off_frames=8,
-                    span_window_frames=100, min_span_hz=120.0,
-                    span_min_raw_conf=0.25, gate_steady_tones=False)
+                    glide_hold_frames=50, min_glide_hz=125.0,
+                    glide_min_raw_conf=0.25, gate_steady_tones=False)
     features = _make_features(raw_conf=0.8, f0_hz=1000.0, rms=0.3)
     decisions = run_state_machine(features, cfg)
     assert decisions.any(), (
@@ -167,8 +164,8 @@ def test_quiet_reset() -> None:
     """
     cfg = DspConfig(ema_alpha=0.35, conf_on=0.55, conf_off=0.35,
                     sustain_on_frames=3, sustain_off_frames=8,
-                    span_window_frames=100, min_span_hz=120.0,
-                    span_min_raw_conf=0.25, gate_steady_tones=True)
+                    glide_hold_frames=50, min_glide_hz=125.0,
+                    glide_min_raw_conf=0.25, gate_steady_tones=True)
     # 10 frames: a siren burst, then a quiet reset, then more frames
     # to verify the rebuild of on_count after the reset.
     features = [
@@ -220,8 +217,8 @@ def test_off_hysteresis() -> None:
     """
     cfg = DspConfig(ema_alpha=0.35, conf_on=0.55, conf_off=0.35,
                     sustain_on_frames=3, sustain_off_frames=3,
-                    span_window_frames=100, min_span_hz=120.0,
-                    span_min_raw_conf=0.25, gate_steady_tones=True)
+                    glide_hold_frames=50, min_glide_hz=125.0,
+                    glide_min_raw_conf=0.25, gate_steady_tones=True)
 
     # First 3 frames push state ON, then 3 sub-conf-off frames
     # With gate_steady_tones and the gate logic, the gate must be open
@@ -294,3 +291,66 @@ def test_to_json_from_json_roundtrip() -> None:
     cfg3 = DspConfig.from_dict({"_meta": "test", "conf_on": 0.55, "conf_off": 0.35})
     assert cfg3.conf_on == 0.55
     assert cfg3.conf_off == 0.35
+
+
+# ────────────────────────────────────────────────────────────────────────
+# Glide gate: smooth pitch movement, not pitch-estimate jumps
+# ────────────────────────────────────────────────────────────────────────
+
+
+def _pitch_sequence(f0s, comb=None) -> list[FrameFeatures]:
+    return [
+        FrameFeatures(rms=0.5, band_ratio=0.8, noise_floor=0.1, snr=10.0,
+                      harmonic_score=10.0, f0_hz=float(f), raw_conf=0.9,
+                      peak_hz=1000.0,
+                      comb_scores=None if comb is None else comb[i])
+        for i, f in enumerate(f0s)
+    ]
+
+
+def test_horn_with_jumping_pitch_estimate_is_rejected() -> None:
+    """A steady horn's estimate hops between multiples; that is not a glide."""
+    features = _pitch_sequence([500.0, 1000.0, 750.0, 500.0, 1500.0] * 60)
+    assert not run_state_machine(features, DspConfig()).any()
+
+
+def test_glide_survives_short_tracking_gaps() -> None:
+    cfg = DspConfig()
+    f0s = [f.f0_hz for f in _modulated_features()]
+    for i in range(20, len(f0s), 25):
+        f0s[i : i + cfg.track_max_gap_frames] = [312.5] * cfg.track_max_gap_frames
+    assert run_state_machine(_pitch_sequence(f0s), cfg).any()
+
+
+def _comb(peaks: dict[float, float]) -> np.ndarray:
+    """Comb scores per candidate bin (312.5-1781.25 Hz), given {hz: score}."""
+    scores = np.zeros(48)
+    for hz, value in peaks.items():
+        scores[round(hz / 31.25) - 10] = value
+    return scores
+
+
+def test_tracker_stays_on_steady_horn_when_a_multiple_is_briefly_stronger() -> None:
+    combs = [_comb({500.0: 8.0, 1000.0: 10.0 if i % 2 else 5.0}) for i in range(300)]
+    f0s = [1000.0 if i % 2 else 500.0 for i in range(300)]
+    assert not run_state_machine(_pitch_sequence(f0s, combs), DspConfig()).any()
+
+
+def test_tracker_follows_a_glide_hidden_behind_a_stronger_steady_tone() -> None:
+    glide = [f.f0_hz for f in _modulated_features()]
+    combs, f0s = [], []
+    for i, f in enumerate(glide):
+        masked = i >= 5  # the steady tone takes over after the track has started
+        combs.append(_comb({f: 8.0, 1781.25: 10.0 if masked else 0.0}))
+        f0s.append(1781.25 if masked else f)
+    assert run_state_machine(_pitch_sequence(f0s, combs), DspConfig()).any()
+
+
+def test_extraction_provides_comb_scores_matching_the_best_pitch() -> None:
+    from withoutml.dsp_detector import extract_frame_features
+
+    t = np.arange(512) / 16000.0
+    frame = sum(a * np.sin(2 * np.pi * 1000.0 * h * t) for h, a in ((1, 0.3), (2, 0.1)))
+    feat = extract_frame_features(frame, DspConfig())
+    assert feat.comb_scores.max() == feat.harmonic_score
+    assert (10 + int(np.argmax(feat.comb_scores))) * 31.25 == feat.f0_hz

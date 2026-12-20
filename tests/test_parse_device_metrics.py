@@ -61,7 +61,13 @@ MISSING_FILE = "/tmp/this_file_does_not_exist_log_12345.txt"
 # Helper: capture CLI result
 # ---------------------------------------------------------------------------
 
-def _cli(log_path: str | None = None, *, stdout: bool = False, strict: bool = False) -> subprocess.CompletedProcess:
+def _cli(
+    log_path: str | None = None,
+    *,
+    stdout: bool = False,
+    strict: bool = False,
+    out: str | None = None,
+) -> subprocess.CompletedProcess:
     args = ["python", "-m", "scripts.parse_device_metrics"]
     if log_path:
         args.append(log_path)
@@ -69,7 +75,10 @@ def _cli(log_path: str | None = None, *, stdout: bool = False, strict: bool = Fa
         args.append("--stdout")
     if strict:
         args.append("--strict")
-    return subprocess.run(args, capture_output=True, text=True)
+    # Never write to the default --out: that is the real device_metrics.json.
+    with tempfile.TemporaryDirectory() as tmp:
+        out = os.path.join(tmp, "metrics.json") if out is None else out
+        return subprocess.run([*args, "--out", out], capture_output=True, text=True)
 
 
 # ---------------------------------------------------------------------------
@@ -284,24 +293,14 @@ def test_cli_smoke_stdout():
     os.unlink(f.name)
 
 
-def test_cli_smoke_file():
-    """CLI smoke test writing to --out file."""
-    with tempfile.NamedTemporaryFile(mode="w", suffix=".txt", delete=False) as f:
-        f.write(TWO_ENV_LOG)
-        f.flush()
-        outpath = f.name + ".json"
-    r = _cli(log_path=f.name, stdout=False)
-    # The --out default is "results/device_metrics.json", not the temp file path
-    # So it would use the default. Let me just test with --stdout instead.
-    os.unlink(f.name)
-    # Actually let me just test properly
-    with tempfile.NamedTemporaryFile(mode="w", suffix=".txt", delete=False) as f:
-        f.write(TWO_ENV_LOG)
-        f.flush()
-        r = _cli(log_path=f.name, stdout=True)
-        assert r.returncode == 0
-        parsed = json.loads(r.stdout)
-        assert parsed["status"] == "ok"
+def test_cli_smoke_file(tmp_path):
+    """The CLI writes its JSON to the --out file."""
+    log = tmp_path / "log.txt"
+    log.write_text(TWO_ENV_LOG)
+    out = tmp_path / "metrics.json"
+    r = _cli(log_path=str(log), out=str(out))
+    assert r.returncode == 0
+    assert json.loads(out.read_text())["status"] == "ok"
 
 
 def test_cli_strict_pending():
@@ -332,3 +331,39 @@ def test_cli_missing_file_no_strict():
     """Missing file without --strict: exit 0."""
     r = _cli(log_path=MISSING_FILE, strict=False)
     assert r.returncode == 0
+
+def test_cycles_use_the_reported_cpu_clock() -> None:
+    """The board runs at 160 MHz; cycles must not assume 240."""
+    from scripts.parse_device_metrics import parse_log
+
+    log = (
+        "RP_PERF boot env=ml free_heap=1 min_free_heap=1 stack_main=1 "
+        "reset_reason=1 cpu_mhz=160\n"
+        "RP_PERF block env=ml idx=0 kind=ml_block us=1000 rms=0.5 score=0.8 decision=1\n"
+    )
+    result = parse_log(log)
+    assert result["boot_ml"]["cpu_mhz"] == 160
+    assert result["blocks_ml"]["mean_cycles"] == 160_000
+
+
+def test_bench_records_are_kept_apart_from_live_blocks() -> None:
+    from scripts.parse_device_metrics import parse_log
+
+    log = (
+        "RP_PERF bench env=dsp idx=0 kind=dsp_block us=100 rms=0.1 score=0.8 decision=1\n"
+        "RP_PERF bench env=dsp idx=1 kind=dsp_block us=300 rms=0.1 score=0.8 decision=1\n"
+        "RP_PERF block env=dsp idx=0 kind=dsp_block us=900 rms=0.1 score=0.8 decision=0\n"
+    )
+    result = parse_log(log)
+    assert result["bench_dsp"]["count"] == 2
+    assert result["bench_dsp"]["mean_us"] == 200
+    assert result["blocks_dsp"]["count"] == 1
+    assert result["blocks_dsp"]["kind_counts"]["dsp_block"] == 1
+
+
+def test_cpu_load_is_time_per_second_of_audio() -> None:
+    """One block is 16640 samples = 1.04 s, for either detector."""
+    from scripts.parse_device_metrics import parse_log
+
+    log = "RP_PERF bench env=ml idx=0 kind=ml_block us=104000 rms=0 score=0 decision=0\n"
+    assert parse_log(log)["bench_ml"]["cpu_load_percent"] == 10.0

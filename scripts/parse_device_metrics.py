@@ -10,8 +10,9 @@ This module provides:
 
 Typical record types (prefix RP_PERF):
 
-  RP_PERF boot env=<ml|dsp> free_heap=<bytes> min_free_heap=<bytes> stack_main=<bytes> reset_reason=<str>
-  RP_PERF block env=<ml|dsp> idx=<n> kind=<ml_block|dsp_frame> us=<int> rms=<float> score=<float> decision=<0|1>
+  RP_PERF boot env=<ml|dsp> free_heap=<bytes> min_free_heap=<bytes> stack_main=<bytes> reset_reason=<str> cpu_mhz=<int>
+  RP_PERF bench ...  same fields as block, from the built-in test vectors
+  RP_PERF block env=<ml|dsp> idx=<n> kind=<ml_block|dsp_block> us=<int> rms=<float> score=<float> decision=<0|1>
   RP_PERF fft  env=<ml|dsp> idx=<n> us=<int>
   RP_PERF flash env=<ml|dsp> app_bytes=<int> free_bytes=<int>
   RP_PERF done env=<ml|dsp> blocks=<n> mean_us=<float> p95_us=<float> max_us=<float>
@@ -37,7 +38,12 @@ _RP_PERF_PREFIX = re.compile(r"^RP_PERF\s+", re.ASCII)
 # Match key=value where value is non-whitespace (covers ints, floats, and strings like env=ml)
 _KEY_VAL_RE = re.compile(r"(?P<key>\w+)=(?P<value>\S+)", re.ASCII)
 
-VALID_TYPES = {"boot", "block", "fft", "flash", "done"}
+VALID_TYPES = {"boot", "block", "bench", "fft", "flash", "done"}
+
+#: Older logs without ``cpu_mhz`` predate the 160 MHz fix and assumed this.
+DEFAULT_CPU_MHZ = 240
+#: Both detectors are timed per 16640-sample block at 16 kHz.
+BLOCK_AUDIO_S = 1.04
 
 
 def _parse_one_line(line: str) -> Optional[dict[str, Any]]:
@@ -195,6 +201,7 @@ def parse_log(text: str) -> dict:
                 "min_free_heap": int(last["min_free_heap"]),
                 "stack_main": int(last["stack_main"]),
                 "reset_reason": str(last["reset_reason"]),
+                "cpu_mhz": int(last.get("cpu_mhz", DEFAULT_CPU_MHZ)),
             }
         else:
             result[f"boot_{env}"] = {
@@ -202,15 +209,19 @@ def parse_log(text: str) -> dict:
                 "min_free_heap": 0,
                 "stack_main": 0,
                 "reset_reason": "",
+                "cpu_mhz": DEFAULT_CPU_MHZ,
             }
+    mhz = {env: result[f"boot_{env}"]["cpu_mhz"] for env in ("ml", "dsp")}
 
     # --- block: aggregate per env, kind breakdown ---
-    for env in ("ml", "dsp"):
-        block_recs = [r for r in records if r.get("type") == "block" and r.get("env") == env]
+    sections = [(e, t, n) for t, n in (("block", "blocks"), ("bench", "bench"))
+                for e in ("ml", "dsp")]
+    for env, rec_type, name in sections:
+        block_recs = [r for r in records if r.get("type") == rec_type and r.get("env") == env]
         us_vals = [float(r["us"]) for r in block_recs]
 
         # kind counts
-        kind_counts: dict[str, int] = {"ml_block": 0, "dsp_frame": 0}
+        kind_counts: dict[str, int] = {"ml_block": 0, "dsp_block": 0, "dsp_frame": 0}
         for r in block_recs:
             k = r.get("kind", "")
             if k in kind_counts:
@@ -218,21 +229,22 @@ def parse_log(text: str) -> dict:
 
         s = _stats(us_vals) if us_vals else {"mean": 0.0, "median": 0.0, "p95": 0.0, "max": 0.0}
 
-        result[f"blocks_{env}"] = {
+        result[f"{name}_{env}"] = {
             "count": len(block_recs),
             "mean_us": s["mean"],
             "median_us": s["median"],
             "p95_us": s["p95"],
             "max_us": s["max"],
             "kind_counts": kind_counts,
+            "cpu_load_percent": round(100.0 * s["mean"] / (BLOCK_AUDIO_S * 1e6), 3),
             "mean_ms": round(s["mean"] / 1000.0, 6),
             "median_ms": round(s["median"] / 1000.0, 6),
             "p95_ms": round(s["p95"] / 1000.0, 6),
             "max_ms": round(s["max"] / 1000.0, 6),
-            "mean_cycles": int(s["mean"] * 240),
-            "median_cycles": int(s["median"] * 240),
-            "p95_cycles": int(s["p95"] * 240),
-            "max_cycles": int(s["max"] * 240),
+            "mean_cycles": int(s["mean"] * mhz[env]),
+            "median_cycles": int(s["median"] * mhz[env]),
+            "p95_cycles": int(s["p95"] * mhz[env]),
+            "max_cycles": int(s["max"] * mhz[env]),
         }
 
     # --- fft ---
@@ -250,9 +262,9 @@ def parse_log(text: str) -> dict:
             "mean_ms": round(s["mean"] / 1000.0, 6),
             "p95_ms": round(s["p95"] / 1000.0, 6),
             "max_ms": round(s["max"] / 1000.0, 6),
-            "mean_cycles": int(s["mean"] * 240),
-            "p95_cycles": int(s["p95"] * 240),
-            "max_cycles": int(s["max"] * 240),
+            "mean_cycles": int(s["mean"] * mhz[env]),
+            "p95_cycles": int(s["p95"] * mhz[env]),
+            "max_cycles": int(s["max"] * mhz[env]),
         }
 
     # --- flash ---
@@ -303,9 +315,9 @@ def parse_log(text: str) -> dict:
                 "mean_ms": round(mean_val / 1000.0, 6),
                 "p95_ms": round(p95_val / 1000.0, 6),
                 "max_ms": round(max_val / 1000.0, 6),
-                "mean_cycles": int(mean_val * 240),
-                "p95_cycles": int(p95_val * 240),
-                "max_cycles": int(max_val * 240),
+                "mean_cycles": int(mean_val * mhz[env]),
+                "p95_cycles": int(p95_val * mhz[env]),
+                "max_cycles": int(max_val * mhz[env]),
             }
         else:
             result[f"done_{env}"] = None

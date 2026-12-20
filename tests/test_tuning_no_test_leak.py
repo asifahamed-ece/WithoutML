@@ -154,8 +154,8 @@ def test_quick_grid_is_small() -> None:
     assert len(full) < 3000
     for cand in full:
         # the steady-tone gate can never be disabled by tuning
-        assert cand["min_span_hz"] > 0.0
-        assert cand["conf_off"] < cand["conf_on"]
+        assert cand["min_glide_hz"] > 0.0
+        assert DspConfig().conf_off < cand["conf_on"]
 
 
 def test_tuned_config_is_valid_dspconfig() -> None:
@@ -169,7 +169,7 @@ def test_tuned_config_is_valid_dspconfig() -> None:
     assert data["_meta"]["tuned_on"] == "dev"
     assert data["_meta"]["grid_size"] >= 1
     assert cfg.gate_steady_tones is True
-    assert cfg.min_span_hz > 0.0, "steady-tone gate must stay enabled in the frozen cfg"
+    assert cfg.min_glide_hz > 0.0, "steady-tone gate must stay enabled in the frozen cfg"
     assert cfg.conf_off < cfg.conf_on
     assert cfg.frame_size == 512 and cfg.hop_size == 160 and cfg.sample_rate == 16000
     assert set(cfg.to_json()) == {

@@ -196,7 +196,7 @@ def test_siren_dsp_matches_host_thresholds() -> None:
         "RP_DSP_HARMONICS": cfg.harmonics,
         "RP_DSP_SUSTAIN_ON_FRAMES": cfg.sustain_on_frames,
         "RP_DSP_SUSTAIN_OFF_FRAMES": cfg.sustain_off_frames,
-        "RP_DSP_SPAN_WINDOW_FRAMES": cfg.span_window_frames,
+        "RP_DSP_GLIDE_HOLD_FRAMES": cfg.glide_hold_frames,
     }
     for macro, expected in defaults.items():
         match = re.search(rf"#define\s+{macro}\s+([0-9.]+)f?", header)
@@ -210,24 +210,24 @@ def test_siren_dsp_matches_host_thresholds() -> None:
     assert "(out->band_ratio - 0.35f) / 0.20f" in c_src
 
 
-def test_siren_dsp_span_gate_closed_during_warmup() -> None:
-    """A steady tone must not fire: the gate stays closed before enough history."""
-    content = _read(SIREN_C)
-    assert "warm-up" in content.lower()
-    assert "min_f0_frames" in content
-    # the warm-up branch must set the gate closed, not open
-    assert re.search(
-        r"f0_hist_len\s*<\s*min_f0_frames\s*\)\s*\{\s*gate_open\s*=\s*false",
-        content,
-    ), "gate must be closed while the F0 history is still short"
+@pytest.mark.parametrize("detector", ["ml", "dsp"])
+def test_perf_env_only_adds_instrumentation(detector: str) -> None:
+    """Timing builds must use the same settings as the build they measure."""
+    base = f"edgehax_esp32s3_pro_{detector}"
+    block = _env_block(_read(PLATFORMIO), f"{base}_perf")
+    assert f"extends = env:{base}" in block
+    assert "-DRP_PERF" in block
+    assert f"sdkconfig_path = sdkconfig.{base}" in block
+    flags = re.findall(r"-D\w+", block)
+    assert flags == ["-DRP_PERF"]
+    # esptool works through either USB socket; esp-builtin needs the native one
+    assert "upload_protocol = esptool" in block
 
 
-def test_rp_perf_macros_are_syntactically_valid() -> None:
-    content = _read(SIREN_H)
-    # the disabled branch must be a valid do/while block, not 'do {}/(void)x'
-    assert "do {}/(void)" not in content
-    assert "#define RP_PERF_BLOCK" in content
-    assert "while (0)" in content
+def test_serial_output_is_one_line_per_block_not_per_frame() -> None:
+    """Printing 100 frames/s at 115200 baud would distort the measurement."""
+    assert "RP_PERF" not in _read(SIREN_C)
+    assert "printf" not in _read(SIREN_C)
 
 
 def test_dsp_params_header_is_generated() -> None:

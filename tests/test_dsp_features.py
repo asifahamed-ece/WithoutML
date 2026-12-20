@@ -13,6 +13,7 @@ from withoutml.dsp_detector import (
     DspDetector,
     extract_frame_features,
     frame_features_stream,
+    rescore_features,
 )
 
 SR = 16000
@@ -91,7 +92,7 @@ def test_200hz_tone_not_found_below_search_band() -> None:
 def test_silence_no_nan_anywhere() -> None:
     cfg = DspConfig()
     feat = extract_frame_features(np.zeros(FRAME), cfg)
-    assert all(math.isfinite(value) for value in dataclasses.astuple(feat))
+    assert all(np.all(np.isfinite(value)) for value in dataclasses.astuple(feat))
     trace = DspDetector(cfg).process_stream(np.zeros(SR), sr=SR)
     assert np.all(np.isfinite(trace.times_s))
     assert np.all(np.isfinite(trace.scores))
@@ -144,3 +145,55 @@ def test_steady_tone_rejected_when_gate_enabled() -> None:
 def test_sample_rate_mismatch_raises() -> None:
     with pytest.raises(ValueError, match="sample rate mismatch"):
         DspDetector().process_stream(np.zeros(SR), sr=8000)
+
+
+def _lowpassed_noise(cutoff_hz: float, n: int = SR) -> np.ndarray:
+    """Noise whose spectrum is empty above ``cutoff_hz``, like resampled road audio."""
+    spec = np.fft.rfft(np.random.default_rng(1).standard_normal(n))
+    spec[np.fft.rfftfreq(n, 1.0 / SR) > cutoff_hz] = 0.0
+    x = np.fft.irfft(spec, n)
+    return 0.1 * x / np.sqrt(np.mean(x**2))
+
+
+def test_snr_ignores_empty_spectrum_outside_the_siren_band() -> None:
+    cfg = DspConfig()
+    full = frame_features_stream(_lowpassed_noise(8000.0), cfg)[1]
+    empty_top = frame_features_stream(_lowpassed_noise(5000.0), cfg)[1]
+    assert np.median([f.snr for f in empty_top]) == pytest.approx(
+        np.median([f.snr for f in full]), abs=1.0
+    )
+
+
+def test_band_limited_noise_does_not_reach_detection_confidence() -> None:
+    cfg = DspConfig()
+    feats = frame_features_stream(_lowpassed_noise(5000.0), cfg)[1]
+    assert np.median([f.raw_conf for f in feats]) < cfg.conf_on
+
+
+def test_rescore_matches_extraction_with_the_same_config() -> None:
+    signal = _harmonic_frame(SR // 4) * 0.1 + _lowpassed_noise(5000.0, SR // 4)
+    other = DspConfig(harm_ref=30.0, snr_min_db=10.0, snr_ref_db=50.0)
+    rescored = rescore_features(frame_features_stream(signal, DspConfig())[1], other)
+    expected = frame_features_stream(signal, other)[1]
+    assert [f.raw_conf for f in rescored] == pytest.approx(
+        [f.raw_conf for f in expected]
+    )
+
+
+def _horn(seconds: float) -> np.ndarray:
+    """Two-trumpet car horn: steady 400 + 500 Hz with strong overtones."""
+    t = np.arange(int(seconds * SR)) / SR
+    x = sum(np.sin(2 * np.pi * f * h * t + h) / h for f in (400.0, 500.0) for h in range(1, 8))
+    x = x + 0.2 * np.random.default_rng(5).standard_normal(t.size)
+    return 0.1 * x / np.sqrt(np.mean(x**2))
+
+
+def test_car_horn_audio_is_rejected() -> None:
+    assert not DspDetector(DspConfig()).process_stream(_horn(4.0), sr=SR).decisions.any()
+
+
+def test_wail_audio_is_detected() -> None:
+    from withoutml.corpus import make_synthetic_siren
+
+    wail = make_synthetic_siren("wail", 4.0, SR, np.random.default_rng(0))
+    assert DspDetector(DspConfig()).process_stream(0.3 * wail, sr=SR).decisions.any()

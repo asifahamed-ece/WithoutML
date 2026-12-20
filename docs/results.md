@@ -1,120 +1,111 @@
 # ML vs non-ML siren detection on ESP32-S3
 
-Comparison of RescuePulse's INT8 CNN siren classifier and a hand-written DSP detector on the same 16 kHz capture pipeline and the same audio, evaluated on the **test** split.
+RescuePulse's INT8 CNN against a hand-written DSP detector: same held-out audio
+on a PC, and speed measured on the same ESP32-S3.
 
-- Manifest: `corpus/manifests/benchmark_v1.jsonl` (corpus: **public**)
-- Items scored: ml=358, ml-raw=358, dsp=358
-- Public audio: 119 siren + 119 road-noise source recordings from the Sci Data 2022 release (16 kHz mono), split by source. Every recording whose filename appears in the upstream CNN's training manifest (`datasets/manifest.csv`, pinned commit) was excluded before splitting (`src/withoutml/leakage.py`), so neither path is scored on the other's training audio.
-- Streams: 8 s streams mix a real siren over a road-noise bed drawn from the same split; a siren shorter than the post-onset window is looped with a 10 ms crossfaded seam.
-- DSP thresholds tuned on the dev split only, then frozen in `configs/dsp_params.json`; the test split is evaluated once.
+## Summary
 
-### Operating points
+| | ML (CNN + 4-window vote) | DSP | Better |
+|---|---|---|---|
+| Sirens detected within 10 s | 29% | 70% | DSP |
+| Median delay, when detected | 4.6 s | 1.4 s | DSP |
+| Horn streams with a false alarm | 0% | 32% | ML |
+| Traffic and engine streams with a false alarm | 0% | 18% | ML |
+| Time to process 1.04 s of audio | 330 ms | 145 ms | DSP |
+| Load on one core at 160 MHz | 31.7% | 13.9% | DSP |
+| Static RAM, whole firmware | 283.7 KB | 209.1 KB | DSP |
+| Flash, whole firmware | 622 KB | 280 KB | DSP |
 
-A 3 s clip is shorter than the ML detector's 4.16 s vote window (`4 × 1.04 s`), so the ML *system* cannot fire on a lone clip by construction. ML is therefore reported twice and never as a single number:
+ML rarely raises a false alarm but misses most of these sirens. DSP is faster,
+smaller and finds more sirens, but false-alarms too often to control a traffic
+light alone. Neither is ready for that job as it stands.
 
-- **INT8 CNN (system vote)** — the shipped firmware path: 0.75 confidence gate plus 4-window/3-vote consensus. The only fair ML number for `stream` rows.
-- **INT8 CNN (raw block)** — per-block argmax without the vote. The only meaningful ML number for 3 s `clip` rows, and an upper bound for the system vote.
-- **Hand-written DSP** — its per-frame decision already is the shipped behaviour, so it has a single operating point.
+## Accuracy on held-out audio (PC)
 
-## Quality by evaluation mode
+| Measure (level 0.1) | n | groups | ML (4-window vote) | DSP |
+|---|---|---|---|---|
+| Siren detected within 2.5 s | 240 | 73 | 0% (0-0) | 50% (40-60) |
+| Siren detected within 5 s | 240 | 73 | 18% (12-24) | 62% (52-72) |
+| Siren detected within 10 s | 240 | 73 | 29% (21-38) | 70% (60-79) |
+| Siren detected at any time | 240 | 73 | 34% (25-43) | 73% (64-82) |
+| Siren detected within 10 s, 20 dB SNR | 80 | 73 | 39% (28-49) | 71% (61-81) |
+| Siren detected within 10 s, 10 dB SNR | 80 | 73 | 34% (23-44) | 75% (65-84) |
+| Siren detected within 10 s, 0 dB SNR | 80 | 73 | 15% (8-23) | 62% (51-73) |
+| False alarm before the siren | 240 | 73 | 0% (0-0) | 1% (0-3) |
+| False alarm: bird | 10 | 10 | 0% (0-0) | 40% (10-70) |
+| False alarm: church_bell | 10 | 10 | 0% (0-0) | 40% (10-70) |
+| False alarm: dog | 10 | 8 | 0% (0-0) | 40% (11-70) |
+| False alarm: engine | 40 | 38 | 0% (0-0) | 18% (7-29) |
+| False alarm: horn | 77 | 60 | 0% (0-0) | 27% (17-39) |
+| False alarm: hornbase | 60 | 10 | 0% (0-0) | 38% (13-63) |
+| False alarm: music | 10 | 10 | 0% (0-0) | 30% (0-60) |
+| False alarm: rain | 10 | 10 | 0% (0-0) | 30% (0-60) |
+| False alarm: speech | 10 | 10 | 10% (0-30) | 50% (20-80) |
+| False alarm: traffic | 37 | 33 | 0% (0-0) | 19% (8-32) |
 
-| detector | operating_point | clip_n | clip_precision | clip_recall | clip_f1 | stream_n | stream_precision | stream_recall | stream_f1 |
-|---|---|---|---|---|---|---|---|---|---|
-| ml | default | 251 | 0.000 | 0.000 | 0.000 | 72 | 1.000 | 0.486 | 0.654 |
-| ml-raw | raw | 251 | 1.000 | 0.792 | 0.884 | 72 | 1.000 | 0.861 | 0.925 |
-| dsp | default | 251 | 0.864 | 0.972 | 0.915 | 72 | 1.000 | 1.000 | 1.000 |
+### Effect of loudness
 
-`clip` = isolated 3 s recordings; `stream` = 8 s streams with a siren onset at a randomised phase. Compare like with like: the `clip` columns are ML-raw vs DSP, the `stream` columns are ML-system vs DSP.
+| Level (RMS) | Detector | Siren within 10 s | Horn false alarm | Traffic + engine false alarm | Median delay |
+|---|---|---|---|---|---|
+| 0.05 | ml | 23% (15-31) | 0% (0-0) | 0% (0-0) | 4.5 s |
+| 0.05 | dsp | 68% (57-77) | 27% (16-38) | 13% (6-21) | 1.7 s |
+| 0.1 | ml | 29% (21-38) | 0% (0-0) | 0% (0-0) | 4.6 s |
+| 0.1 | dsp | 70% (60-79) | 32% (20-45) | 18% (10-27) | 1.4 s |
+| 0.2 | ml | 41% (32-52) | 1% (0-2) | 5% (1-11) | 5.6 s |
+| 0.2 | dsp | 70% (60-79) | 34% (22-47) | 18% (10-27) | 1.3 s |
 
-## False alarms and latency
+### How it was tested
 
-| detector | operating_point | n_false_alarms | noise_hours | false_alarms_per_hour | latency_n | latency_mean_s | latency_median_s | latency_p95_s | latency_max_s |
-|---|---|---|---|---|---|---|---|---|---|
-| ml | default | 0 | 0.0778 | 0.00 | 35 | 3.759 | 3.640 | 3.900 | 3.900 |
-| ml-raw | raw | 0 | 0.0778 | 0.00 | 62 | 1.589 | 1.560 | 2.860 | 3.900 |
-| dsp | default | 35 | 0.0778 | 450.00 | 72 | 0.110 | 0.047 | 0.721 | 1.882 |
+- **Audio:** 294 FSD50K and UrbanSound8K recordings
+  (`corpus/holdout_v2_sources.csv`) and 60 HornBase horn streams.
+- **No known leakage:** recordings were compared by waveform with the sireNNet,
+  Sci Data and ESC-50 audio behind the CNN's training set and the DSP tuning;
+  29 possible matches were removed. The CNN's 646 `mixed_sound_*` training clips
+  (a Kaggle set) were not checked, so some overlap is still possible.
+- **Fixed in advance:** rules, thresholds and the recording list were committed
+  before the single scoring run. The result must not be used for tuning.
+- **Same decisions as the firmware:** both detectors decide once per 1.04 s
+  block. DSP decisions are tested against the compiled firmware C code.
 
-False alarms come from noise-only streams (`noise_stream` rows); latency is onset → first decision over `stream` rows and may be negative when a detector fires before the annotated onset.
+### Limits
 
-## Recall vs SNR
+- The sirens are worldwide and of mixed types, not Indian ambulances.
+- Short sirens are looped, and siren mixes use recorded traffic.
+- The smaller negative classes have only 10 recordings each.
+- HornBase has 10 recording scenes, so its interval is wide.
+- The DSP detector needs a gliding pitch, so it misses two-tone (hi-lo) sirens.
 
-| detector | operating_point | recall@-5dB | recall@0dB | recall@5dB | recall@10dB | recall@15dB | recall@clean |
-|---|---|---|---|---|---|---|---|
-| ml | default | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 |
-| ml-raw | raw | 0.528 | 0.750 | 0.806 | 0.889 | 0.889 | 0.889 |
-| dsp | default | 1.000 | 1.000 | 0.972 | 0.972 | 0.944 | 0.944 |
+## Speed on the ESP32-S3
 
-![Recall vs SNR](../results/plots/recall_vs_snr.png)
+100 blocks of stored audio per detector, 160 MHz, `-Og` build, no microphones:
 
-## Per-mode detail
-
-| detector | operating_point | mode | n | precision | recall | f1 |
-|---|---|---|---|---|---|---|
-| ml | default | clip | 251 | 0.000 | 0.000 | 0.000 |
-| ml | default | stream | 72 | 1.000 | 0.486 | 0.654 |
-| ml | default | noise_stream | 35 | 0.000 | 0.000 | 0.000 |
-| ml-raw | raw | clip | 251 | 1.000 | 0.792 | 0.884 |
-| ml-raw | raw | stream | 72 | 1.000 | 0.861 | 0.925 |
-| ml-raw | raw | noise_stream | 35 | 0.000 | 0.000 | 0.000 |
-| dsp | default | clip | 251 | 0.864 | 0.972 | 0.915 |
-| dsp | default | stream | 72 | 1.000 | 1.000 | 1.000 |
-| dsp | default | noise_stream | 35 | 0.000 | 0.000 | 0.000 |
-
-`noise_stream` rows are scored only here and in the false-alarm rate: folding pure noise into precision/recall would mix "did it fire on a siren" with "did it fire on nothing".
-
-## Recall by siren type
-
-| detector | operating_point | recall@public |
+| | ML | DSP |
 |---|---|---|
-| ml | default | 0.122 |
-| ml-raw | raw | 0.809 |
-| dsp | default | 0.979 |
+| Mean per 1.04 s block | 330.2 ms | 144.7 ms |
+| 95th percentile | 330.3 ms | 145.1 ms |
+| Maximum | 330.6 ms | 146.0 ms |
+| Load on one core | 31.7% | 13.9% |
 
-![Precision-Recall](../results/plots/pr_curve.png)
+DSP is 2.3 times faster. ML also uses a 200 KB tensor arena in external PSRAM.
+Both load figures cover the detector only, not capture, display or direction
+finding. Raw figures: `results/device_metrics.json`.
 
-![Latency CDF](../results/plots/latency_cdf.png)
+The board passes ML parity: MFCC error 0.00000 on both stored clips, and siren
+confidence 0.94 as on the PC. It failed at first (error 0.337, confidence 0.66)
+because upstream's FFT buffer is not aligned for the S3's SIMD instructions.
+Upstream RescuePulse has the same source line, so its builds may be affected,
+depending on where the linker places the buffer.
 
-## On-device cost
+## Not measured yet
 
-**PENDING — no ESP32-S3 attached.** `results/device_metrics.json` records the measurement as pending. Flash an env, capture the `RP_PERF` serial log and run `scripts/parse_device_metrics.py` (see `docs/hardware-measurement.md`). Until then the only on-device numbers available are the static build sizes:
-
-| env | flash used | RAM used |
-|---|---|---|
-| `edgehax_esp32s3_pro_ml` | 59.3 % (622 KB) | 86.6 % (284 KB) |
-| `edgehax_esp32s3_pro_dsp` | 26.6 % (279 KB) | 63.8 % (209 KB) |
-
-Both figures come from the `pio run` size report and are reproducible with `pio run -e <env> -d firmware`.
-
-## Where ML wins / where DSP wins
-
-- 3 s clips (ML raw block vs DSP): DSP leads on F1, 0.915 vs 0.884.
-- 8 s streams (ML system vs DSP): DSP leads on F1, 1.000 vs 0.654.
-- Onset → detection is faster for dsp: mean 0.110 s vs 3.759 s (ml). The ML path cannot report before its 4.16 s block plus vote window has filled.
-- ml raises fewer false alarms on noise-only audio: 0.00/h vs 450.00/h (dsp).
-- The DSP path needs no trained weights, no TFLite runtime and no MFCC front-end: one 512-point FFT plus a harmonic search per 10 ms frame, in a smaller binary and with a fraction of the RAM (see on-device cost above).
-- The DSP thresholds were tuned on dev only and the test split was scored once; the ML constants are the upstream firmware values, never fitted here. Neither side was selected on the data it is reported on.
+Live detection through the INMP441 microphones, and power use.
 
 ## Reproduce
 
 ```bash
-PYTHONPATH=src python scripts/verify_ml_parity.py
-# public corpus (Sci Data 2022, ~2.29 GB) — the leakage guard needs
-# datasets/manifest.csv from scripts/fetch_upstream_assets.py
-python corpus/fetch_public.py --dataset sci_data_2022 --extract
-python corpus/build_corpus.py --raw corpus/raw --out corpus/processed \
-  --manifest corpus/manifests/benchmark_v1.jsonl \
-  --include-public --public-only
-PYTHONPATH=src python scripts/tune_dsp.py \
-  --manifest corpus/manifests/benchmark_v1.jsonl \
-  --split dev --out configs/dsp_params.json
-PYTHONPATH=src python scripts/gen_dsp_params_header.py
-PYTHONPATH=src python scripts/run_benchmark.py \
-  --manifest corpus/manifests/benchmark_v1.jsonl \
-  --split test --detector both --out results/raw
-PYTHONPATH=src python scripts/run_benchmark.py \
-  --manifest corpus/manifests/benchmark_v1.jsonl \
-  --split test --detector ml --operating-point raw \
-  --out results/raw
-PYTHONPATH=src python scripts/make_report.py \
-  --manifest corpus/manifests/benchmark_v1.jsonl --split test
+PYTHONPATH=src python scripts/run_holdout.py
 ```
+
+The audio is not redistributed. For the board, see
+[hardware-measurement.md](hardware-measurement.md). The older benchmark is in
+[results_v1.md](results_v1.md).

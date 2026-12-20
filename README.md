@@ -11,8 +11,6 @@ RescuePulse: <https://github.com/asifahamed-ece/RescuePulse> (pinned in
 
 ## Status
 
-All implementation tasks are complete except on-device measurement:
-
 - **Host paths:** exact ML replica (parity rel-L2 ≈ 8e-8, class match) and
   hand-written DSP detector, tuned on dev only and frozen in
   `configs/dsp_params.json`.
@@ -27,64 +25,28 @@ All implementation tasks are complete except on-device measurement:
 - **Firmware:** derived PlatformIO project with a compile-time ML/DSP
   selector; both environments build clean (`pio run -e
   edgehax_esp32s3_pro_ml|_dsp -d firmware`).
-- **Results:** `docs/results.md` — generated from `results/raw` by
-  `scripts/make_report.py`, with tables in `results/tables/` and plots in
-  `results/plots/`.
-- **Host test suite:** `PYTHONPATH=src python -m pytest tests -q` —
-  208 offline tests pass (no network, no audio download required).
-- **Not done (needs hardware):** on-device timing/CPU/RAM measurements.
-  No ESP32-S3 was attached, so `results/device_metrics.json` is explicitly
-  `PENDING`; `docs/hardware-measurement.md` is the runbook to fill it in.
+- **Results:** [`docs/results.md`](docs/results.md), from a held-out test on a
+  PC and speed tests on a real ESP32-S3.
+- **Not done:** live microphone tests and power measurement.
 
-## Measured results — host software benchmark
+## Measured results
 
-Run on the **public** Sci Data 2022 test split (358 items: 251 3 s clips,
-72 siren-in-noise 8 s streams, 35 noise-only 8 s streams), using the
-frozen `configs/dsp_params.json` tuned on the 832-item dev split only
-(dev F1 0.887). Test split scored once.
+| | ML (CNN + 4-window vote) | DSP |
+|---|---|---|
+| Sirens detected within 10 s | 29% | **70%** |
+| Median delay, when detected | 4.6 s | **1.4 s** |
+| Horn streams with a false alarm | **0%** | 32% |
+| Traffic and engine streams with a false alarm | **0%** | 18% |
+| Time to process 1.04 s of audio on the ESP32-S3 | 330 ms | **145 ms** |
+| Load on one core at 160 MHz | 31.7% | **13.9%** |
+| Static RAM, whole firmware | 283.7 KB | **209.1 KB** |
+| Flash, whole firmware | 622 KB | **280 KB** |
 
-| operating point | 3 s clip F1 | 8 s stream F1 | stream latency (mean) | false alarms/h |
-|---|---|---|---|---|
-| INT8 CNN, system vote | 0.000 | 0.654 | 3.759 s | 0.00 |
-| INT8 CNN, raw block | 0.884 | 0.925 | 1.589 s | 0.00 |
-| Hand-written DSP | 0.915 | 1.000 | 0.110 s | 450.00 |
-
-Recall @ SNR (clips):
-
-| detector | −5 dB | 0 dB | 5 dB | 10 dB | 15 dB | clean |
-|---|---|---|---|---|---|---|
-| INT8 CNN, raw block | 0.528 | 0.750 | 0.806 | 0.889 | 0.889 | 0.889 |
-| Hand-written DSP | 1.000 | 1.000 | 0.972 | 0.972 | 0.944 | 0.944 |
-
-Read `docs/results.md` before quoting these numbers — it explains why ML
-is reported twice (3 s clips are shorter than the 4.16 s vote window),
-carries the full tables/plots, and states the leakage guard.
-
-> **Corpus and leakage caveat:** the manifest
-> (`corpus/manifests/benchmark_v1.jsonl`, 832 dev / 358 test rows) is
-> built from the Sci Data 2022 public recordings (119 siren + 119
-> road-noise source recordings after exclusion). RescuePulse's pinned
-> `datasets/manifest.csv` is the manifest its CNN was trained from;
-> 730 of 902 road-noise and 50 of 932 siren files in this release share
-> an exact filename with it, so every one of those files was **excluded
-> before splitting** (`src/withoutml/leakage.py`) — the CNN is never
-> scored on its own training audio. Streams are 8 s (real recordings are
-> too short for 12 s); short sirens are looped with a 10 ms crossfade so
-> they fill the post-onset window. The DSP was tuned on dev only; the
-> test split was evaluated once. On-device measurements remain
-> `PENDING` (no ESP32-S3 attached); the firmware sizes below are from
-> `pio run` and are real.
-
-### Host software test suite
-
-```text
-PYTHONPATH=src python -m pytest tests -q      -> 208 passed (offline, no network)
-PYTHONPATH=src python scripts/verify_ml_parity.py -> PASS
-    MFCC rel L2 8.44e-8 (siren) / 7.36e-8 (noise), class match
-PYTHONPATH=src python scripts/gen_dsp_params_header.py --check -> up to date
-pio run -e edgehax_esp32s3_pro_ml  -> flash 59.3 % (622 KB), RAM 86.6 % (284 KB)
-pio run -e edgehax_esp32s3_pro_dsp -> flash 26.6 % (279 KB), RAM 63.8 % (209 KB)
-```
+ML rarely raises a false alarm but misses most of these sirens. DSP is faster,
+smaller and finds more sirens, but false-alarms too often. Accuracy was scored
+once on recordings used for neither training nor tuning, as far as could be
+checked. The sirens are worldwide, not specifically Indian ambulances. See
+[`docs/results.md`](docs/results.md) for intervals, method and limits.
 
 ## Approach
 
@@ -124,8 +86,10 @@ python corpus/fetch_public.py --dataset sci_data_2022 --extract
 python corpus/build_corpus.py --raw corpus/raw --out corpus/processed \
   --manifest corpus/manifests/benchmark_v1.jsonl \
   --include-public --public-only
+python corpus/build_esc50_dev.py   # labelled sirens + horns, dev only
 PYTHONPATH=src python scripts/tune_dsp.py \
   --manifest corpus/manifests/benchmark_v1.jsonl \
+  --manifest corpus/manifests/esc50_dev.jsonl \
   --split dev --out configs/dsp_params.json
 PYTHONPATH=src python scripts/gen_dsp_params_header.py
 PYTHONPATH=src python scripts/run_benchmark.py \
