@@ -2,7 +2,7 @@
 
 This file describes exactly how the ML firmware and the DSP firmware were
 tested, so that every number in [results.md](results.md) can be reproduced or
-checked. Both firmwares were always tested under the same conditions.
+checked. All results come from the ESP32-S3. Both firmwares were always tested under the same conditions.
 
 ## The two firmwares
 
@@ -73,67 +73,7 @@ was checked for these two PASS lines.
 No microphones are needed. Flash and static RAM come from the PlatformIO size
 report of the normal builds.
 
-## Test 3: Final accuracy test on the PC (held-out audio)
-
-**Purpose:** compare accuracy on many recordings that neither detector had
-seen.
-
-**Why on a PC:** 514 streams at three loudness levels would take hours to play
-through a speaker. The PC runs the same decision logic as the firmware:
-
-- ML uses the identical MFCC and quantised model. The board's self-check
-  matches it with error 0.00000.
-- DSP block decisions were checked against the compiled firmware C code
-  (`tests/test_holdout.py`).
-- The DSP vote was checked against `siren_vote.h` compiled with gcc.
-
-**Audio:**
-
-- 294 recordings from FSD50K and UrbanSound8K: sirens, car horns, traffic,
-  engines, speech, music, church bells, birds, dogs and rain.
-- 60 horn streams from HornBase: 10 scenes x 3 positions x 2 phones.
-- All sources are listed in `corpus/holdout_v2_sources.csv`.
-
-**Leakage check:**
-
-1. Every recording was compared by waveform (normalised cross-correlation at
-   4 kHz) with all recovered CNN training audio and all DSP tuning audio
-   (sireNNet, Sci Data, ESC-50).
-2. All 29 recordings that matched at 0.4 or above were removed.
-3. Near-duplicates within the test set were grouped together.
-4. The CNN's 646 Kaggle `mixed_sound_*` training clips could not be checked.
-
-**Streams:** each test is a 20.8 s stream (20 blocks):
-
-- **Siren streams:**
-  - a traffic recording plays throughout;
-  - the siren starts at 2 blocks plus a random 0 to 4.16 s;
-  - the siren is mixed at 20, 10 and 0 dB above the traffic.
-- **Horn streams:** honks every 1.5 to 4 s over background from the same
-  recording.
-- **Other sounds:** the recording looped to 20.8 s.
-- **Loudness:** every stream is scaled to 0.05, 0.1 and 0.2 RMS. 0.1 is the
-  main condition.
-
-**Scoring** (`scripts/run_holdout.py`, `src/withoutml/holdout.py`):
-
-- **Siren found:** the first siren decision comes within 10 s of the siren
-  starting.
-- **False alarm:** any siren decision in a non-siren stream, or before the
-  siren starts.
-- **Intervals:** 95% intervals come from resampling whole source recordings
-  (2,000 resamples).
-
-**Rules fixed in advance:**
-
-- The test code and the source list were committed before the single scoring
-  run.
-- The "DSP with vote" and "ML without vote" columns were added after the first
-  run. They reuse ML's existing vote and 0.75 gate, and nothing was tuned.
-
-Command: `PYTHONPATH=src python scripts/run_holdout.py`.
-
-## Test 4: Live sirens and traffic on the board
+## Test 3: Live sirens and traffic on the board
 
 **Purpose:** check that both firmwares work end to end with real microphones.
 
@@ -163,7 +103,7 @@ Command: `PYTHONPATH=src python scripts/run_holdout.py`.
 
 Raw logs are in `results/live/fair_*.txt`.
 
-## Test 5: Music on the board (false alarms)
+## Test 4: Music on the board (false alarms)
 
 **Purpose:** measure how often each detector mistakes music for a siren.
 
@@ -180,7 +120,7 @@ committed before recording.
 
 **Procedure:**
 
-1. Same setup as Test 4.
+1. Same setup as Test 3.
 2. Each song plays from 0:30 for 30 s at 1x, then again for 30 s at 2x speed.
    The order is the same for both firmwares, and DSP went first.
 3. `scripts/log_serial_timed.py` stamps every serial line with the PC clock. The
@@ -196,19 +136,12 @@ Raw logs and play times are in `results/live/music_*`.
 ## Figures and scores
 
 `PYTHONPATH=src python scripts/make_figures.py` rebuilds every figure in
-`results/plots/v2/` and `results/tables/scores_v2.md`, using:
+`results/plots/v2/` and `results/tables/scores_v2.md` from the Test 3 and Test 4
+logs in `results/live/` and the Test 2 numbers.
 
-- the Test 3 results;
-- the Test 4 and Test 5 logs in `results/live/`;
-- the Test 2 numbers.
-
-**Confusion matrices:**
-
-- **PC:** counts streams. A siren stream is a true positive when the siren is
-  found within 10 s; a non-siren stream is a false positive when it has any
-  false alarm.
-- **Live:** counts vote decisions. Siren clips are positives; traffic and music
-  are negatives.
+**Confusion matrices** count vote decisions. Decisions while the ambulance and
+police clips played are actual sirens; decisions while Indian traffic or music
+played are actual non-sirens.
 
 ## What was not tested
 

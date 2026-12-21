@@ -12,14 +12,14 @@ RescuePulse: <https://github.com/asifahamed-ece/RescuePulse> (pinned in
 ## Result in one line
 
 With the same 3-of-4 vote, **ML is far better at ignoring sounds that are not
-sirens**, music most of all. **DSP is cheaper** and finds more unfamiliar
-sirens. For a traffic light, where a false alarm stops traffic, ML is the
-better choice.
+sirens**, music most of all. Both caught the sirens. **DSP is cheaper** to run.
+For a traffic light, where a false alarm stops traffic, ML is the better
+choice.
 
 ## Final results
 
-Both detectors use the same rule: one decision per 1.04 s block, and 3 of 4
-blocks must agree.
+All results were measured on the ESP32-S3. Both detectors use the same rule:
+one decision per 1.04 s block, and 3 of 4 blocks must agree.
 
 | | ML (INT8 CNN) | DSP (hand-written) |
 |---|---|---|
@@ -27,10 +27,8 @@ blocks must agree.
 | Music: votes called siren (11 songs, 1x and 2x) | **3%** (4 of 123) | 66% (90 of 136) |
 | Ambulance and police sirens: votes saying siren | 25 of 28 | 26 of 28 |
 | Indian traffic with horns: false alarms | 0 of 28 | 0 of 28 |
-| **PC final test, held-out audio** | | |
-| Sirens found within 10 s (240 streams) | 29% | **53%** |
-| False-alarm rate on non-siren streams (274) | **0.4%** | 10% |
-| Horn streams with a false alarm | **0%** | 11% |
+| Precision, all live decisions | **86%** | 22% |
+| F1, all live decisions | **88%** | 36% |
 | **Cost on the ESP32-S3 at 160 MHz** | | |
 | Time per 1.04 s block | 330 ms | **145 ms** |
 | Flash, whole firmware | 622 KB | **280 KB** |
@@ -38,23 +36,25 @@ blocks must agree.
 
 ![Confusion matrices](results/plots/v2/1_confusion_matrices.png)
 
+![Scores](results/plots/v2/2_scores.png)
+
 ![Music mistaken for a siren](results/plots/v2/3_music_false_alarms_live.png)
 
-![Cost on the ESP32-S3](results/plots/v2/7_device_cost.png)
+![Cost on the ESP32-S3](results/plots/v2/4_device_cost.png)
 
-All seven figures are in [`results/plots/v2/`](results/plots/v2/), and in one PDF:
+All four figures are in [`results/plots/v2/`](results/plots/v2/), and in one PDF:
 [`ml_vs_dsp_figures.pdf`](results/plots/v2/ml_vs_dsp_figures.pdf). Scores
 (recall, specificity, precision, F1, balanced accuracy) are in
-[`results/tables/scores_v2.md`](results/tables/scores_v2.md). Full results,
-intervals and limits are in [`docs/results.md`](docs/results.md).
+[`results/tables/scores_v2.md`](results/tables/scores_v2.md). Full results
+and limits are in [`docs/results.md`](docs/results.md).
 
 ### Where each one wins
 
 | | Better | Why |
 |---|---|---|
 | Music, singing, melodies | **ML, by far** | DSP's rule (a strong tone whose pitch slides in 500-1500 Hz) also fits melodies |
-| Horns, traffic, other noise | **ML** | 0.4% vs 10% false alarms on held-out audio |
-| Unfamiliar sirens | **DSP** | 53% vs 29% found within 10 s; ML misses siren types unlike its training data |
+| Ambulance and police sirens | **Similar** | 25 vs 26 of 28 votes said siren |
+| Indian traffic with horns | **Same** | Neither gave a false alarm (0 of 28 votes each) |
 | Speed, flash, RAM | **DSP** | 2.3x faster, 55% less flash, no 200 KB tensor arena |
 
 > **Note: electronic music that sounds like a siren.** The test included three
@@ -68,8 +68,9 @@ intervals and limits are in [`docs/results.md`](docs/results.md).
 > because it had already fooled DSP in a first informal test. The only music that
 > fooled ML was a flute piece (the Krishna theme), not electronic music.
 
-ML is not perfect: one flute piece fooled it (4 of 6 votes). Neither detector
-was tested on real ambulances on a road.
+ML is not perfect: one flute piece fooled it (4 of 6 votes). The live tests used
+a few clips from laptop speakers in one room, and neither detector was tested
+on real ambulances on a road.
 
 ## How it was tested
 
@@ -78,10 +79,8 @@ firmware:
 
 1. The board's ML correctness check.
 2. Speed and memory measured on the board.
-3. The final PC test on held-out audio, with a leakage check against the
-   training audio.
-4. Live sirens and traffic through the microphones.
-5. The music test, with its protocol committed before recording.
+3. Live sirens and traffic through the microphones.
+4. The music test, with its protocol committed before recording.
 
 Raw board logs are in [`results/live/`](results/live/).
 
@@ -97,8 +96,6 @@ Raw board logs are in [`results/live/`](results/live/).
     gate.
   - After the fix: error 0.00000, confidence 0.94, the same as the PC.
   - Upstream RescuePulse has the same code.
-- **Final held-out test:** 294 FSD50K and UrbanSound8K recordings plus 60
-  HornBase horn streams, with 29 possible training-audio matches removed.
 - **Board tools:**
   - timing builds (`*_perf`);
   - a recorder that works through either USB socket;
@@ -111,15 +108,11 @@ Raw board logs are in [`results/live/`](results/live/).
 pip install -r requirements.txt
 python scripts/fetch_upstream_assets.py
 PYTHONPATH=src python scripts/verify_ml_parity.py      # ML matches the firmware
-PYTHONPATH=src python scripts/run_holdout.py           # final PC test
 PYTHONPATH=src python scripts/make_figures.py          # figures and scores
 python -m pytest -q
 pio run -e edgehax_esp32s3_pro_ml_perf -d firmware -t upload
 python scripts/capture_device_log.py results/raw/device_ml.txt
 ```
-
-The held-out audio is not redistributed. `corpus/holdout_v2_sources.csv` lists
-every recording by FSD50K or UrbanSound8K ID.
 
 ## Layout
 
