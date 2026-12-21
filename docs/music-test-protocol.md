@@ -11,14 +11,14 @@ vote, the same clips, the same volume and the same board position?
 ## Songs (fixed before testing)
 
 The first two non-live results of each YouTube search below, plus the song in
-which a DSP false alarm was first seen.
+which a DSP false alarm was first seen. Hindi songs were removed at the user's
+request after the first run was stopped part-way; that partial run is not
+scored.
 
 | Genre (search) | Song | Video |
 |---|---|---|
 | NCS progressive house | Jim Yosef - Firefly | x_OwcYTNbHs |
 | NCS progressive house | Elektronomia - Energy | fzNMd3Tu1Zw |
-| bollywood songs | Kala Chashma | hjzWY8a4rVc |
-| bollywood songs | Shararat | v5jVX0QYwQo |
 | punjabi songs | For A Reason, Karan Aujla | -YlmnPh-6rE |
 | punjabi songs | Straight Up, Karan Aujla | 78iVnV4HU9Y |
 | indian classical flute instrumental | Hariprasad Chaurasia, flute | M_qRB-HbOpg |
@@ -52,5 +52,5 @@ which a DSP false alarm was first seen.
 ## Limits
 
 - Phone-quality YouTube audio through laptop speakers, in one room.
-- 13 songs chosen by search rank, not a representative sample of music.
+- 11 songs chosen by search rank, not a representative sample of music.
 - The 2x condition is artificial; it raises pitch and speeds up slides.
