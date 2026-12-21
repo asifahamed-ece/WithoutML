@@ -252,5 +252,5 @@ PYTHONPATH=src python scripts/run_holdout.py
 ```
 
 The audio is not redistributed. For the board, see
-[hardware-measurement.md](hardware-measurement.md). The older benchmark is in
-[results_v1.md](results_v1.md).
+[hardware-measurement.md](hardware-measurement.md). Every test step is described in
+[how-we-tested.md](how-we-tested.md).
