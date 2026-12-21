@@ -209,6 +209,17 @@ every segment.
 | 1x | **All** | | **42 of 70** | **4 of 63** |
 | 2x | **All** | | **49 of 72** | **4 of 66** |
 
+> **Note: electronic music that sounds like a siren.** The test included three
+> electronic (NCS progressive house) tracks: Jim Yosef "Firefly", Elektronomia
+> "Energy" and Janji "Heroes Tonight". Their synth leads are bright tones that
+> rise and fall, which sounds much like a high-pitched siren sweep. At 2x speed
+> the pitch doubles and the sweeps get faster, so they sound even more like
+> one. These tracks **fooled DSP**: it called siren in 86-100% of its votes at
+> 2x speed, and 71-100% at 1x. They **did not fool ML**: 0 false alarms on all
+> three. The first two were chosen by search rank. "Heroes Tonight" was added
+> because it had already fooled DSP in a first informal test. The only music that
+> fooled ML was a flute piece (the Krishna theme), not electronic music.
+
 What it shows:
 
 - **Music is where ML wins clearly.** DSP called siren on almost every song
