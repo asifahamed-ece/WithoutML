@@ -1,0 +1,1185 @@
+1797870877.520 ESP-ROM:esp32s3-20210327
+1797870877.524 Build:Mar 27 2021
+1797870877.530 rst:0x1 (POWERON),boot:0x2b (SPI_FAST_FLASH_BOOT)
+1797870877.530 SPIWP:0xee
+1797870877.533 mode:DIO, clock div:1
+1797870877.535 load:0x3fce2820,len:0x14f0
+1797870877.535 load:0x403c8700,len:0xdc8
+1797870877.538 load:0x403cb700,len:0x3008
+1797870877.542 entry 0x403c8900
+1797870877.544 I (24) boot: ESP-IDF 6.0.1 2nd stage bootloader
+1797870877.550 I (25) boot: compile time Dec 21 2026 21:23:59
+1797870877.553 I (25) boot: Multicore bootloader
+1797870877.556 I (25) boot: chip revision: v0.2
+1797870877.558 I (28) boot: efuse block revision: v1.4
+1797870877.564 I (31) boot.esp32s3: Boot SPI Speed : 80MHz
+1797870877.567 I (35) boot.esp32s3: SPI Mode       : DIO
+1797870877.572 I (39) boot.esp32s3: SPI Flash Size : 16MB
+1797870877.575 I (43) boot: Enabling RNG early entropy source...
+1797870877.578 I (47) boot: Partition Table:
+1797870877.583 I (50) boot: ## Label            Usage          Type ST Offset   Length
+1797870877.592 I (56) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+1797870877.597 I (63) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+1797870877.603 I (69) boot:  2 factory          factory app      00 00 00010000 00100000
+1797870877.608 I (76) boot: End of partition table
+1797870877.615 I (79) esp_image: segment 0: paddr=00010020 vaddr=3c040020 size=4dd08h (318728) map
+1797870877.667 I (144) esp_image: segment 1: paddr=0005dd30 vaddr=3fc94400 size=022e8h (  8936) load
+1797870877.676 I (146) esp_image: segment 2: paddr=00060020 vaddr=42000020 size=36b4ch (224076) map
+1797870877.712 I (188) esp_image: segment 3: paddr=00096b74 vaddr=3fc966e8 size=01388h (  5000) load
+1797870877.720 I (189) esp_image: segment 4: paddr=00097f04 vaddr=40374000 size=10360h ( 66400) load
+1797870877.730 I (206) esp_image: segment 5: paddr=000a826c vaddr=50000000 size=00024h (    36) load
+1797870877.735 I (213) boot: Loaded app from partition at offset 0x10000
+1797870877.743 I (213) boot: Disabling RNG early entropy source...
+1797870877.746 I (225) octal_psram: vendor id    : 0x0d (AP)
+1797870877.751 I (225) octal_psram: dev id       : 0x02 (generation 3)
+1797870877.757 I (225) octal_psram: density      : 0x03 (64 Mbit)
+1797870877.759 I (227) octal_psram: good-die     : 0x01 (Pass)
+1797870877.765 I (231) octal_psram: Latency      : 0x01 (Fixed)
+1797870877.768 I (236) octal_psram: VCC          : 0x01 (3V)
+1797870877.773 I (240) octal_psram: SRF          : 0x01 (Fast Refresh)
+1797870877.779 I (245) octal_psram: BurstType    : 0x01 (Hybrid Wrap)
+1797870877.782 I (250) octal_psram: BurstLen     : 0x01 (32 Byte)
+1797870877.787 I (254) octal_psram: Readlatency  : 0x02 (10 cycles@Fixed)
+1797870877.793 I (259) octal_psram: DriveStrength: 0x00 (1/1)
+1797870877.796 I (264) esp_psram: Found 8MB PSRAM device
+1797870877.798 I (267) esp_psram: Speed: 40MHz
+1797870877.802 I (270) cpu_start: Multicore app
+1797870878.526 I (1004) esp_psram: SPI SRAM memory test OK
+1797870878.536 I (1012) cpu_start: GPIO 44 and 43 are used as console UART I/O pins
+1797870878.539 I (1013) cpu_start: Pro cpu start user code
+1797870878.542 I (1013) cpu_start: cpu freq: 160000000 Hz
+1797870878.547 I (1015) app_init: Application information:
+1797870878.553 I (1019) app_init: Project name:     Rescue_Pulse_PIO
+1797870878.556 I (1024) app_init: App version:      v0.1.0-26-g8fbd159
+1797870878.561 I (1029) app_init: Compile time:     Dec 21 2026 21:21:31
+1797870878.567 I (1034) app_init: ELF file SHA256:  7e4aeedae...
+1797870878.570 I (1038) app_init: ESP-IDF:          6.0.1
+1797870878.575 I (1042) efuse_init: Min chip rev:     v0.0
+1797870878.578 I (1046) efuse_init: Max chip rev:     v0.99 
+1797870878.581 I (1050) efuse_init: Chip rev:         v0.2
+1797870878.590 I (1054) heap_init: Initializing. RAM available for dynamic allocation:
+1797870878.595 I (1060) heap_init: At 3FCD9840 len 0000FED0 (63 KiB): RAM
+1797870878.598 I (1065) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+1797870878.603 I (1071) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+1797870878.609 I (1076) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM
+1797870878.617 I (1082) esp_psram: Adding pool of 8192K of PSRAM memory to heap allocator
+1797870878.620 I (1089) spi_flash: detected chip: generic
+1797870878.623 I (1092) spi_flash: flash io: qio
+1797870878.628 I (1095) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+1797870878.636 I (1101) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+1797870878.640 I (1108) main_task: Started on CPU0
+1797870878.660 I (1138) main_task: Calling app_main()
+1797870878.669 I (1138) rescuepulse: BUILD MARKER PHASE11 (ST7735S SPI TFT + Dual-Mic TDOA DoA Siren Detection)
+1797870878.677 I (1138) st7735s: Initializing ST7735S SPI LCD (SCLK=12 MOSI=11 DC=10 CS=9 RST=8 BL=7) 128x128
+1797870878.787 I (1268) st7735s: ui_display_task started on core 0
+1797870879.285 I (1768) rescuepulse: ST7735S Display Init: OK
+1797870879.288 I (1768) mfcc: BUILD MARKER v2
+1797870879.291 I (1768) rescuepulse: MFCC Init: OK
+1797870879.296 I (1768) tflite: Arena 204800 bytes @ 0x3c090998
+1797870879.301 I (1778) tflite: Model loaded (108392 bytes); input[3] int8 dims, 832 bytes
+1797870879.304 I (1778) rescuepulse: TFLite Init: OK
+1797870879.315 I (1778) i2s_capture: I2S RX ready: 16000 Hz, 32-bit slot -> 16-bit PCM, stereo (BCLK=15 WS=16 DIN=17)
+1797870879.318 I (1788) rescuepulse: I2S Init: OK
+1797870879.324 I (1788) traffic_ctrl: Initializing Emergency Vehicle Priority Traffic Controller
+1797870879.329 I (1798) traffic_ctrl: GPIO pins configured: 1-6, 13-14, 21
+1797870879.338 I (1798) traffic_ctrl: Traffic control task launched (priority 3, stack 4096 bytes)
+1797870879.343 I (1798) traffic_ctrl: Traffic control task started on core 1
+1797870879.346 I (1808) rescuepulse: Traffic Controller Init: OK
+1797870879.355 I (1818) traffic_ctrl: Entering NORMAL mode: starting with LANE_LEFT GREEN
+1797870879.580 I (2058) rescuepulse: Siren Test: L2 Error = 0.00000 (PASS)  [236.3 ms]
+1797870879.676 RP_PERF block env=ml idx=0 kind=ml_block us=332232 rms=0.0000 score=0.9414 decision=1
+1797870879.686 I (2148) rescuepulse: Siren Inference: Predicted 1 (Expected 1) - PASS  [scores 0.0586 / 0.9414]
+1797870879.916 I (2388) rescuepulse: Noise Test: L2 Error = 0.00000 (PASS)  [235.0 ms]
+1797870880.012 RP_PERF block env=ml idx=1 kind=ml_block us=330770 rms=0.0000 score=0.0000 decision=0
+1797870880.020 I (2488) rescuepulse: Noise Inference: Predicted 0 (Expected 0) - PASS  [scores 0.9961 / 0.0000]
+1797870880.025 I (2488) rescuepulse: Parity test done
+1797870880.352 RP_PERF bench env=ml idx=2 kind=ml_block us=330110 rms=0.0000 score=0.9414 decision=1
+1797870880.690 RP_PERF bench env=ml idx=3 kind=ml_block us=330140 rms=0.0000 score=0.0000 decision=0
+1797870881.029 RP_PERF bench env=ml idx=4 kind=ml_block us=330228 rms=0.0000 score=0.9414 decision=1
+1797870881.370 RP_PERF bench env=ml idx=5 kind=ml_block us=330179 rms=0.0000 score=0.0000 decision=0
+1797870881.710 RP_PERF bench env=ml idx=6 kind=ml_block us=330166 rms=0.0000 score=0.9414 decision=1
+1797870882.049 RP_PERF bench env=ml idx=7 kind=ml_block us=330138 rms=0.0000 score=0.0000 decision=0
+1797870882.389 RP_PERF bench env=ml idx=8 kind=ml_block us=330088 rms=0.0000 score=0.9414 decision=1
+1797870882.729 RP_PERF bench env=ml idx=9 kind=ml_block us=330209 rms=0.0000 score=0.0000 decision=0
+1797870883.069 RP_PERF bench env=ml idx=10 kind=ml_block us=330196 rms=0.0000 score=0.9414 decision=1
+1797870883.409 RP_PERF bench env=ml idx=11 kind=ml_block us=330178 rms=0.0000 score=0.0000 decision=0
+1797870883.750 RP_PERF bench env=ml idx=12 kind=ml_block us=330093 rms=0.0000 score=0.9414 decision=1
+1797870884.089 RP_PERF bench env=ml idx=13 kind=ml_block us=330177 rms=0.0000 score=0.0000 decision=0
+1797870884.429 RP_PERF bench env=ml idx=14 kind=ml_block us=330184 rms=0.0000 score=0.9414 decision=1
+1797870884.769 RP_PERF bench env=ml idx=15 kind=ml_block us=330190 rms=0.0000 score=0.0000 decision=0
+1797870885.109 RP_PERF bench env=ml idx=16 kind=ml_block us=330203 rms=0.0000 score=0.9414 decision=1
+1797870885.449 RP_PERF bench env=ml idx=17 kind=ml_block us=330093 rms=0.0000 score=0.0000 decision=0
+1797870885.789 RP_PERF bench env=ml idx=18 kind=ml_block us=330104 rms=0.0000 score=0.9414 decision=1
+1797870886.129 RP_PERF bench env=ml idx=19 kind=ml_block us=330252 rms=0.0000 score=0.0000 decision=0
+1797870886.469 RP_PERF bench env=ml idx=20 kind=ml_block us=330154 rms=0.0000 score=0.9414 decision=1
+1797870886.809 RP_PERF bench env=ml idx=21 kind=ml_block us=330188 rms=0.0000 score=0.0000 decision=0
+1797870887.149 RP_PERF bench env=ml idx=22 kind=ml_block us=330122 rms=0.0000 score=0.9414 decision=1
+1797870887.489 RP_PERF bench env=ml idx=23 kind=ml_block us=330164 rms=0.0000 score=0.0000 decision=0
+1797870887.829 RP_PERF bench env=ml idx=24 kind=ml_block us=330169 rms=0.0000 score=0.9414 decision=1
+1797870888.169 RP_PERF bench env=ml idx=25 kind=ml_block us=330225 rms=0.0000 score=0.0000 decision=0
+1797870888.510 RP_PERF bench env=ml idx=26 kind=ml_block us=330150 rms=0.0000 score=0.9414 decision=1
+1797870888.849 RP_PERF bench env=ml idx=27 kind=ml_block us=330109 rms=0.0000 score=0.0000 decision=0
+1797870889.190 RP_PERF bench env=ml idx=28 kind=ml_block us=330113 rms=0.0000 score=0.9414 decision=1
+1797870889.351 I (11828) traffic_ctrl: Normal cycle: LANE_RIGHT now GREEN
+1797870889.529 RP_PERF bench env=ml idx=29 kind=ml_block us=330355 rms=0.0000 score=0.0000 decision=0
+1797870889.869 RP_PERF bench env=ml idx=30 kind=ml_block us=330161 rms=0.0000 score=0.9414 decision=1
+1797870890.209 RP_PERF bench env=ml idx=31 kind=ml_block us=330222 rms=0.0000 score=0.0000 decision=0
+1797870890.549 RP_PERF bench env=ml idx=32 kind=ml_block us=330075 rms=0.0000 score=0.9414 decision=1
+1797870890.889 RP_PERF bench env=ml idx=33 kind=ml_block us=330146 rms=0.0000 score=0.0000 decision=0
+1797870891.229 RP_PERF bench env=ml idx=34 kind=ml_block us=330228 rms=0.0000 score=0.9414 decision=1
+1797870891.569 RP_PERF bench env=ml idx=35 kind=ml_block us=330179 rms=0.0000 score=0.0000 decision=0
+1797870891.909 RP_PERF bench env=ml idx=36 kind=ml_block us=330166 rms=0.0000 score=0.9414 decision=1
+1797870892.248 RP_PERF bench env=ml idx=37 kind=ml_block us=330140 rms=0.0000 score=0.0000 decision=0
+1797870892.589 RP_PERF bench env=ml idx=38 kind=ml_block us=330090 rms=0.0000 score=0.9414 decision=1
+1797870892.929 RP_PERF bench env=ml idx=39 kind=ml_block us=330204 rms=0.0000 score=0.0000 decision=0
+1797870893.269 RP_PERF bench env=ml idx=40 kind=ml_block us=330202 rms=0.0000 score=0.9414 decision=1
+1797870893.608 RP_PERF bench env=ml idx=41 kind=ml_block us=330184 rms=0.0000 score=0.0000 decision=0
+1797870893.948 RP_PERF bench env=ml idx=42 kind=ml_block us=330090 rms=0.0000 score=0.9414 decision=1
+1797870894.288 RP_PERF bench env=ml idx=43 kind=ml_block us=330177 rms=0.0000 score=0.0000 decision=0
+1797870894.629 RP_PERF bench env=ml idx=44 kind=ml_block us=330184 rms=0.0000 score=0.9414 decision=1
+1797870894.969 RP_PERF bench env=ml idx=45 kind=ml_block us=330188 rms=0.0000 score=0.0000 decision=0
+1797870895.309 RP_PERF bench env=ml idx=46 kind=ml_block us=330200 rms=0.0000 score=0.9414 decision=1
+1797870895.648 RP_PERF bench env=ml idx=47 kind=ml_block us=330095 rms=0.0000 score=0.0000 decision=0
+1797870895.989 RP_PERF bench env=ml idx=48 kind=ml_block us=330102 rms=0.0000 score=0.9414 decision=1
+1797870896.329 RP_PERF bench env=ml idx=49 kind=ml_block us=330254 rms=0.0000 score=0.0000 decision=0
+1797870896.669 RP_PERF bench env=ml idx=50 kind=ml_block us=330161 rms=0.0000 score=0.9414 decision=1
+1797870897.009 RP_PERF bench env=ml idx=51 kind=ml_block us=330188 rms=0.0000 score=0.0000 decision=0
+1797870897.349 RP_PERF bench env=ml idx=52 kind=ml_block us=330118 rms=0.0000 score=0.9414 decision=1
+1797870897.689 RP_PERF bench env=ml idx=53 kind=ml_block us=330143 rms=0.0000 score=0.0000 decision=0
+1797870898.029 RP_PERF bench env=ml idx=54 kind=ml_block us=330165 rms=0.0000 score=0.9414 decision=1
+1797870898.369 RP_PERF bench env=ml idx=55 kind=ml_block us=330225 rms=0.0000 score=0.0000 decision=0
+1797870898.709 RP_PERF bench env=ml idx=56 kind=ml_block us=330150 rms=0.0000 score=0.9414 decision=1
+1797870899.049 RP_PERF bench env=ml idx=57 kind=ml_block us=330111 rms=0.0000 score=0.0000 decision=0
+1797870899.351 I (21828) traffic_ctrl: Normal cycle: LANE_CENTER now GREEN
+1797870899.389 RP_PERF bench env=ml idx=58 kind=ml_block us=330631 rms=0.0000 score=0.9414 decision=1
+1797870899.728 RP_PERF bench env=ml idx=59 kind=ml_block us=330190 rms=0.0000 score=0.0000 decision=0
+1797870900.068 RP_PERF bench env=ml idx=60 kind=ml_block us=330165 rms=0.0000 score=0.9414 decision=1
+1797870900.409 RP_PERF bench env=ml idx=61 kind=ml_block us=330217 rms=0.0000 score=0.0000 decision=0
+1797870900.748 RP_PERF bench env=ml idx=62 kind=ml_block us=330075 rms=0.0000 score=0.9414 decision=1
+1797870901.089 RP_PERF bench env=ml idx=63 kind=ml_block us=330140 rms=0.0000 score=0.0000 decision=0
+1797870901.429 RP_PERF bench env=ml idx=64 kind=ml_block us=330228 rms=0.0000 score=0.9414 decision=1
+1797870901.769 RP_PERF bench env=ml idx=65 kind=ml_block us=330179 rms=0.0000 score=0.0000 decision=0
+1797870902.109 RP_PERF bench env=ml idx=66 kind=ml_block us=330162 rms=0.0000 score=0.9414 decision=1
+1797870902.448 RP_PERF bench env=ml idx=67 kind=ml_block us=330134 rms=0.0000 score=0.0000 decision=0
+1797870902.788 RP_PERF bench env=ml idx=68 kind=ml_block us=330093 rms=0.0000 score=0.9414 decision=1
+1797870903.129 RP_PERF bench env=ml idx=69 kind=ml_block us=330199 rms=0.0000 score=0.0000 decision=0
+1797870903.468 RP_PERF bench env=ml idx=70 kind=ml_block us=330195 rms=0.0000 score=0.9414 decision=1
+1797870903.808 RP_PERF bench env=ml idx=71 kind=ml_block us=330177 rms=0.0000 score=0.0000 decision=0
+1797870904.148 RP_PERF bench env=ml idx=72 kind=ml_block us=330088 rms=0.0000 score=0.9414 decision=1
+1797870904.488 RP_PERF bench env=ml idx=73 kind=ml_block us=330172 rms=0.0000 score=0.0000 decision=0
+1797870904.828 RP_PERF bench env=ml idx=74 kind=ml_block us=330192 rms=0.0000 score=0.9414 decision=1
+1797870905.168 RP_PERF bench env=ml idx=75 kind=ml_block us=330181 rms=0.0000 score=0.0000 decision=0
+1797870905.509 RP_PERF bench env=ml idx=76 kind=ml_block us=330201 rms=0.0000 score=0.9414 decision=1
+1797870905.848 RP_PERF bench env=ml idx=77 kind=ml_block us=330093 rms=0.0000 score=0.0000 decision=0
+1797870906.189 RP_PERF bench env=ml idx=78 kind=ml_block us=330102 rms=0.0000 score=0.9414 decision=1
+1797870906.528 RP_PERF bench env=ml idx=79 kind=ml_block us=330252 rms=0.0000 score=0.0000 decision=0
+1797870906.868 RP_PERF bench env=ml idx=80 kind=ml_block us=330159 rms=0.0000 score=0.9414 decision=1
+1797870907.208 RP_PERF bench env=ml idx=81 kind=ml_block us=330181 rms=0.0000 score=0.0000 decision=0
+1797870907.549 RP_PERF bench env=ml idx=82 kind=ml_block us=330135 rms=0.0000 score=0.9414 decision=1
+1797870907.888 RP_PERF bench env=ml idx=83 kind=ml_block us=330127 rms=0.0000 score=0.0000 decision=0
+1797870908.229 RP_PERF bench env=ml idx=84 kind=ml_block us=330176 rms=0.0000 score=0.9414 decision=1
+1797870908.568 RP_PERF bench env=ml idx=85 kind=ml_block us=330221 rms=0.0000 score=0.0000 decision=0
+1797870908.909 RP_PERF bench env=ml idx=86 kind=ml_block us=330144 rms=0.0000 score=0.9414 decision=1
+1797870909.248 RP_PERF bench env=ml idx=87 kind=ml_block us=330102 rms=0.0000 score=0.0000 decision=0
+1797870909.450 I (31928) traffic_ctrl: Normal cycle: LANE_LEFT now GREEN
+1797870909.588 RP_PERF bench env=ml idx=88 kind=ml_block us=330262 rms=0.0000 score=0.9414 decision=1
+1797870909.928 RP_PERF bench env=ml idx=89 kind=ml_block us=330207 rms=0.0000 score=0.0000 decision=0
+1797870910.268 RP_PERF bench env=ml idx=90 kind=ml_block us=330150 rms=0.0000 score=0.9414 decision=1
+1797870910.608 RP_PERF bench env=ml idx=91 kind=ml_block us=330237 rms=0.0000 score=0.0000 decision=0
+1797870910.948 RP_PERF bench env=ml idx=92 kind=ml_block us=330068 rms=0.0000 score=0.9414 decision=1
+1797870911.288 RP_PERF bench env=ml idx=93 kind=ml_block us=330143 rms=0.0000 score=0.0000 decision=0
+1797870911.628 RP_PERF bench env=ml idx=94 kind=ml_block us=330240 rms=0.0000 score=0.9414 decision=1
+1797870911.968 RP_PERF bench env=ml idx=95 kind=ml_block us=330182 rms=0.0000 score=0.0000 decision=0
+1797870912.308 RP_PERF bench env=ml idx=96 kind=ml_block us=330169 rms=0.0000 score=0.9414 decision=1
+1797870912.648 RP_PERF bench env=ml idx=97 kind=ml_block us=330142 rms=0.0000 score=0.0000 decision=0
+1797870912.988 RP_PERF bench env=ml idx=98 kind=ml_block us=330095 rms=0.0000 score=0.9414 decision=1
+1797870913.328 RP_PERF bench env=ml idx=99 kind=ml_block us=330201 rms=0.0000 score=0.0000 decision=0
+1797870913.668 RP_PERF bench env=ml idx=100 kind=ml_block us=330208 rms=0.0000 score=0.9414 decision=1
+1797870914.008 RP_PERF bench env=ml idx=101 kind=ml_block us=330179 rms=0.0000 score=0.0000 decision=0
+1797870914.019 RP_PERF boot env=ml free_heap=8269360 min_free_heap=8269360 stack_main=1376 reset_reason=1 cpu_mhz=160
+1797870914.024 I (36498) rescuepulse: audio_capture_task started on core 0
+1797870914.030 I (36498) rescuepulse: Pipeline started: capture(Core0) -> inference(Core1)
+1797870914.036 I (36498) rescuepulse: inference_task started on core 1
+1797870914.040 I (36508) main_task: Returned from app_main()
+1797870915.336 RP_PERF block env=ml idx=0 kind=ml_block us=329750 rms=0.0000 score=0.0234 decision=0
+1797870916.371 RP_PERF block env=ml idx=1 kind=ml_block us=329699 rms=0.0000 score=0.0078 decision=0
+1797870917.406 RP_PERF block env=ml idx=2 kind=ml_block us=329773 rms=0.0000 score=0.0195 decision=0
+1797870918.455 RP_PERF block env=ml idx=3 kind=ml_block us=329732 rms=0.0000 score=0.0117 decision=0
+1797870918.463 I (40928) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.99) [RMS L:0.107 R:0.033]
+1797870919.491 RP_PERF block env=ml idx=4 kind=ml_block us=329681 rms=0.0000 score=0.0195 decision=0
+1797870919.590 I (42068) traffic_ctrl: Normal cycle: LANE_RIGHT now GREEN
+1797870920.526 RP_PERF block env=ml idx=5 kind=ml_block us=329709 rms=0.0000 score=0.0195 decision=0
+1797870921.576 RP_PERF block env=ml idx=6 kind=ml_block us=329732 rms=0.0000 score=0.0195 decision=0
+1797870922.609 RP_PERF block env=ml idx=7 kind=ml_block us=329677 rms=0.0000 score=0.0078 decision=0
+1797870922.618 I (45088) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.99) [RMS L:0.066 R:0.023]
+1797870923.646 RP_PERF block env=ml idx=8 kind=ml_block us=329759 rms=0.0000 score=0.0039 decision=0
+1797870924.695 RP_PERF block env=ml idx=9 kind=ml_block us=329722 rms=0.0000 score=0.0000 decision=0
+1797870925.731 RP_PERF block env=ml idx=10 kind=ml_block us=329713 rms=0.0000 score=0.0078 decision=0
+1797870926.764 RP_PERF block env=ml idx=11 kind=ml_block us=329762 rms=0.0000 score=0.2188 decision=0
+1797870926.773 I (49238) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.78) [RMS L:0.108 R:0.058]
+1797870927.815 RP_PERF block env=ml idx=12 kind=ml_block us=329744 rms=0.0000 score=0.1094 decision=0
+1797870928.850 RP_PERF block env=ml idx=13 kind=ml_block us=329683 rms=0.0000 score=0.1172 decision=0
+1797870929.884 RP_PERF block env=ml idx=14 kind=ml_block us=329765 rms=0.0000 score=0.1602 decision=0
+1797870929.891 I (52358) traffic_ctrl: Normal cycle: LANE_CENTER now GREEN
+1797870930.934 RP_PERF block env=ml idx=15 kind=ml_block us=329749 rms=0.0000 score=0.0859 decision=0
+1797870930.943 I (53408) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.91) [RMS L:0.157 R:0.102]
+1797870931.970 RP_PERF block env=ml idx=16 kind=ml_block us=329680 rms=0.0000 score=0.1289 decision=0
+1797870933.005 RP_PERF block env=ml idx=17 kind=ml_block us=329780 rms=0.0000 score=0.0469 decision=0
+1797870934.055 RP_PERF block env=ml idx=18 kind=ml_block us=329735 rms=0.0000 score=0.0664 decision=0
+1797870935.089 RP_PERF block env=ml idx=19 kind=ml_block us=329718 rms=0.0000 score=0.1172 decision=0
+1797870935.098 I (57568) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.88) [RMS L:0.163 R:0.095]
+1797870936.125 RP_PERF block env=ml idx=20 kind=ml_block us=329731 rms=0.0000 score=0.1211 decision=0
+1797870937.175 RP_PERF block env=ml idx=21 kind=ml_block us=329745 rms=0.0000 score=0.0781 decision=0
+1797870938.210 RP_PERF block env=ml idx=22 kind=ml_block us=329681 rms=0.0000 score=0.0234 decision=0
+1797870939.244 RP_PERF block env=ml idx=23 kind=ml_block us=329758 rms=0.0000 score=0.0469 decision=0
+1797870939.253 I (61718) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.95) [RMS L:0.176 R:0.104]
+1797870940.294 RP_PERF block env=ml idx=24 kind=ml_block us=329690 rms=0.0000 score=0.0352 decision=0
+1797870940.300 I (62768) traffic_ctrl: Normal cycle: LANE_LEFT now GREEN
+1797870941.330 RP_PERF block env=ml idx=25 kind=ml_block us=329727 rms=0.0000 score=0.2031 decision=0
+1797870942.365 RP_PERF block env=ml idx=26 kind=ml_block us=329754 rms=0.0000 score=0.0547 decision=0
+1797870943.414 RP_PERF block env=ml idx=27 kind=ml_block us=329751 rms=0.0000 score=0.0625 decision=0
+1797870943.422 I (65888) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.94) [RMS L:0.172 R:0.121]
+1797870944.450 RP_PERF block env=ml idx=28 kind=ml_block us=329677 rms=0.0000 score=0.1523 decision=0
+1797870945.485 RP_PERF block env=ml idx=29 kind=ml_block us=329768 rms=0.0000 score=0.0430 decision=0
+1797870946.535 RP_PERF block env=ml idx=30 kind=ml_block us=329727 rms=0.0000 score=0.1523 decision=0
+1797870947.568 RP_PERF block env=ml idx=31 kind=ml_block us=329713 rms=0.0000 score=0.2500 decision=0
+1797870947.577 I (70048) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.75) [RMS L:0.178 R:0.137]
+1797870948.605 RP_PERF block env=ml idx=32 kind=ml_block us=329743 rms=0.0000 score=0.3047 decision=0
+1797870949.655 RP_PERF block env=ml idx=33 kind=ml_block us=329760 rms=0.0000 score=0.0742 decision=0
+1797870950.688 RP_PERF block env=ml idx=34 kind=ml_block us=329679 rms=0.0000 score=0.1328 decision=0
+1797870950.695 I (73168) traffic_ctrl: Normal cycle: LANE_RIGHT now GREEN
+1797870951.723 RP_PERF block env=ml idx=35 kind=ml_block us=329748 rms=0.0000 score=0.2188 decision=0
+1797870951.732 I (74198) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.78) [RMS L:0.160 R:0.112]
+1797870952.774 RP_PERF block env=ml idx=36 kind=ml_block us=329695 rms=0.0000 score=0.1094 decision=0
+1797870953.809 RP_PERF block env=ml idx=37 kind=ml_block us=329676 rms=0.0000 score=0.0938 decision=0
+1797870954.845 RP_PERF block env=ml idx=38 kind=ml_block us=329763 rms=0.0000 score=0.2031 decision=0
+1797870955.893 RP_PERF block env=ml idx=39 kind=ml_block us=329725 rms=0.0000 score=0.1172 decision=0
+1797870955.902 I (78368) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.88) [RMS L:0.141 R:0.092]
+1797870956.929 RP_PERF block env=ml idx=40 kind=ml_block us=329708 rms=0.0000 score=0.0430 decision=0
+1797870957.964 RP_PERF block env=ml idx=41 kind=ml_block us=329730 rms=0.0000 score=0.0234 decision=0
+1797870959.014 RP_PERF block env=ml idx=42 kind=ml_block us=329750 rms=0.0000 score=0.0039 decision=0
+1797870960.048 RP_PERF block env=ml idx=43 kind=ml_block us=329695 rms=0.0000 score=0.0039 decision=0
+1797870960.057 I (82528) rescuepulse: 🔇 Background Noise [0/4] (Conf: 1.00) [RMS L:0.058 R:0.035]
+1797870961.084 RP_PERF block env=ml idx=44 kind=ml_block us=329762 rms=0.0000 score=0.8594 decision=1
+1797870961.090 I (83558) traffic_ctrl: Normal cycle: LANE_CENTER now GREEN
+1797870962.134 RP_PERF block env=ml idx=45 kind=ml_block us=329708 rms=0.0000 score=0.1836 decision=0
+1797870963.169 RP_PERF block env=ml idx=46 kind=ml_block us=329707 rms=0.0000 score=0.0195 decision=0
+1797870964.203 RP_PERF block env=ml idx=47 kind=ml_block us=329742 rms=0.0000 score=0.0391 decision=0
+1797870964.212 I (86678) rescuepulse: 🔇 Background Noise [1/4] (Conf: 0.96) [RMS L:0.120 R:0.049]
+1797870965.254 RP_PERF block env=ml idx=48 kind=ml_block us=329720 rms=0.0000 score=0.0352 decision=0
+1797870966.289 RP_PERF block env=ml idx=49 kind=ml_block us=329678 rms=0.0000 score=0.0117 decision=0
+1797870967.325 RP_PERF block env=ml idx=50 kind=ml_block us=329746 rms=0.0000 score=0.0156 decision=0
+1797870968.373 RP_PERF block env=ml idx=51 kind=ml_block us=329718 rms=0.0000 score=0.3398 decision=0
+1797870968.382 I (90848) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.66) [RMS L:0.150 R:0.112]
+1797870969.409 RP_PERF block env=ml idx=52 kind=ml_block us=329677 rms=0.0000 score=0.9297 decision=1
+1797870970.444 RP_PERF block env=ml idx=53 kind=ml_block us=329725 rms=0.0000 score=0.7070 decision=1
+1797870971.493 RP_PERF block env=ml idx=54 kind=ml_block us=329722 rms=0.0000 score=0.6328 decision=1
+1797870971.499 I (93968) traffic_ctrl: Normal cycle: LANE_LEFT now GREEN
+1797870972.528 RP_PERF block env=ml idx=55 kind=ml_block us=329721 rms=0.0000 score=0.7188 decision=1
+1797870972.536 I (95008) rescuepulse: 🔇 Background Noise [1/4] (Conf: 0.72) [RMS L:0.140 R:0.115]
+1797870973.564 RP_PERF block env=ml idx=56 kind=ml_block us=329761 rms=0.0000 score=0.0703 decision=0
+1797870974.614 RP_PERF block env=ml idx=57 kind=ml_block us=329735 rms=0.0000 score=0.0352 decision=0
+1797870975.649 RP_PERF block env=ml idx=58 kind=ml_block us=329694 rms=0.0000 score=0.1094 decision=0
+1797870976.682 RP_PERF block env=ml idx=59 kind=ml_block us=329753 rms=0.0000 score=0.7891 decision=1
+1797870976.691 I (99158) rescuepulse: 🔇 Background Noise [1/4] (Conf: 0.79) [RMS L:0.139 R:0.101]
+1797870977.734 RP_PERF block env=ml idx=60 kind=ml_block us=329705 rms=0.0000 score=0.4180 decision=0
+1797870978.769 RP_PERF block env=ml idx=61 kind=ml_block us=329684 rms=0.0000 score=0.4180 decision=0
+1797870979.804 RP_PERF block env=ml idx=62 kind=ml_block us=329760 rms=0.0000 score=0.8945 decision=1
+1797870980.852 RP_PERF block env=ml idx=63 kind=ml_block us=329718 rms=0.0000 score=0.1406 decision=0
+1797870980.861 I (103328) rescuepulse: 🔇 Background Noise [1/4] (Conf: 0.86) [RMS L:0.152 R:0.115]
+1797870981.887 RP_PERF block env=ml idx=64 kind=ml_block us=329693 rms=0.0000 score=0.0234 decision=0
+1797870981.894 I (104368) traffic_ctrl: Normal cycle: LANE_RIGHT now GREEN
+1797870982.923 RP_PERF block env=ml idx=65 kind=ml_block us=329754 rms=0.0000 score=0.0234 decision=0
+1797870983.973 RP_PERF block env=ml idx=66 kind=ml_block us=329731 rms=0.0000 score=0.0977 decision=0
+1797870985.007 RP_PERF block env=ml idx=67 kind=ml_block us=329702 rms=0.0000 score=0.8828 decision=1
+1797870985.016 I (107488) rescuepulse: 🔇 Background Noise [1/4] (Conf: 0.88) [RMS L:0.192 R:0.165]
+1797870986.043 RP_PERF block env=ml idx=68 kind=ml_block us=329738 rms=0.0000 score=0.2383 decision=0
+1797870987.093 RP_PERF block env=ml idx=69 kind=ml_block us=329741 rms=0.0000 score=0.3672 decision=0
+1797870988.128 RP_PERF block env=ml idx=70 kind=ml_block us=329692 rms=0.0000 score=0.5430 decision=1
+1797870989.162 RP_PERF block env=ml idx=71 kind=ml_block us=329699 rms=0.0000 score=0.3047 decision=0
+1797870989.171 I (111638) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.70) [RMS L:0.194 R:0.147]
+1797870990.213 RP_PERF block env=ml idx=72 kind=ml_block us=329702 rms=0.0000 score=0.2305 decision=0
+1797870991.248 RP_PERF block env=ml idx=73 kind=ml_block us=329666 rms=0.0000 score=0.1211 decision=0
+1797870992.282 RP_PERF block env=ml idx=74 kind=ml_block us=329776 rms=0.0000 score=0.2188 decision=0
+1797870992.289 I (114758) traffic_ctrl: Normal cycle: LANE_CENTER now GREEN
+1797870993.332 RP_PERF block env=ml idx=75 kind=ml_block us=329748 rms=0.0000 score=0.0664 decision=0
+1797870993.341 I (115808) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.93) [RMS L:0.068 R:0.034]
+1797870996.453 RP_PERF block env=ml idx=76 kind=ml_block us=329697 rms=0.0000 score=0.0781 decision=0
+1797870997.488 RP_PERF block env=ml idx=77 kind=ml_block us=329703 rms=0.0000 score=0.0586 decision=0
+1797870998.523 RP_PERF block env=ml idx=78 kind=ml_block us=329766 rms=0.0000 score=0.2812 decision=0
+1797870999.572 RP_PERF block env=ml idx=79 kind=ml_block us=329746 rms=0.0000 score=0.1602 decision=0
+1797870999.581 I (122048) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.84) [RMS L:0.120 R:0.101]
+1797871000.608 RP_PERF block env=ml idx=80 kind=ml_block us=329658 rms=0.0000 score=0.0469 decision=0
+1797871001.643 RP_PERF block env=ml idx=81 kind=ml_block us=329761 rms=0.0000 score=0.2305 decision=0
+1797871002.692 RP_PERF block env=ml idx=82 kind=ml_block us=329727 rms=0.0000 score=0.0195 decision=0
+1797871002.698 I (125168) traffic_ctrl: Normal cycle: LANE_LEFT now GREEN
+1797871003.727 RP_PERF block env=ml idx=83 kind=ml_block us=329720 rms=0.0000 score=0.1680 decision=0
+1797871003.736 I (126208) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.83) [RMS L:0.113 R:0.104]
+1797871004.763 RP_PERF block env=ml idx=84 kind=ml_block us=329750 rms=0.0000 score=0.1836 decision=0
+1797871005.813 RP_PERF block env=ml idx=85 kind=ml_block us=329751 rms=0.0000 score=0.0781 decision=0
+1797871006.848 RP_PERF block env=ml idx=86 kind=ml_block us=329671 rms=0.0000 score=0.1914 decision=0
+1797871007.882 RP_PERF block env=ml idx=87 kind=ml_block us=329775 rms=0.0000 score=0.0469 decision=0
+1797871007.890 I (130358) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.95) [RMS L:0.092 R:0.084]
+1797871008.933 RP_PERF block env=ml idx=88 kind=ml_block us=329694 rms=0.0000 score=0.0195 decision=0
+1797871009.968 RP_PERF block env=ml idx=89 kind=ml_block us=329708 rms=0.0000 score=0.3398 decision=0
+1797871011.003 RP_PERF block env=ml idx=90 kind=ml_block us=329757 rms=0.0000 score=0.0430 decision=0
+1797871012.052 RP_PERF block env=ml idx=91 kind=ml_block us=329755 rms=0.0000 score=0.1289 decision=0
+1797871012.060 I (134528) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.87) [RMS L:0.110 R:0.098]
+1797871013.086 RP_PERF block env=ml idx=92 kind=ml_block us=329675 rms=0.0000 score=0.0703 decision=0
+1797871013.093 I (135568) traffic_ctrl: Normal cycle: LANE_RIGHT now GREEN
+1797871014.122 RP_PERF block env=ml idx=93 kind=ml_block us=329716 rms=0.0000 score=0.0859 decision=0
+1797871015.173 RP_PERF block env=ml idx=94 kind=ml_block us=329739 rms=0.0000 score=0.2188 decision=0
+1797871016.206 RP_PERF block env=ml idx=95 kind=ml_block us=329686 rms=0.0000 score=0.0742 decision=0
+1797871016.215 I (138688) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.93) [RMS L:0.090 R:0.086]
+1797871017.242 RP_PERF block env=ml idx=96 kind=ml_block us=329760 rms=0.0000 score=0.0859 decision=0
+1797871018.292 RP_PERF block env=ml idx=97 kind=ml_block us=329724 rms=0.0000 score=0.5273 decision=1
+1797871019.328 RP_PERF block env=ml idx=98 kind=ml_block us=329714 rms=0.0000 score=0.2305 decision=0
+1797871020.361 RP_PERF block env=ml idx=99 kind=ml_block us=329780 rms=0.0000 score=0.4453 decision=0
+1797871020.370 I (142838) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.55) [RMS L:0.141 R:0.133]
+1797871021.413 RP_PERF block env=ml idx=100 kind=ml_block us=329696 rms=0.0000 score=0.4453 decision=0
+1797871022.447 RP_PERF block env=ml idx=101 kind=ml_block us=329701 rms=0.0000 score=0.0742 decision=0
+1797871023.481 RP_PERF block env=ml idx=102 kind=ml_block us=329764 rms=0.0000 score=0.5156 decision=1
+1797871023.488 I (145958) traffic_ctrl: Normal cycle: LANE_CENTER now GREEN
+1797871024.531 RP_PERF block env=ml idx=103 kind=ml_block us=329719 rms=0.0000 score=0.0586 decision=0
+1797871024.540 I (147008) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.94) [RMS L:0.102 R:0.094]
+1797871025.568 RP_PERF block env=ml idx=104 kind=ml_block us=329699 rms=0.0000 score=0.3789 decision=0
+1797871026.602 RP_PERF block env=ml idx=105 kind=ml_block us=329760 rms=0.0000 score=0.1523 decision=0
+1797871027.652 RP_PERF block env=ml idx=106 kind=ml_block us=329761 rms=0.0000 score=0.1484 decision=0
+1797871028.686 RP_PERF block env=ml idx=107 kind=ml_block us=329681 rms=0.0000 score=0.3906 decision=0
+1797871028.695 I (151168) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.61) [RMS L:0.173 R:0.152]
+1797871029.722 RP_PERF block env=ml idx=108 kind=ml_block us=329768 rms=0.0000 score=0.0312 decision=0
+1797871030.772 RP_PERF block env=ml idx=109 kind=ml_block us=329731 rms=0.0000 score=0.0195 decision=0
+1797871031.807 RP_PERF block env=ml idx=110 kind=ml_block us=329698 rms=0.0000 score=0.0547 decision=0
+1797871032.841 RP_PERF block env=ml idx=111 kind=ml_block us=329709 rms=0.0000 score=0.0312 decision=0
+1797871032.850 I (155318) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.97) [RMS L:0.035 R:0.020]
+1797871033.891 RP_PERF block env=ml idx=112 kind=ml_block us=329719 rms=0.0000 score=0.1484 decision=0
+1797871033.897 I (156368) traffic_ctrl: Normal cycle: LANE_LEFT now GREEN
+1797871034.928 RP_PERF block env=ml idx=113 kind=ml_block us=329733 rms=0.0000 score=0.1406 decision=0
+1797871035.962 RP_PERF block env=ml idx=114 kind=ml_block us=329750 rms=0.0000 score=0.0625 decision=0
+1797871037.011 RP_PERF block env=ml idx=115 kind=ml_block us=329746 rms=0.0000 score=0.2812 decision=0
+1797871037.020 I (159488) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.72) [RMS L:0.102 R:0.095]
+1797871038.047 RP_PERF block env=ml idx=116 kind=ml_block us=329686 rms=0.0000 score=0.5703 decision=1
+1797871039.082 RP_PERF block env=ml idx=117 kind=ml_block us=329697 rms=0.0000 score=0.2109 decision=0
+1797871040.132 RP_PERF block env=ml idx=118 kind=ml_block us=329740 rms=0.0000 score=0.2188 decision=0
+1797871041.166 RP_PERF block env=ml idx=119 kind=ml_block us=329696 rms=0.0000 score=0.1094 decision=0
+1797871041.174 I (163648) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.89) [RMS L:0.080 R:0.067]
+1797871042.202 RP_PERF block env=ml idx=120 kind=ml_block us=329768 rms=0.0000 score=0.0703 decision=0
+1797871043.252 RP_PERF block env=ml idx=121 kind=ml_block us=329726 rms=0.0000 score=0.0898 decision=0
+1797871044.285 RP_PERF block env=ml idx=122 kind=ml_block us=329713 rms=0.0000 score=0.0703 decision=0
+1797871044.292 I (166768) traffic_ctrl: Normal cycle: LANE_RIGHT now GREEN
+1797871045.320 RP_PERF block env=ml idx=123 kind=ml_block us=329755 rms=0.0000 score=0.1523 decision=0
+1797871045.329 I (167798) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.85) [RMS L:0.072 R:0.072]
+1797871046.372 RP_PERF block env=ml idx=124 kind=ml_block us=329688 rms=0.0000 score=0.1328 decision=0
+1797871047.407 RP_PERF block env=ml idx=125 kind=ml_block us=329701 rms=0.0000 score=0.2383 decision=0
+1797871048.442 RP_PERF block env=ml idx=126 kind=ml_block us=329755 rms=0.0000 score=0.1055 decision=0
+1797871049.490 RP_PERF block env=ml idx=127 kind=ml_block us=329738 rms=0.0000 score=0.0352 decision=0
+1797871049.499 I (171968) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.96) [RMS L:0.054 R:0.049]
+1797871050.527 RP_PERF block env=ml idx=128 kind=ml_block us=329695 rms=0.0000 score=0.1914 decision=0
+1797871051.562 RP_PERF block env=ml idx=129 kind=ml_block us=329769 rms=0.0000 score=0.1172 decision=0
+1797871052.611 RP_PERF block env=ml idx=130 kind=ml_block us=329733 rms=0.0000 score=0.0742 decision=0
+1797871053.645 RP_PERF block env=ml idx=131 kind=ml_block us=329699 rms=0.0000 score=0.1836 decision=0
+1797871053.654 I (176128) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.82) [RMS L:0.070 R:0.058]
+1797871054.680 RP_PERF block env=ml idx=132 kind=ml_block us=329744 rms=0.0000 score=0.0547 decision=0
+1797871054.687 I (177158) traffic_ctrl: Normal cycle: LANE_CENTER now GREEN
+1797871055.731 RP_PERF block env=ml idx=133 kind=ml_block us=329737 rms=0.0000 score=0.0391 decision=0
+1797871056.766 RP_PERF block env=ml idx=134 kind=ml_block us=329706 rms=0.0000 score=0.1094 decision=0
+1797871057.800 RP_PERF block env=ml idx=135 kind=ml_block us=329764 rms=0.0000 score=0.2930 decision=0
+1797871057.809 I (180278) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.71) [RMS L:0.092 R:0.078]
+1797871058.851 RP_PERF block env=ml idx=136 kind=ml_block us=329715 rms=0.0000 score=0.1602 decision=0
+1797871059.886 RP_PERF block env=ml idx=137 kind=ml_block us=329715 rms=0.0000 score=0.1758 decision=0
+1797871060.921 RP_PERF block env=ml idx=138 kind=ml_block us=329762 rms=0.0000 score=0.1172 decision=0
+1797871061.970 RP_PERF block env=ml idx=139 kind=ml_block us=329761 rms=0.0000 score=0.1289 decision=0
+1797871061.979 I (184448) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.87) [RMS L:0.107 R:0.090]
+1797871063.006 RP_PERF block env=ml idx=140 kind=ml_block us=329660 rms=0.0000 score=0.1523 decision=0
+1797871064.041 RP_PERF block env=ml idx=141 kind=ml_block us=329763 rms=0.0000 score=0.1094 decision=0
+1797871065.090 RP_PERF block env=ml idx=142 kind=ml_block us=329728 rms=0.0000 score=0.0742 decision=0
+1797871065.096 I (187568) traffic_ctrl: Normal cycle: LANE_LEFT now GREEN
+1797871066.125 RP_PERF block env=ml idx=143 kind=ml_block us=329722 rms=0.0000 score=0.0234 decision=0
+1797871066.134 I (188608) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.98) [RMS L:0.046 R:0.043]
+1797871070.281 RP_PERF block env=ml idx=144 kind=ml_block us=329724 rms=0.0000 score=0.0117 decision=0
+1797871071.331 RP_PERF block env=ml idx=145 kind=ml_block us=329753 rms=0.0000 score=0.0234 decision=0
+1797871075.125 I (197608) traffic_ctrl: Normal cycle: LANE_RIGHT now GREEN
+1797871075.486 RP_PERF block env=ml idx=146 kind=ml_block us=329703 rms=0.0000 score=0.0039 decision=0
+1797871076.521 RP_PERF block env=ml idx=147 kind=ml_block us=329778 rms=0.0000 score=0.0039 decision=0
+1797871077.571 RP_PERF block env=ml idx=148 kind=ml_block us=329739 rms=0.0000 score=0.0000 decision=0
+1797871078.604 RP_PERF block env=ml idx=149 kind=ml_block us=329686 rms=0.0000 score=0.0000 decision=0
+1797871078.613 I (201088) rescuepulse: 🔇 Background Noise [0/4] (Conf: 1.00) [RMS L:0.029 R:0.021]
+1797871080.691 RP_PERF block env=ml idx=150 kind=ml_block us=329716 rms=0.0000 score=0.0000 decision=0
+1797871081.726 RP_PERF block env=ml idx=151 kind=ml_block us=329694 rms=0.0000 score=0.1836 decision=0
+1797871082.761 RP_PERF block env=ml idx=152 kind=ml_block us=329774 rms=0.0000 score=0.0000 decision=0
+1797871083.809 RP_PERF block env=ml idx=153 kind=ml_block us=329702 rms=0.0000 score=0.0586 decision=0
+1797871083.818 I (206288) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.94) [RMS L:0.030 R:0.031]
+1797871084.846 RP_PERF block env=ml idx=154 kind=ml_block us=329672 rms=0.0000 score=0.0312 decision=0
+1797871085.245 I (207728) traffic_ctrl: Normal cycle: LANE_CENTER now GREEN
+1797871085.881 RP_PERF block env=ml idx=155 kind=ml_block us=329729 rms=0.0000 score=0.4062 decision=0
+1797871086.930 RP_PERF block env=ml idx=156 kind=ml_block us=329741 rms=0.0000 score=0.0000 decision=0
+1797871089.000 RP_PERF block env=ml idx=157 kind=ml_block us=329750 rms=0.0000 score=0.0000 decision=0
+1797871090.050 RP_PERF block env=ml idx=158 kind=ml_block us=329701 rms=0.0000 score=0.0000 decision=0
+1797871091.085 RP_PERF block env=ml idx=159 kind=ml_block us=329705 rms=0.0000 score=0.0859 decision=0
+1797871092.119 RP_PERF block env=ml idx=160 kind=ml_block us=329761 rms=0.0000 score=0.0781 decision=0
+1797871092.128 I (214598) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.92) [RMS L:0.042 R:0.057]
+1797871093.170 RP_PERF block env=ml idx=161 kind=ml_block us=329698 rms=0.0000 score=0.0039 decision=0
+1797871095.240 RP_PERF block env=ml idx=162 kind=ml_block us=329735 rms=0.0000 score=0.0000 decision=0
+1797871095.334 I (217818) traffic_ctrl: Normal cycle: LANE_LEFT now GREEN
+1797871096.290 RP_PERF block env=ml idx=163 kind=ml_block us=329725 rms=0.0000 score=0.0039 decision=0
+1797871097.325 RP_PERF block env=ml idx=164 kind=ml_block us=329725 rms=0.0000 score=0.0391 decision=0
+1797871099.410 RP_PERF block env=ml idx=165 kind=ml_block us=329755 rms=0.0000 score=0.0078 decision=0
+1797871100.445 RP_PERF block env=ml idx=166 kind=ml_block us=329686 rms=0.0000 score=0.0234 decision=0
+1797871101.480 RP_PERF block env=ml idx=167 kind=ml_block us=329768 rms=0.0000 score=0.5156 decision=1
+1797871102.529 RP_PERF block env=ml idx=168 kind=ml_block us=329702 rms=0.0000 score=0.0000 decision=0
+1797871102.538 I (225008) rescuepulse: 🔇 Background Noise [0/4] (Conf: 1.00) [RMS L:0.024 R:0.020]
+1797871105.334 I (227818) traffic_ctrl: Normal cycle: LANE_RIGHT now GREEN
+1797871106.685 RP_PERF block env=ml idx=169 kind=ml_block us=329685 rms=0.0000 score=0.0273 decision=0
+1797871108.770 RP_PERF block env=ml idx=170 kind=ml_block us=329735 rms=0.0000 score=0.1094 decision=0
+1797871109.805 RP_PERF block env=ml idx=171 kind=ml_block us=329680 rms=0.0000 score=0.0664 decision=0
+1797871110.840 RP_PERF block env=ml idx=172 kind=ml_block us=329780 rms=0.0000 score=0.2695 decision=0
+1797871111.889 RP_PERF block env=ml idx=173 kind=ml_block us=329737 rms=0.0000 score=0.9062 decision=1
+1797871111.898 I (234368) rescuepulse: 🔇 Background Noise [1/4] (Conf: 0.91) [RMS L:0.095 R:0.097]
+1797871112.925 RP_PERF block env=ml idx=174 kind=ml_block us=329717 rms=0.0000 score=0.9219 decision=1
+1797871113.960 RP_PERF block env=ml idx=175 kind=ml_block us=329724 rms=0.0000 score=0.9961 decision=1
+1797871115.010 RP_PERF block env=ml idx=176 kind=ml_block us=329726 rms=0.0000 score=0.0859 decision=0
+1797871115.504 I (237988) traffic_ctrl: Normal cycle: LANE_CENTER now GREEN
+1797871116.044 RP_PERF block env=ml idx=177 kind=ml_block us=329716 rms=0.0000 score=0.9961 decision=1
+1797871116.055 W (238528) rescuepulse: 🚨 SIREN DETECTED [CENTER] (Conf: 1.00) [3/4] [RMS L:0.101 R:0.105, Lag: 2, MaxPCM: 9645]
+1797871116.060 I (238538) traffic_ctrl: 🚨 Siren detected: LANE_CENTER (confidence: 1.00)
+1797871116.069 I (238538) traffic_ctrl: Siren on active GREEN lane - extending without clearance
+1797871117.080 RP_PERF block env=ml idx=178 kind=ml_block us=329669 rms=0.0000 score=0.4180 decision=0
+1797871118.130 RP_PERF block env=ml idx=179 kind=ml_block us=329745 rms=0.0000 score=0.0938 decision=0
+1797871119.165 RP_PERF block env=ml idx=180 kind=ml_block us=329683 rms=0.0000 score=0.0117 decision=0
+1797871120.198 RP_PERF block env=ml idx=181 kind=ml_block us=329784 rms=0.0000 score=0.9688 decision=1
+1797871120.208 I (242678) rescuepulse: 🔇 Background Noise [1/4] (Conf: 0.97) [RMS L:0.087 R:0.053]
+1797871121.250 RP_PERF block env=ml idx=182 kind=ml_block us=329701 rms=0.0000 score=0.9531 decision=1
+1797871122.285 RP_PERF block env=ml idx=183 kind=ml_block us=329684 rms=0.0000 score=0.9102 decision=1
+1797871123.320 RP_PERF block env=ml idx=184 kind=ml_block us=329672 rms=0.0000 score=0.7305 decision=1
+1797871124.368 RP_PERF block env=ml idx=185 kind=ml_block us=329684 rms=0.0000 score=0.9102 decision=1
+1797871124.379 W (246848) rescuepulse: 🚨 SIREN DETECTED [RIGHT] (Conf: 0.91) [3/4] [RMS L:0.075 R:0.067, Lag: 14, MaxPCM: 7892]
+1797871124.385 I (246858) traffic_ctrl: 🚨 Siren detected: LANE_RIGHT (confidence: 0.91)
+1797871124.394 I (246868) traffic_ctrl: Entering CLEARANCE mode: 2s all-red before emergency LANE_RIGHT
+1797871125.405 RP_PERF block env=ml idx=186 kind=ml_block us=329707 rms=0.0000 score=0.4180 decision=0
+1797871126.438 RP_PERF block env=ml idx=187 kind=ml_block us=329770 rms=0.0000 score=0.8242 decision=1
+1797871126.447 I (248918) traffic_ctrl: Entering EMERGENCY mode: LANE_RIGHT GREEN (emergency vehicle)
+1797871127.490 RP_PERF block env=ml idx=188 kind=ml_block us=329723 rms=0.0000 score=0.9922 decision=1
+1797871128.523 RP_PERF block env=ml idx=189 kind=ml_block us=329700 rms=0.0000 score=0.4570 decision=0
+1797871128.532 I (251008) rescuepulse: 🔇 Background Noise [2/4] (Conf: 0.54) [RMS L:0.044 R:0.045]
+1797871129.560 RP_PERF block env=ml idx=190 kind=ml_block us=329757 rms=0.0000 score=0.9375 decision=1
+1797871130.610 RP_PERF block env=ml idx=191 kind=ml_block us=329718 rms=0.0000 score=0.9883 decision=1
+1797871131.644 RP_PERF block env=ml idx=192 kind=ml_block us=329689 rms=0.0000 score=0.9961 decision=1
+1797871132.678 RP_PERF block env=ml idx=193 kind=ml_block us=329695 rms=0.0000 score=0.9961 decision=1
+1797871132.689 W (255158) rescuepulse: 🚨 SIREN DETECTED [CENTER] (Conf: 1.00) [4/4] [RMS L:0.081 R:0.097, Lag: 1, MaxPCM: 9868]
+1797871132.695 I (255168) traffic_ctrl: 🚨 Siren detected: LANE_CENTER (confidence: 1.00)
+1797871132.704 I (255178) traffic_ctrl: Entering CLEARANCE mode: 2s all-red before emergency LANE_CENTER
+1797871133.729 RP_PERF block env=ml idx=194 kind=ml_block us=329679 rms=0.0000 score=0.8711 decision=1
+1797871134.763 RP_PERF block env=ml idx=195 kind=ml_block us=329682 rms=0.0000 score=0.8086 decision=1
+1797871134.772 I (257248) traffic_ctrl: Entering EMERGENCY mode: LANE_CENTER GREEN (emergency vehicle)
+1797871135.799 RP_PERF block env=ml idx=196 kind=ml_block us=329728 rms=0.0000 score=0.9688 decision=1
+1797871136.848 RP_PERF block env=ml idx=197 kind=ml_block us=329722 rms=0.0000 score=0.9180 decision=1
+1797871136.859 W (259328) rescuepulse: 🚨 SIREN DETECTED [CENTER] (Conf: 0.92) [4/4] [RMS L:0.046 R:0.050, Lag: -1, MaxPCM: 6034]
+1797871136.866 I (259338) traffic_ctrl: 🚨 Siren detected: LANE_CENTER (confidence: 0.92)
+1797871137.884 RP_PERF block env=ml idx=198 kind=ml_block us=329728 rms=0.0000 score=0.1758 decision=0
+1797871138.919 RP_PERF block env=ml idx=199 kind=ml_block us=329766 rms=0.0000 score=0.2109 decision=0
+1797871139.969 RP_PERF block env=ml idx=200 kind=ml_block us=329743 rms=0.0000 score=0.2109 decision=0
+1797871143.089 RP_PERF block env=ml idx=201 kind=ml_block us=329729 rms=0.0000 score=0.0586 decision=0
+1797871144.124 RP_PERF block env=ml idx=202 kind=ml_block us=329737 rms=0.0000 score=0.0859 decision=0
+1797871145.159 RP_PERF block env=ml idx=203 kind=ml_block us=329771 rms=0.0000 score=0.2930 decision=0
+1797871146.208 RP_PERF block env=ml idx=204 kind=ml_block us=329751 rms=0.0000 score=0.1680 decision=0
+1797871146.217 I (268688) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.83) [RMS L:0.042 R:0.030]
+1797871147.243 RP_PERF block env=ml idx=205 kind=ml_block us=329659 rms=0.0000 score=0.1836 decision=0
+1797871147.250 I (269728) traffic_ctrl: No siren for 10388 ms, exiting emergency mode
+1797871148.279 RP_PERF block env=ml idx=206 kind=ml_block us=329750 rms=0.0000 score=0.2500 decision=0
+1797871149.328 RP_PERF block env=ml idx=207 kind=ml_block us=329729 rms=0.0000 score=0.1289 decision=0
+1797871149.336 I (271808) traffic_ctrl: Entering NORMAL mode: starting with LANE_LEFT GREEN
+1797871150.363 RP_PERF block env=ml idx=208 kind=ml_block us=329740 rms=0.0000 score=0.1211 decision=0
+1797871150.372 I (272848) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.88) [RMS L:0.055 R:0.051]
+1797871151.399 RP_PERF block env=ml idx=209 kind=ml_block us=329739 rms=0.0000 score=0.2305 decision=0
+1797871152.449 RP_PERF block env=ml idx=210 kind=ml_block us=329756 rms=0.0000 score=0.1758 decision=0
+1797871153.484 RP_PERF block env=ml idx=211 kind=ml_block us=329690 rms=0.0000 score=0.2109 decision=0
+1797871154.518 RP_PERF block env=ml idx=212 kind=ml_block us=329776 rms=0.0000 score=0.0781 decision=0
+1797871154.527 I (276998) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.92) [RMS L:0.102 R:0.093]
+1797871155.569 RP_PERF block env=ml idx=213 kind=ml_block us=329676 rms=0.0000 score=0.2031 decision=0
+1797871156.604 RP_PERF block env=ml idx=214 kind=ml_block us=329710 rms=0.0000 score=0.1836 decision=0
+1797871157.639 RP_PERF block env=ml idx=215 kind=ml_block us=329758 rms=0.0000 score=0.2031 decision=0
+1797871158.688 RP_PERF block env=ml idx=216 kind=ml_block us=329752 rms=0.0000 score=0.5820 decision=1
+1797871158.697 I (281168) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.58) [RMS L:0.113 R:0.104]
+1797871159.723 RP_PERF block env=ml idx=217 kind=ml_block us=329675 rms=0.0000 score=0.1484 decision=0
+1797871159.729 I (282208) traffic_ctrl: Normal cycle: LANE_RIGHT now GREEN
+1797871160.759 RP_PERF block env=ml idx=218 kind=ml_block us=329749 rms=0.0000 score=0.1523 decision=0
+1797871161.809 RP_PERF block env=ml idx=219 kind=ml_block us=329749 rms=0.0000 score=0.2188 decision=0
+1797871162.842 RP_PERF block env=ml idx=220 kind=ml_block us=329680 rms=0.0000 score=0.0859 decision=0
+1797871162.851 I (285328) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.91) [RMS L:0.084 R:0.078]
+1797871163.879 RP_PERF block env=ml idx=221 kind=ml_block us=329756 rms=0.0000 score=0.1055 decision=0
+1797871164.929 RP_PERF block env=ml idx=222 kind=ml_block us=329736 rms=0.0000 score=0.2812 decision=0
+1797871165.964 RP_PERF block env=ml idx=223 kind=ml_block us=329714 rms=0.0000 score=0.1094 decision=0
+1797871166.997 RP_PERF block env=ml idx=224 kind=ml_block us=329779 rms=0.0000 score=0.0898 decision=0
+1797871167.006 I (289478) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.91) [RMS L:0.103 R:0.095]
+1797871168.049 RP_PERF block env=ml idx=225 kind=ml_block us=329753 rms=0.0000 score=0.0977 decision=0
+1797871169.084 RP_PERF block env=ml idx=226 kind=ml_block us=329696 rms=0.0000 score=0.2031 decision=0
+1797871170.117 RP_PERF block env=ml idx=227 kind=ml_block us=329767 rms=0.0000 score=0.1523 decision=0
+1797871170.124 I (292598) traffic_ctrl: Normal cycle: LANE_CENTER now GREEN
+1797871171.167 RP_PERF block env=ml idx=228 kind=ml_block us=329756 rms=0.0000 score=0.0352 decision=0
+1797871171.176 I (293648) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.96) [RMS L:0.101 R:0.090]
+1797871172.204 RP_PERF block env=ml idx=229 kind=ml_block us=329657 rms=0.0000 score=0.0430 decision=0
+1797871173.239 RP_PERF block env=ml idx=230 kind=ml_block us=329776 rms=0.0000 score=0.1406 decision=0
+1797871174.289 RP_PERF block env=ml idx=231 kind=ml_block us=329726 rms=0.0000 score=0.3398 decision=0
+1797871175.322 RP_PERF block env=ml idx=232 kind=ml_block us=329719 rms=0.0000 score=0.1602 decision=0
+1797871175.331 I (297808) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.84) [RMS L:0.102 R:0.091]
+1797871176.359 RP_PERF block env=ml idx=233 kind=ml_block us=329739 rms=0.0000 score=0.0742 decision=0
+1797871180.152 I (302638) traffic_ctrl: Normal cycle: LANE_LEFT now GREEN
+1797871182.598 RP_PERF block env=ml idx=234 kind=ml_block us=329731 rms=0.0000 score=0.0000 decision=0
+1797871183.648 RP_PERF block env=ml idx=235 kind=ml_block us=329714 rms=0.0000 score=0.0898 decision=0
+1797871184.683 RP_PERF block env=ml idx=236 kind=ml_block us=329696 rms=0.0000 score=0.0781 decision=0
+1797871185.717 RP_PERF block env=ml idx=237 kind=ml_block us=329743 rms=0.0000 score=0.1172 decision=0
+1797871185.726 I (308198) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.88) [RMS L:0.059 R:0.048]
+1797871186.768 RP_PERF block env=ml idx=238 kind=ml_block us=329705 rms=0.0000 score=0.1094 decision=0
+1797871187.803 RP_PERF block env=ml idx=239 kind=ml_block us=329716 rms=0.0000 score=0.0039 decision=0
+1797871188.838 RP_PERF block env=ml idx=240 kind=ml_block us=329740 rms=0.0000 score=0.0195 decision=0
+1797871189.887 RP_PERF block env=ml idx=241 kind=ml_block us=329744 rms=0.0000 score=0.0117 decision=0
+1797871189.896 I (312368) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.99) [RMS L:0.056 R:0.047]
+1797871190.292 I (312778) traffic_ctrl: Normal cycle: LANE_RIGHT now GREEN
+1797871190.923 RP_PERF block env=ml idx=242 kind=ml_block us=329703 rms=0.0000 score=0.0625 decision=0
+1797871191.958 RP_PERF block env=ml idx=243 kind=ml_block us=329776 rms=0.0000 score=0.0859 decision=0
+1797871193.008 RP_PERF block env=ml idx=244 kind=ml_block us=329730 rms=0.0000 score=0.0391 decision=0
+1797871194.042 RP_PERF block env=ml idx=245 kind=ml_block us=329705 rms=0.0000 score=0.0195 decision=0
+1797871194.051 I (316528) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.98) [RMS L:0.062 R:0.058]
+1797871195.078 RP_PERF block env=ml idx=246 kind=ml_block us=329750 rms=0.0000 score=0.0195 decision=0
+1797871196.128 RP_PERF block env=ml idx=247 kind=ml_block us=329734 rms=0.0000 score=0.0391 decision=0
+1797871197.163 RP_PERF block env=ml idx=248 kind=ml_block us=329694 rms=0.0000 score=0.0195 decision=0
+1797871198.197 RP_PERF block env=ml idx=249 kind=ml_block us=329774 rms=0.0000 score=0.0625 decision=0
+1797871198.206 I (320678) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.94) [RMS L:0.074 R:0.063]
+1797871199.248 RP_PERF block env=ml idx=250 kind=ml_block us=329701 rms=0.0000 score=0.0430 decision=0
+1797871200.283 RP_PERF block env=ml idx=251 kind=ml_block us=329684 rms=0.0000 score=0.2188 decision=0
+1797871200.383 I (322868) traffic_ctrl: Normal cycle: LANE_CENTER now GREEN
+1797871201.318 RP_PERF block env=ml idx=252 kind=ml_block us=329727 rms=0.0000 score=0.0820 decision=0
+1797871202.367 RP_PERF block env=ml idx=253 kind=ml_block us=329738 rms=0.0000 score=0.0664 decision=0
+1797871202.376 I (324848) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.93) [RMS L:0.078 R:0.083]
+1797871203.404 RP_PERF block env=ml idx=254 kind=ml_block us=329668 rms=0.0000 score=0.0586 decision=0
+1797871204.438 RP_PERF block env=ml idx=255 kind=ml_block us=329764 rms=0.0000 score=0.2305 decision=0
+1797871205.488 RP_PERF block env=ml idx=256 kind=ml_block us=329745 rms=0.0000 score=0.2188 decision=0
+1797871206.522 RP_PERF block env=ml idx=257 kind=ml_block us=329710 rms=0.0000 score=0.1680 decision=0
+1797871206.530 I (329008) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.83) [RMS L:0.076 R:0.068]
+1797871207.558 RP_PERF block env=ml idx=258 kind=ml_block us=329747 rms=0.0000 score=0.1523 decision=0
+1797871208.608 RP_PERF block env=ml idx=259 kind=ml_block us=329742 rms=0.0000 score=0.0664 decision=0
+1797871209.643 RP_PERF block env=ml idx=260 kind=ml_block us=329695 rms=0.0000 score=0.0820 decision=0
+1797871210.676 RP_PERF block env=ml idx=261 kind=ml_block us=329770 rms=0.0000 score=0.1836 decision=0
+1797871210.685 I (333158) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.82) [RMS L:0.081 R:0.071]
+1797871210.691 I (333168) traffic_ctrl: Normal cycle: LANE_LEFT now GREEN
+1797871211.728 RP_PERF block env=ml idx=262 kind=ml_block us=329715 rms=0.0000 score=0.0781 decision=0
+1797871212.763 RP_PERF block env=ml idx=263 kind=ml_block us=329708 rms=0.0000 score=0.0586 decision=0
+1797871214.848 RP_PERF block env=ml idx=264 kind=ml_block us=329754 rms=0.0000 score=0.0039 decision=0
+1797871216.918 RP_PERF block env=ml idx=265 kind=ml_block us=329705 rms=0.0000 score=0.0078 decision=0
+1797871217.968 RP_PERF block env=ml idx=266 kind=ml_block us=329737 rms=0.0000 score=0.0195 decision=0
+1797871220.038 RP_PERF block env=ml idx=267 kind=ml_block us=329712 rms=0.0000 score=0.0039 decision=0
+1797871221.086 RP_PERF block env=ml idx=268 kind=ml_block us=329747 rms=0.0000 score=0.0000 decision=0
+1797871221.093 I (343568) traffic_ctrl: Normal cycle: LANE_RIGHT now GREEN
+1797871222.123 RP_PERF block env=ml idx=269 kind=ml_block us=329698 rms=0.0000 score=0.0078 decision=0
+1797871225.242 RP_PERF block env=ml idx=270 kind=ml_block us=329708 rms=0.0000 score=0.0195 decision=0
+1797871226.278 RP_PERF block env=ml idx=271 kind=ml_block us=329761 rms=0.0000 score=0.0820 decision=0
+1797871227.328 RP_PERF block env=ml idx=272 kind=ml_block us=329726 rms=0.0000 score=0.0039 decision=0
+1797871228.361 RP_PERF block env=ml idx=273 kind=ml_block us=329718 rms=0.0000 score=0.0156 decision=0
+1797871228.370 I (350848) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.98) [RMS L:0.025 R:0.027]
+1797871229.397 RP_PERF block env=ml idx=274 kind=ml_block us=329747 rms=0.0000 score=0.0000 decision=0
+1797871230.447 RP_PERF block env=ml idx=275 kind=ml_block us=329708 rms=0.0000 score=0.0000 decision=0
+1797871231.481 RP_PERF block env=ml idx=276 kind=ml_block us=329682 rms=0.0000 score=0.0000 decision=0
+1797871231.488 I (353968) traffic_ctrl: Normal cycle: LANE_CENTER now GREEN
+1797871233.567 RP_PERF block env=ml idx=277 kind=ml_block us=329704 rms=0.0000 score=0.0000 decision=0
+1797871234.603 RP_PERF block env=ml idx=278 kind=ml_block us=329692 rms=0.0000 score=0.0391 decision=0
+1797871235.637 RP_PERF block env=ml idx=279 kind=ml_block us=329755 rms=0.0000 score=0.0312 decision=0
+1797871236.686 RP_PERF block env=ml idx=280 kind=ml_block us=329746 rms=0.0000 score=0.0195 decision=0
+1797871236.695 I (359168) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.98) [RMS L:0.022 R:0.028]
+1797871237.722 RP_PERF block env=ml idx=281 kind=ml_block us=329666 rms=0.0000 score=0.0234 decision=0
+1797871240.842 RP_PERF block env=ml idx=282 kind=ml_block us=329716 rms=0.0000 score=0.0312 decision=0
+1797871241.876 RP_PERF block env=ml idx=283 kind=ml_block us=329763 rms=0.0000 score=0.1055 decision=0
+1797871241.883 I (364358) traffic_ctrl: Normal cycle: LANE_LEFT now GREEN
+1797871242.927 RP_PERF block env=ml idx=284 kind=ml_block us=329745 rms=0.0000 score=0.2305 decision=0
+1797871243.961 RP_PERF block env=ml idx=285 kind=ml_block us=329708 rms=0.0000 score=0.0781 decision=0
+1797871243.970 I (366448) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.92) [RMS L:0.036 R:0.034]
+1797871244.997 RP_PERF block env=ml idx=286 kind=ml_block us=329760 rms=0.0000 score=0.3398 decision=0
+1797871246.047 RP_PERF block env=ml idx=287 kind=ml_block us=329738 rms=0.0000 score=0.1406 decision=0
+1797871247.082 RP_PERF block env=ml idx=288 kind=ml_block us=329716 rms=0.0000 score=0.0078 decision=0
+1797871248.116 RP_PERF block env=ml idx=289 kind=ml_block us=329771 rms=0.0000 score=0.0078 decision=0
+1797871248.126 I (370598) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.99) [RMS L:0.022 R:0.020]
+1797871249.167 RP_PERF block env=ml idx=290 kind=ml_block us=329728 rms=0.0000 score=0.0391 decision=0
+1797871250.202 RP_PERF block env=ml idx=291 kind=ml_block us=329671 rms=0.0000 score=0.0156 decision=0
+1797871251.237 RP_PERF block env=ml idx=292 kind=ml_block us=329764 rms=0.0000 score=0.0039 decision=0
+1797871252.231 I (374718) traffic_ctrl: Normal cycle: LANE_RIGHT now GREEN
+1797871253.322 RP_PERF block env=ml idx=293 kind=ml_block us=329717 rms=0.0000 score=0.0039 decision=0
+1797871256.442 RP_PERF block env=ml idx=294 kind=ml_block us=329697 rms=0.0000 score=0.0039 decision=0
+1797871257.477 RP_PERF block env=ml idx=295 kind=ml_block us=329746 rms=0.0000 score=0.0078 decision=0
+1797871258.527 RP_PERF block env=ml idx=296 kind=ml_block us=329722 rms=0.0000 score=0.0039 decision=0
+1797871259.560 RP_PERF block env=ml idx=297 kind=ml_block us=329720 rms=0.0000 score=0.0000 decision=0
+1797871259.569 I (382048) rescuepulse: 🔇 Background Noise [0/4] (Conf: 1.00) [RMS L:0.052 R:0.033]
+1797871260.597 RP_PERF block env=ml idx=298 kind=ml_block us=329750 rms=0.0000 score=0.0039 decision=0
+1797871261.647 RP_PERF block env=ml idx=299 kind=ml_block us=329763 rms=0.0000 score=0.0000 decision=0
+1797871262.680 RP_PERF block env=ml idx=300 kind=ml_block us=329669 rms=0.0000 score=0.0039 decision=0
+1797871262.687 I (385168) traffic_ctrl: Normal cycle: LANE_CENTER now GREEN
+1797871263.715 RP_PERF block env=ml idx=301 kind=ml_block us=329749 rms=0.0000 score=0.0000 decision=0
+1797871263.724 I (386198) rescuepulse: 🔇 Background Noise [0/4] (Conf: 1.00) [RMS L:0.051 R:0.037]
+1797871264.767 RP_PERF block env=ml idx=302 kind=ml_block us=329682 rms=0.0000 score=0.0000 decision=0
+1797871265.802 RP_PERF block env=ml idx=303 kind=ml_block us=329677 rms=0.0000 score=0.0039 decision=0
+1797871266.837 RP_PERF block env=ml idx=304 kind=ml_block us=329779 rms=0.0000 score=0.0117 decision=0
+1797871267.885 RP_PERF block env=ml idx=305 kind=ml_block us=329735 rms=0.0000 score=0.0039 decision=0
+1797871267.894 I (390368) rescuepulse: 🔇 Background Noise [0/4] (Conf: 1.00) [RMS L:0.054 R:0.039]
+1797871268.922 RP_PERF block env=ml idx=306 kind=ml_block us=329722 rms=0.0000 score=0.0039 decision=0
+1797871269.957 RP_PERF block env=ml idx=307 kind=ml_block us=329762 rms=0.0000 score=0.0000 decision=0
+1797871271.007 RP_PERF block env=ml idx=308 kind=ml_block us=329702 rms=0.0000 score=0.0039 decision=0
+1797871272.040 RP_PERF block env=ml idx=309 kind=ml_block us=329682 rms=0.0000 score=0.0039 decision=0
+1797871272.049 I (394528) rescuepulse: 🔇 Background Noise [0/4] (Conf: 1.00) [RMS L:0.038 R:0.037]
+1797871273.075 RP_PERF block env=ml idx=310 kind=ml_block us=329750 rms=0.0000 score=0.0039 decision=0
+1797871273.082 I (395558) traffic_ctrl: Normal cycle: LANE_LEFT now GREEN
+1797871274.127 RP_PERF block env=ml idx=311 kind=ml_block us=329754 rms=0.0000 score=0.0000 decision=0
+1797871275.162 RP_PERF block env=ml idx=312 kind=ml_block us=329683 rms=0.0000 score=0.0430 decision=0
+1797871276.195 RP_PERF block env=ml idx=313 kind=ml_block us=329778 rms=0.0000 score=0.0000 decision=0
+1797871276.204 I (398678) rescuepulse: 🔇 Background Noise [0/4] (Conf: 1.00) [RMS L:0.034 R:0.025]
+1797871277.246 RP_PERF block env=ml idx=314 kind=ml_block us=329677 rms=0.0000 score=0.0000 decision=0
+1797871278.281 RP_PERF block env=ml idx=315 kind=ml_block us=329713 rms=0.0000 score=0.1680 decision=0
+1797871279.316 RP_PERF block env=ml idx=316 kind=ml_block us=329754 rms=0.0000 score=0.0000 decision=0
+1797871280.365 RP_PERF block env=ml idx=317 kind=ml_block us=329696 rms=0.0000 score=0.0000 decision=0
+1797871280.374 I (402848) rescuepulse: 🔇 Background Noise [0/4] (Conf: 1.00) [RMS L:0.039 R:0.034]
+1797871281.401 RP_PERF block env=ml idx=318 kind=ml_block us=329683 rms=0.0000 score=0.0000 decision=0
+1797871282.437 RP_PERF block env=ml idx=319 kind=ml_block us=329694 rms=0.0000 score=0.0234 decision=0
+1797871283.485 RP_PERF block env=ml idx=320 kind=ml_block us=329757 rms=0.0000 score=0.0117 decision=0
+1797871283.492 I (405968) traffic_ctrl: Normal cycle: LANE_RIGHT now GREEN
+1797871284.520 RP_PERF block env=ml idx=321 kind=ml_block us=329712 rms=0.0000 score=0.0078 decision=0
+1797871284.529 I (407008) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.99) [RMS L:0.058 R:0.042]
+1797871285.557 RP_PERF block env=ml idx=322 kind=ml_block us=329743 rms=0.0000 score=0.0039 decision=0
+1797871286.607 RP_PERF block env=ml idx=323 kind=ml_block us=329744 rms=0.0000 score=0.0000 decision=0
+1797871287.642 RP_PERF block env=ml idx=324 kind=ml_block us=329683 rms=0.0000 score=0.0078 decision=0
+1797871288.676 RP_PERF block env=ml idx=325 kind=ml_block us=329778 rms=0.0000 score=0.0039 decision=0
+1797871288.684 I (411158) rescuepulse: 🔇 Background Noise [0/4] (Conf: 1.00) [RMS L:0.021 R:0.010]
+1797871289.727 RP_PERF block env=ml idx=326 kind=ml_block us=329692 rms=0.0000 score=0.5820 decision=1
+1797871290.762 RP_PERF block env=ml idx=327 kind=ml_block us=329691 rms=0.0000 score=0.9336 decision=1
+1797871291.797 RP_PERF block env=ml idx=328 kind=ml_block us=329710 rms=0.0000 score=0.4570 decision=0
+1797871292.846 RP_PERF block env=ml idx=329 kind=ml_block us=329766 rms=0.0000 score=0.2305 decision=0
+1797871292.855 I (415328) rescuepulse: 🔇 Background Noise [1/4] (Conf: 0.77) [RMS L:0.037 R:0.033]
+1797871293.881 RP_PERF block env=ml idx=330 kind=ml_block us=329668 rms=0.0000 score=0.0938 decision=0
+1797871293.887 I (416368) traffic_ctrl: Normal cycle: LANE_CENTER now GREEN
+1797871294.917 RP_PERF block env=ml idx=331 kind=ml_block us=329752 rms=0.0000 score=0.2109 decision=0
+1797871295.967 RP_PERF block env=ml idx=332 kind=ml_block us=329736 rms=0.0000 score=0.2695 decision=0
+1797871297.001 RP_PERF block env=ml idx=333 kind=ml_block us=329685 rms=0.0000 score=0.2812 decision=0
+1797871297.010 I (419488) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.72) [RMS L:0.157 R:0.120]
+1797871298.037 RP_PERF block env=ml idx=334 kind=ml_block us=329741 rms=0.0000 score=0.1406 decision=0
+1797871299.087 RP_PERF block env=ml idx=335 kind=ml_block us=329745 rms=0.0000 score=0.1914 decision=0
+1797871300.122 RP_PERF block env=ml idx=336 kind=ml_block us=329716 rms=0.0000 score=0.1328 decision=0
+1797871301.156 RP_PERF block env=ml idx=337 kind=ml_block us=329768 rms=0.0000 score=0.0781 decision=0
+1797871301.165 I (423638) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.92) [RMS L:0.140 R:0.108]
+1797871302.207 RP_PERF block env=ml idx=338 kind=ml_block us=329699 rms=0.0000 score=0.0977 decision=0
+1797871303.242 RP_PERF block env=ml idx=339 kind=ml_block us=329690 rms=0.0000 score=0.5156 decision=1
+1797871304.276 RP_PERF block env=ml idx=340 kind=ml_block us=329724 rms=0.0000 score=0.1836 decision=0
+1797871304.282 I (426758) traffic_ctrl: Normal cycle: LANE_LEFT now GREEN
+1797871305.326 RP_PERF block env=ml idx=341 kind=ml_block us=329742 rms=0.0000 score=0.0430 decision=0
+1797871305.335 I (427808) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.96) [RMS L:0.282 R:0.173]
+1797871306.362 RP_PERF block env=ml idx=342 kind=ml_block us=329684 rms=0.0000 score=0.0430 decision=0
+1797871307.398 RP_PERF block env=ml idx=343 kind=ml_block us=329775 rms=0.0000 score=0.1172 decision=0
+1797871308.448 RP_PERF block env=ml idx=344 kind=ml_block us=329736 rms=0.0000 score=0.1602 decision=0
+1797871309.481 RP_PERF block env=ml idx=345 kind=ml_block us=329717 rms=0.0000 score=0.5000 decision=0
+1797871309.490 I (431968) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.50) [RMS L:0.144 R:0.130]
+1797871310.518 RP_PERF block env=ml idx=346 kind=ml_block us=329748 rms=0.0000 score=0.5000 decision=0
+1797871311.568 RP_PERF block env=ml idx=347 kind=ml_block us=329747 rms=0.0000 score=0.3398 decision=0
+1797871312.603 RP_PERF block env=ml idx=348 kind=ml_block us=329675 rms=0.0000 score=0.0625 decision=0
+1797871313.636 RP_PERF block env=ml idx=349 kind=ml_block us=329762 rms=0.0000 score=0.0859 decision=0
+1797871313.645 I (436118) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.91) [RMS L:0.140 R:0.115]
+1797871314.686 RP_PERF block env=ml idx=350 kind=ml_block us=329695 rms=0.0000 score=0.5938 decision=1
+1797871314.693 I (437168) traffic_ctrl: Normal cycle: LANE_RIGHT now GREEN
+1797871315.724 RP_PERF block env=ml idx=351 kind=ml_block us=329698 rms=0.0000 score=0.5938 decision=1
+1797871316.758 RP_PERF block env=ml idx=352 kind=ml_block us=329702 rms=0.0000 score=0.0469 decision=0
+1797871317.807 RP_PERF block env=ml idx=353 kind=ml_block us=329757 rms=0.0000 score=0.2812 decision=0
+1797871317.816 I (440288) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.72) [RMS L:0.126 R:0.106]
+1797871318.843 RP_PERF block env=ml idx=354 kind=ml_block us=329686 rms=0.0000 score=0.4062 decision=0
+1797871319.878 RP_PERF block env=ml idx=355 kind=ml_block us=329771 rms=0.0000 score=0.1094 decision=0
+1797871320.928 RP_PERF block env=ml idx=356 kind=ml_block us=329718 rms=0.0000 score=0.0664 decision=0
+1797871321.962 RP_PERF block env=ml idx=357 kind=ml_block us=329718 rms=0.0000 score=0.0938 decision=0
+1797871321.971 I (444448) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.91) [RMS L:0.166 R:0.120]
+1797871322.998 RP_PERF block env=ml idx=358 kind=ml_block us=329754 rms=0.0000 score=0.1523 decision=0
+1797871324.048 RP_PERF block env=ml idx=359 kind=ml_block us=329752 rms=0.0000 score=0.2109 decision=0
+1797871325.082 RP_PERF block env=ml idx=360 kind=ml_block us=329680 rms=0.0000 score=0.0234 decision=0
+1797871325.089 I (447568) traffic_ctrl: Normal cycle: LANE_CENTER now GREEN
+1797871328.203 RP_PERF block env=ml idx=361 kind=ml_block us=329693 rms=0.0000 score=0.0234 decision=0
+1797871329.238 RP_PERF block env=ml idx=362 kind=ml_block us=329776 rms=0.0000 score=0.0469 decision=0
+1797871330.288 RP_PERF block env=ml idx=363 kind=ml_block us=329716 rms=0.0000 score=0.0391 decision=0
+1797871331.322 RP_PERF block env=ml idx=364 kind=ml_block us=329730 rms=0.0000 score=0.0352 decision=0
+1797871331.331 I (453808) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.96) [RMS L:0.031 R:0.023]
+1797871332.358 RP_PERF block env=ml idx=365 kind=ml_block us=329749 rms=0.0000 score=0.1758 decision=0
+1797871333.408 RP_PERF block env=ml idx=366 kind=ml_block us=329753 rms=0.0000 score=0.0430 decision=0
+1797871334.443 RP_PERF block env=ml idx=367 kind=ml_block us=329691 rms=0.0000 score=0.0703 decision=0
+1797871335.477 RP_PERF block env=ml idx=368 kind=ml_block us=329766 rms=0.0000 score=0.0469 decision=0
+1797871335.485 I (457958) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.95) [RMS L:0.131 R:0.098]
+1797871335.491 I (457968) traffic_ctrl: Normal cycle: LANE_LEFT now GREEN
+1797871336.529 RP_PERF block env=ml idx=369 kind=ml_block us=329719 rms=0.0000 score=0.0352 decision=0
+1797871337.564 RP_PERF block env=ml idx=370 kind=ml_block us=329680 rms=0.0000 score=0.0938 decision=0
+1797871338.599 RP_PERF block env=ml idx=371 kind=ml_block us=329785 rms=0.0000 score=0.0781 decision=0
+1797871339.647 RP_PERF block env=ml idx=372 kind=ml_block us=329729 rms=0.0000 score=0.0508 decision=0
+1797871339.656 I (462128) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.95) [RMS L:0.138 R:0.114]
+1797871340.684 RP_PERF block env=ml idx=373 kind=ml_block us=329703 rms=0.0000 score=0.0898 decision=0
+1797871341.719 RP_PERF block env=ml idx=374 kind=ml_block us=329755 rms=0.0000 score=0.0586 decision=0
+1797871342.769 RP_PERF block env=ml idx=375 kind=ml_block us=329752 rms=0.0000 score=0.1484 decision=0
+1797871343.802 RP_PERF block env=ml idx=376 kind=ml_block us=329675 rms=0.0000 score=0.0898 decision=0
+1797871343.811 I (466288) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.91) [RMS L:0.148 R:0.136]
+1797871344.839 RP_PERF block env=ml idx=377 kind=ml_block us=329746 rms=0.0000 score=0.1211 decision=0
+1797871345.887 RP_PERF block env=ml idx=378 kind=ml_block us=329748 rms=0.0000 score=0.1211 decision=0
+1797871345.894 I (468368) traffic_ctrl: Normal cycle: LANE_RIGHT now GREEN
+1797871346.924 RP_PERF block env=ml idx=379 kind=ml_block us=329736 rms=0.0000 score=0.1289 decision=0
+1797871347.958 RP_PERF block env=ml idx=380 kind=ml_block us=329771 rms=0.0000 score=0.0859 decision=0
+1797871347.966 I (470438) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.91) [RMS L:0.093 R:0.071]
+1797871349.009 RP_PERF block env=ml idx=381 kind=ml_block us=329750 rms=0.0000 score=0.0664 decision=0
+1797871350.044 RP_PERF block env=ml idx=382 kind=ml_block us=329690 rms=0.0000 score=0.1602 decision=0
+1797871351.079 RP_PERF block env=ml idx=383 kind=ml_block us=329769 rms=0.0000 score=0.0781 decision=0
+1797871352.128 RP_PERF block env=ml idx=384 kind=ml_block us=329733 rms=0.0000 score=0.0781 decision=0
+1797871352.136 I (474608) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.92) [RMS L:0.086 R:0.071]
+1797871353.164 RP_PERF block env=ml idx=385 kind=ml_block us=329701 rms=0.0000 score=0.0508 decision=0
+1797871354.199 RP_PERF block env=ml idx=386 kind=ml_block us=329742 rms=0.0000 score=0.3516 decision=0
+1797871355.249 RP_PERF block env=ml idx=387 kind=ml_block us=329756 rms=0.0000 score=0.1484 decision=0
+1797871356.283 RP_PERF block env=ml idx=388 kind=ml_block us=329701 rms=0.0000 score=0.1680 decision=0
+1797871356.291 I (478768) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.83) [RMS L:0.097 R:0.083]
+1797871356.297 I (478768) traffic_ctrl: Normal cycle: LANE_CENTER now GREEN
+1797871357.319 RP_PERF block env=ml idx=389 kind=ml_block us=329705 rms=0.0000 score=0.1758 decision=0
+1797871358.369 RP_PERF block env=ml idx=390 kind=ml_block us=329744 rms=0.0000 score=0.0898 decision=0
+1797871359.404 RP_PERF block env=ml idx=391 kind=ml_block us=329686 rms=0.0000 score=0.0469 decision=0
+1797871360.438 RP_PERF block env=ml idx=392 kind=ml_block us=329779 rms=0.0000 score=0.1094 decision=0
+1797871360.447 I (482918) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.89) [RMS L:0.094 R:0.082]
+1797871361.489 RP_PERF block env=ml idx=393 kind=ml_block us=329688 rms=0.0000 score=0.1758 decision=0
+1797871363.559 RP_PERF block env=ml idx=394 kind=ml_block us=329704 rms=0.0000 score=0.0117 decision=0
+1797871364.610 RP_PERF block env=ml idx=395 kind=ml_block us=329773 rms=0.0000 score=0.0117 decision=0
+1797871365.644 RP_PERF block env=ml idx=396 kind=ml_block us=329674 rms=0.0000 score=0.4570 decision=0
+1797871366.678 RP_PERF block env=ml idx=397 kind=ml_block us=329777 rms=0.0000 score=0.7305 decision=1
+1797871366.686 I (489158) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.73) [RMS L:0.025 R:0.024]
+1797871366.692 I (489168) traffic_ctrl: Normal cycle: LANE_LEFT now GREEN
+1797871367.729 RP_PERF block env=ml idx=398 kind=ml_block us=329673 rms=0.0000 score=0.0234 decision=0
+1797871368.765 RP_PERF block env=ml idx=399 kind=ml_block us=329727 rms=0.0000 score=0.0430 decision=0
+1797871369.800 RP_PERF block env=ml idx=400 kind=ml_block us=329747 rms=0.0000 score=0.5703 decision=1
+1797871370.848 RP_PERF block env=ml idx=401 kind=ml_block us=329717 rms=0.0000 score=0.6328 decision=1
+1797871370.857 I (493328) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.63) [RMS L:0.123 R:0.107]
+1797871371.885 RP_PERF block env=ml idx=402 kind=ml_block us=329708 rms=0.0000 score=0.2383 decision=0
+1797871372.920 RP_PERF block env=ml idx=403 kind=ml_block us=329725 rms=0.0000 score=0.1406 decision=0
+1797871373.970 RP_PERF block env=ml idx=404 kind=ml_block us=329750 rms=0.0000 score=0.6719 decision=1
+1797871375.003 RP_PERF block env=ml idx=405 kind=ml_block us=329701 rms=0.0000 score=0.5820 decision=1
+1797871375.012 I (497488) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.58) [RMS L:0.108 R:0.106]
+1797871376.040 RP_PERF block env=ml idx=406 kind=ml_block us=329742 rms=0.0000 score=0.0820 decision=0
+1797871377.088 RP_PERF block env=ml idx=407 kind=ml_block us=329742 rms=0.0000 score=0.1172 decision=0
+1797871377.095 I (499568) traffic_ctrl: Normal cycle: LANE_RIGHT now GREEN
+1797871378.125 RP_PERF block env=ml idx=408 kind=ml_block us=329741 rms=0.0000 score=0.2500 decision=0
+1797871379.158 RP_PERF block env=ml idx=409 kind=ml_block us=329763 rms=0.0000 score=0.1484 decision=0
+1797871379.167 I (501638) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.85) [RMS L:0.143 R:0.124]
+1797871380.210 RP_PERF block env=ml idx=410 kind=ml_block us=329739 rms=0.0000 score=0.2812 decision=0
+1797871381.245 RP_PERF block env=ml idx=411 kind=ml_block us=329714 rms=0.0000 score=0.1680 decision=0
+1797871382.280 RP_PERF block env=ml idx=412 kind=ml_block us=329768 rms=0.0000 score=0.0898 decision=0
+1797871383.329 RP_PERF block env=ml idx=413 kind=ml_block us=329742 rms=0.0000 score=0.1094 decision=0
+1797871383.338 I (505808) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.89) [RMS L:0.112 R:0.097]
+1797871384.365 RP_PERF block env=ml idx=414 kind=ml_block us=329701 rms=0.0000 score=0.1836 decision=0
+1797871385.400 RP_PERF block env=ml idx=415 kind=ml_block us=329746 rms=0.0000 score=0.3164 decision=0
+1797871386.450 RP_PERF block env=ml idx=416 kind=ml_block us=329772 rms=0.0000 score=0.1094 decision=0
+1797871387.484 RP_PERF block env=ml idx=417 kind=ml_block us=329680 rms=0.0000 score=0.1289 decision=0
+1797871387.492 I (509968) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.87) [RMS L:0.096 R:0.086]
+1797871387.499 I (509968) traffic_ctrl: Normal cycle: LANE_CENTER now GREEN
+1797871388.520 RP_PERF block env=ml idx=418 kind=ml_block us=329701 rms=0.0000 score=0.2188 decision=0
+1797871389.570 RP_PERF block env=ml idx=419 kind=ml_block us=329749 rms=0.0000 score=0.2383 decision=0
+1797871390.605 RP_PERF block env=ml idx=420 kind=ml_block us=329676 rms=0.0000 score=0.2695 decision=0
+1797871391.639 RP_PERF block env=ml idx=421 kind=ml_block us=329774 rms=0.0000 score=0.0977 decision=0
+1797871391.648 I (514118) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.90) [RMS L:0.100 R:0.096]
+1797871392.690 RP_PERF block env=ml idx=422 kind=ml_block us=329703 rms=0.0000 score=0.2500 decision=0
+1797871393.725 RP_PERF block env=ml idx=423 kind=ml_block us=329726 rms=0.0000 score=0.1523 decision=0
+1797871394.760 RP_PERF block env=ml idx=424 kind=ml_block us=329759 rms=0.0000 score=0.0938 decision=0
+1797871395.809 RP_PERF block env=ml idx=425 kind=ml_block us=329753 rms=0.0000 score=0.1289 decision=0
+1797871395.818 I (518288) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.87) [RMS L:0.100 R:0.095]
+1797871396.845 RP_PERF block env=ml idx=426 kind=ml_block us=329684 rms=0.0000 score=0.3047 decision=0
+1797871397.879 RP_PERF block env=ml idx=427 kind=ml_block us=329758 rms=0.0000 score=0.1094 decision=0
+1797871397.885 I (520358) traffic_ctrl: Normal cycle: LANE_LEFT now GREEN
+1797871398.930 RP_PERF block env=ml idx=428 kind=ml_block us=329758 rms=0.0000 score=0.0156 decision=0
+1797871399.964 RP_PERF block env=ml idx=429 kind=ml_block us=329687 rms=0.0000 score=0.0234 decision=0
+1797871399.973 I (522448) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.98) [RMS L:0.006 R:0.044]
+1797871401.000 RP_PERF block env=ml idx=430 kind=ml_block us=329768 rms=0.0000 score=0.0078 decision=0
+1797871402.050 RP_PERF block env=ml idx=431 kind=ml_block us=329739 rms=0.0000 score=0.0039 decision=0
+1797871403.085 RP_PERF block env=ml idx=432 kind=ml_block us=329701 rms=0.0000 score=0.0273 decision=0
+1797871404.119 RP_PERF block env=ml idx=433 kind=ml_block us=329775 rms=0.0000 score=0.0078 decision=0
+1797871404.128 I (526598) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.99) [RMS L:0.021 R:0.019]
+1797871405.171 RP_PERF block env=ml idx=434 kind=ml_block us=329739 rms=0.0000 score=0.0195 decision=0
+1797871406.205 RP_PERF block env=ml idx=435 kind=ml_block us=329677 rms=0.0000 score=0.0586 decision=0
+1797871407.241 RP_PERF block env=ml idx=436 kind=ml_block us=329760 rms=0.0000 score=0.0391 decision=0
+1797871408.289 RP_PERF block env=ml idx=437 kind=ml_block us=329739 rms=0.0000 score=0.0898 decision=0
+1797871408.298 I (530768) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.91) [RMS L:0.143 R:0.128]
+1797871408.303 I (530778) traffic_ctrl: Normal cycle: LANE_RIGHT now GREEN
+1797871409.326 RP_PERF block env=ml idx=438 kind=ml_block us=329688 rms=0.0000 score=0.0430 decision=0
+1797871410.361 RP_PERF block env=ml idx=439 kind=ml_block us=329772 rms=0.0000 score=0.0781 decision=0
+1797871411.411 RP_PERF block env=ml idx=440 kind=ml_block us=329737 rms=0.0000 score=0.0469 decision=0
+1797871412.444 RP_PERF block env=ml idx=441 kind=ml_block us=329703 rms=0.0000 score=0.0586 decision=0
+1797871412.453 I (534928) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.94) [RMS L:0.087 R:0.079]
+1797871413.481 RP_PERF block env=ml idx=442 kind=ml_block us=329741 rms=0.0000 score=0.1172 decision=0
+1797871414.531 RP_PERF block env=ml idx=443 kind=ml_block us=329743 rms=0.0000 score=0.3398 decision=0
+1797871415.566 RP_PERF block env=ml idx=444 kind=ml_block us=329690 rms=0.0000 score=0.2812 decision=0
+1797871416.600 RP_PERF block env=ml idx=445 kind=ml_block us=329775 rms=0.0000 score=0.2812 decision=0
+1797871416.608 I (539078) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.72) [RMS L:0.105 R:0.105]
+1797871417.651 RP_PERF block env=ml idx=446 kind=ml_block us=329721 rms=0.0000 score=0.2383 decision=0
+1797871418.684 RP_PERF block env=ml idx=447 kind=ml_block us=329683 rms=0.0000 score=0.2812 decision=0
+1797871418.691 I (541168) traffic_ctrl: Normal cycle: LANE_CENTER now GREEN
+1797871419.721 RP_PERF block env=ml idx=448 kind=ml_block us=329742 rms=0.0000 score=0.3398 decision=0
+1797871420.770 RP_PERF block env=ml idx=449 kind=ml_block us=329735 rms=0.0000 score=0.2109 decision=0
+1797871420.778 I (543248) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.79) [RMS L:0.128 R:0.112]
+1797871421.806 RP_PERF block env=ml idx=450 kind=ml_block us=329668 rms=0.0000 score=0.2812 decision=0
+1797871422.841 RP_PERF block env=ml idx=451 kind=ml_block us=329774 rms=0.0000 score=0.1836 decision=0
+1797871423.891 RP_PERF block env=ml idx=452 kind=ml_block us=329741 rms=0.0000 score=0.5273 decision=1
+1797871424.925 RP_PERF block env=ml idx=453 kind=ml_block us=329707 rms=0.0000 score=0.1094 decision=0
+1797871424.934 I (547408) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.89) [RMS L:0.096 R:0.094]
+1797871425.961 RP_PERF block env=ml idx=454 kind=ml_block us=329769 rms=0.0000 score=0.0625 decision=0
+1797871427.011 RP_PERF block env=ml idx=455 kind=ml_block us=329731 rms=0.0000 score=0.0586 decision=0
+1797871428.046 RP_PERF block env=ml idx=456 kind=ml_block us=329698 rms=0.0000 score=0.2500 decision=0
+1797871429.080 RP_PERF block env=ml idx=457 kind=ml_block us=329763 rms=0.0000 score=0.0977 decision=0
+1797871429.088 I (551558) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.90) [RMS L:0.112 R:0.104]
+1797871429.094 I (551568) traffic_ctrl: Normal cycle: LANE_LEFT now GREEN
+1797871430.131 RP_PERF block env=ml idx=458 kind=ml_block us=329706 rms=0.0000 score=0.0586 decision=0
+1797871431.166 RP_PERF block env=ml idx=459 kind=ml_block us=329714 rms=0.0000 score=0.0664 decision=0
+1797871432.201 RP_PERF block env=ml idx=460 kind=ml_block us=329749 rms=0.0000 score=0.0547 decision=0
+1797871433.250 RP_PERF block env=ml idx=461 kind=ml_block us=329767 rms=0.0000 score=0.0117 decision=0
+1797871433.259 I (555728) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.99) [RMS L:0.082 R:0.078]
+1797871434.288 RP_PERF block env=ml idx=462 kind=ml_block us=329680 rms=0.0000 score=0.0234 decision=0
+1797871435.321 RP_PERF block env=ml idx=463 kind=ml_block us=329768 rms=0.0000 score=0.0156 decision=0
+1797871438.441 RP_PERF block env=ml idx=464 kind=ml_block us=329723 rms=0.0000 score=0.0078 decision=0
+1797871439.135 I (561618) traffic_ctrl: Normal cycle: LANE_RIGHT now GREEN
+1797871439.491 RP_PERF block env=ml idx=465 kind=ml_block us=329743 rms=0.0000 score=0.0664 decision=0
+1797871440.526 RP_PERF block env=ml idx=466 kind=ml_block us=329702 rms=0.0000 score=0.0859 decision=0
+1797871441.560 RP_PERF block env=ml idx=467 kind=ml_block us=329759 rms=0.0000 score=0.0664 decision=0
+1797871441.569 I (564038) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.93) [RMS L:0.027 R:0.013]
+1797871444.681 RP_PERF block env=ml idx=468 kind=ml_block us=329708 rms=0.0000 score=0.0078 decision=0
+1797871445.732 RP_PERF block env=ml idx=469 kind=ml_block us=329748 rms=0.0000 score=0.2383 decision=0
+1797871446.767 RP_PERF block env=ml idx=470 kind=ml_block us=329689 rms=0.0000 score=0.1758 decision=0
+1797871447.800 RP_PERF block env=ml idx=471 kind=ml_block us=329730 rms=0.0000 score=0.0820 decision=0
+1797871447.809 I (570278) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.92) [RMS L:0.068 R:0.057]
+1797871448.852 RP_PERF block env=ml idx=472 kind=ml_block us=329704 rms=0.0000 score=0.0430 decision=0
+1797871449.246 I (571728) traffic_ctrl: Normal cycle: LANE_CENTER now GREEN
+1797871449.887 RP_PERF block env=ml idx=473 kind=ml_block us=329695 rms=0.0000 score=0.1406 decision=0
+1797871450.922 RP_PERF block env=ml idx=474 kind=ml_block us=329778 rms=0.0000 score=0.1758 decision=0
+1797871451.970 RP_PERF block env=ml idx=475 kind=ml_block us=329736 rms=0.0000 score=0.0898 decision=0
+1797871451.979 I (574448) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.91) [RMS L:0.069 R:0.063]
+1797871453.007 RP_PERF block env=ml idx=476 kind=ml_block us=329686 rms=0.0000 score=0.0586 decision=0
+1797871454.042 RP_PERF block env=ml idx=477 kind=ml_block us=329734 rms=0.0000 score=0.0742 decision=0
+1797871455.092 RP_PERF block env=ml idx=478 kind=ml_block us=329746 rms=0.0000 score=0.0469 decision=0
+1797871456.125 RP_PERF block env=ml idx=479 kind=ml_block us=329717 rms=0.0000 score=0.1836 decision=0
+1797871456.134 I (578608) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.82) [RMS L:0.080 R:0.069]
+1797871457.162 RP_PERF block env=ml idx=480 kind=ml_block us=329761 rms=0.0000 score=0.1289 decision=0
+1797871458.212 RP_PERF block env=ml idx=481 kind=ml_block us=329724 rms=0.0000 score=0.0898 decision=0
+1797871459.247 RP_PERF block env=ml idx=482 kind=ml_block us=329704 rms=0.0000 score=0.0938 decision=0
+1797871459.346 I (581828) traffic_ctrl: Normal cycle: LANE_LEFT now GREEN
+1797871460.281 RP_PERF block env=ml idx=483 kind=ml_block us=329701 rms=0.0000 score=0.0469 decision=0
+1797871460.289 I (582758) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.95) [RMS L:0.060 R:0.054]
+1797871461.332 RP_PERF block env=ml idx=484 kind=ml_block us=329712 rms=0.0000 score=0.0664 decision=0
+1797871462.367 RP_PERF block env=ml idx=485 kind=ml_block us=329677 rms=0.0000 score=0.0391 decision=0
+1797871463.402 RP_PERF block env=ml idx=486 kind=ml_block us=329766 rms=0.0000 score=0.1094 decision=0
+1797871464.451 RP_PERF block env=ml idx=487 kind=ml_block us=329752 rms=0.0000 score=0.2695 decision=0
+1797871464.460 I (586928) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.73) [RMS L:0.105 R:0.087]
+1797871465.487 RP_PERF block env=ml idx=488 kind=ml_block us=329707 rms=0.0000 score=0.1523 decision=0
+1797871466.522 RP_PERF block env=ml idx=489 kind=ml_block us=329753 rms=0.0000 score=0.1484 decision=0
+1797871467.572 RP_PERF block env=ml idx=490 kind=ml_block us=329753 rms=0.0000 score=0.1836 decision=0
+1797871468.606 RP_PERF block env=ml idx=491 kind=ml_block us=329677 rms=0.0000 score=0.0469 decision=0
+1797871468.615 I (591088) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.95) [RMS L:0.085 R:0.086]
+1797871469.641 RP_PERF block env=ml idx=492 kind=ml_block us=329765 rms=0.0000 score=0.0781 decision=0
+1797871469.647 I (592118) traffic_ctrl: Normal cycle: LANE_RIGHT now GREEN
+1797871470.692 RP_PERF block env=ml idx=493 kind=ml_block us=329775 rms=0.0000 score=0.3164 decision=0
+1797871471.727 RP_PERF block env=ml idx=494 kind=ml_block us=329709 rms=0.0000 score=0.2031 decision=0
+1797871473.812 RP_PERF block env=ml idx=495 kind=ml_block us=329738 rms=0.0000 score=0.0039 decision=0
+1797871474.847 RP_PERF block env=ml idx=496 kind=ml_block us=329688 rms=0.0000 score=0.0078 decision=0
+1797871475.882 RP_PERF block env=ml idx=497 kind=ml_block us=329766 rms=0.0000 score=0.0039 decision=0
+1797871477.967 RP_PERF block env=ml idx=498 kind=ml_block us=329710 rms=0.0000 score=0.0117 decision=0
+1797871479.002 RP_PERF block env=ml idx=499 kind=ml_block us=329732 rms=0.0000 score=0.0039 decision=0
+1797871479.996 I (602478) traffic_ctrl: Normal cycle: LANE_CENTER now GREEN
+1797871481.087 RP_PERF block env=ml idx=500 kind=ml_block us=329678 rms=0.0000 score=0.0000 decision=0
+1797871482.122 RP_PERF block env=ml idx=501 kind=ml_block us=329703 rms=0.0000 score=0.0039 decision=0
+1797871483.173 RP_PERF block env=ml idx=502 kind=ml_block us=329735 rms=0.0000 score=0.0938 decision=0
+1797871484.206 RP_PERF block env=ml idx=503 kind=ml_block us=329678 rms=0.0000 score=0.0000 decision=0
+1797871484.215 I (606688) rescuepulse: 🔇 Background Noise [0/4] (Conf: 1.00) [RMS L:0.032 R:0.028]
+1797871485.242 RP_PERF block env=ml idx=504 kind=ml_block us=329764 rms=0.0000 score=0.0000 decision=0
+1797871486.292 RP_PERF block env=ml idx=505 kind=ml_block us=329689 rms=0.0000 score=0.0156 decision=0
+1797871487.327 RP_PERF block env=ml idx=506 kind=ml_block us=329737 rms=0.0000 score=0.0000 decision=0
+1797871488.361 RP_PERF block env=ml idx=507 kind=ml_block us=329676 rms=0.0000 score=0.0859 decision=0
+1797871488.370 I (610838) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.91) [RMS L:0.035 R:0.044]
+1797871489.413 RP_PERF block env=ml idx=508 kind=ml_block us=329709 rms=0.0000 score=0.0195 decision=0
+1797871490.446 RP_PERF block env=ml idx=509 kind=ml_block us=329700 rms=0.0000 score=0.0000 decision=0
+1797871490.453 I (612928) traffic_ctrl: Normal cycle: LANE_LEFT now GREEN
+1797871491.482 RP_PERF block env=ml idx=510 kind=ml_block us=329696 rms=0.0000 score=0.0000 decision=0
+1797871492.531 RP_PERF block env=ml idx=511 kind=ml_block us=329693 rms=0.0000 score=0.0156 decision=0
+1797871492.540 I (615008) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.98) [RMS L:0.036 R:0.049]
+1797871493.568 RP_PERF block env=ml idx=512 kind=ml_block us=329670 rms=0.0000 score=0.1836 decision=0
+1797871494.603 RP_PERF block env=ml idx=513 kind=ml_block us=329781 rms=0.0000 score=0.0000 decision=0
+1797871495.653 RP_PERF block env=ml idx=514 kind=ml_block us=329695 rms=0.0000 score=0.0117 decision=0
+1797871496.686 RP_PERF block env=ml idx=515 kind=ml_block us=329707 rms=0.0000 score=0.0195 decision=0
+1797871496.695 I (619168) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.98) [RMS L:0.028 R:0.033]
+1797871497.723 RP_PERF block env=ml idx=516 kind=ml_block us=329748 rms=0.0000 score=0.0469 decision=0
+1797871498.773 RP_PERF block env=ml idx=517 kind=ml_block us=329752 rms=0.0000 score=0.5430 decision=1
+1797871499.808 RP_PERF block env=ml idx=518 kind=ml_block us=329671 rms=0.0000 score=0.6836 decision=1
+1797871500.841 RP_PERF block env=ml idx=519 kind=ml_block us=329709 rms=0.0000 score=0.0117 decision=0
+1797871500.850 I (623318) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.99) [RMS L:0.041 R:0.059]
+1797871500.856 I (623328) traffic_ctrl: Normal cycle: LANE_RIGHT now GREEN
+1797871501.893 RP_PERF block env=ml idx=520 kind=ml_block us=329700 rms=0.0000 score=0.0273 decision=0
+1797871502.928 RP_PERF block env=ml idx=521 kind=ml_block us=329714 rms=0.0000 score=0.0000 decision=0
+1797871503.963 RP_PERF block env=ml idx=522 kind=ml_block us=329688 rms=0.0000 score=0.0000 decision=0
+1797871505.012 RP_PERF block env=ml idx=523 kind=ml_block us=329726 rms=0.0000 score=0.0039 decision=0
+1797871505.020 I (627488) rescuepulse: 🔇 Background Noise [0/4] (Conf: 1.00) [RMS L:0.028 R:0.023]
+1797871506.048 RP_PERF block env=ml idx=524 kind=ml_block us=329675 rms=0.0000 score=0.0000 decision=0
+1797871507.083 RP_PERF block env=ml idx=525 kind=ml_block us=329718 rms=0.0000 score=0.0000 decision=0
+1797871508.133 RP_PERF block env=ml idx=526 kind=ml_block us=329708 rms=0.0000 score=0.4453 decision=0
+1797871509.167 RP_PERF block env=ml idx=527 kind=ml_block us=329682 rms=0.0000 score=0.0703 decision=0
+1797871509.176 I (631648) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.93) [RMS L:0.036 R:0.028]
+1797871511.267 I (633748) traffic_ctrl: Normal cycle: LANE_CENTER now GREEN
+1797871516.443 RP_PERF block env=ml idx=528 kind=ml_block us=329728 rms=0.0000 score=0.1172 decision=0
+1797871517.493 RP_PERF block env=ml idx=529 kind=ml_block us=329744 rms=0.0000 score=0.9180 decision=1
+1797871518.528 RP_PERF block env=ml idx=530 kind=ml_block us=329686 rms=0.0000 score=0.9883 decision=1
+1797871519.562 RP_PERF block env=ml idx=531 kind=ml_block us=329718 rms=0.0000 score=0.7969 decision=1
+1797871519.573 W (642038) rescuepulse: 🚨 SIREN DETECTED [CENTER] (Conf: 0.80) [3/4] [RMS L:0.095 R:0.106, Lag: 2, MaxPCM: 9401]
+1797871519.579 I (642048) traffic_ctrl: 🚨 Siren detected: LANE_CENTER (confidence: 0.80)
+1797871519.587 I (642058) traffic_ctrl: Siren on active GREEN lane - extending without clearance
+1797871520.613 RP_PERF block env=ml idx=532 kind=ml_block us=329700 rms=0.0000 score=0.0195 decision=0
+1797871521.648 RP_PERF block env=ml idx=533 kind=ml_block us=329698 rms=0.0000 score=0.9883 decision=1
+1797871522.683 RP_PERF block env=ml idx=534 kind=ml_block us=329705 rms=0.0000 score=0.8672 decision=1
+1797871523.732 RP_PERF block env=ml idx=535 kind=ml_block us=329736 rms=0.0000 score=0.7617 decision=1
+1797871523.743 W (646208) rescuepulse: 🚨 SIREN DETECTED [LEFT] (Conf: 0.76) [3/4] [RMS L:0.068 R:0.058, Lag: -22, MaxPCM: 7383]
+1797871523.749 I (646218) traffic_ctrl: 🚨 Siren detected: LANE_LEFT (confidence: 0.76)
+1797871523.758 I (646228) traffic_ctrl: Entering CLEARANCE mode: 2s all-red before emergency LANE_LEFT
+1797871524.768 RP_PERF block env=ml idx=536 kind=ml_block us=329725 rms=0.0000 score=0.9883 decision=1
+1797871525.802 RP_PERF block env=ml idx=537 kind=ml_block us=329676 rms=0.0000 score=0.8164 decision=1
+1797871525.811 I (648278) traffic_ctrl: Entering EMERGENCY mode: LANE_LEFT GREEN (emergency vehicle)
+1797871526.853 RP_PERF block env=ml idx=538 kind=ml_block us=329753 rms=0.0000 score=0.9961 decision=1
+1797871527.888 RP_PERF block env=ml idx=539 kind=ml_block us=329674 rms=0.0000 score=0.9570 decision=1
+1797871527.898 W (650368) rescuepulse: 🚨 SIREN DETECTED [CENTER] (Conf: 0.96) [4/4] [RMS L:0.089 R:0.078, Lag: 2, MaxPCM: 10543]
+1797871527.904 I (650378) traffic_ctrl: 🚨 Siren detected: LANE_CENTER (confidence: 0.96)
+1797871527.913 I (650378) traffic_ctrl: Entering CLEARANCE mode: 2s all-red before emergency LANE_CENTER
+1797871528.923 RP_PERF block env=ml idx=540 kind=ml_block us=329703 rms=0.0000 score=0.9375 decision=1
+1797871529.972 RP_PERF block env=ml idx=541 kind=ml_block us=329714 rms=0.0000 score=0.8398 decision=1
+1797871529.981 I (652448) traffic_ctrl: Entering EMERGENCY mode: LANE_CENTER GREEN (emergency vehicle)
+1797871531.008 RP_PERF block env=ml idx=542 kind=ml_block us=329684 rms=0.0000 score=0.5547 decision=1
+1797871532.042 RP_PERF block env=ml idx=543 kind=ml_block us=329691 rms=0.0000 score=0.8398 decision=1
+1797871532.053 W (654518) rescuepulse: 🚨 SIREN DETECTED [RIGHT] (Conf: 0.84) [3/4] [RMS L:0.053 R:0.047, Lag: 28, MaxPCM: 6325]
+1797871532.059 I (654528) traffic_ctrl: 🚨 Siren detected: LANE_RIGHT (confidence: 0.84)
+1797871532.068 I (654538) traffic_ctrl: Entering CLEARANCE mode: 2s all-red before emergency LANE_RIGHT
+1797871533.093 RP_PERF block env=ml idx=544 kind=ml_block us=329683 rms=0.0000 score=0.8672 decision=1
+1797871534.127 RP_PERF block env=ml idx=545 kind=ml_block us=329715 rms=0.0000 score=0.9961 decision=1
+1797871534.136 I (656608) traffic_ctrl: Entering EMERGENCY mode: LANE_RIGHT GREEN (emergency vehicle)
+1797871535.163 RP_PERF block env=ml idx=546 kind=ml_block us=329706 rms=0.0000 score=0.0195 decision=0
+1797871536.212 RP_PERF block env=ml idx=547 kind=ml_block us=329752 rms=0.0000 score=0.0039 decision=0
+1797871536.221 I (658688) rescuepulse: 🔇 Background Noise [2/4] (Conf: 1.00) [RMS L:0.116 R:0.100]
+1797871537.249 RP_PERF block env=ml idx=548 kind=ml_block us=329680 rms=0.0000 score=0.0078 decision=0
+1797871538.284 RP_PERF block env=ml idx=549 kind=ml_block us=329780 rms=0.0000 score=0.0430 decision=0
+1797871539.334 RP_PERF block env=ml idx=550 kind=ml_block us=329744 rms=0.0000 score=0.0234 decision=0
+1797871540.367 RP_PERF block env=ml idx=551 kind=ml_block us=329712 rms=0.0000 score=0.0312 decision=0
+1797871540.376 I (662848) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.97) [RMS L:0.181 R:0.169]
+1797871541.404 RP_PERF block env=ml idx=552 kind=ml_block us=329740 rms=0.0000 score=0.0156 decision=0
+1797871542.099 I (664578) traffic_ctrl: No siren for 10049 ms, exiting emergency mode
+1797871542.454 RP_PERF block env=ml idx=553 kind=ml_block us=329734 rms=0.0000 score=0.0859 decision=0
+1797871543.489 RP_PERF block env=ml idx=554 kind=ml_block us=329698 rms=0.0000 score=0.1328 decision=0
+1797871544.099 I (666578) traffic_ctrl: Entering NORMAL mode: starting with LANE_LEFT GREEN
+1797871544.522 RP_PERF block env=ml idx=555 kind=ml_block us=329732 rms=0.0000 score=0.0039 decision=0
+1797871544.532 I (666998) rescuepulse: 🔇 Background Noise [0/4] (Conf: 1.00) [RMS L:0.143 R:0.131]
+1797871545.574 RP_PERF block env=ml idx=556 kind=ml_block us=329707 rms=0.0000 score=0.0586 decision=0
+1797871546.609 RP_PERF block env=ml idx=557 kind=ml_block us=329686 rms=0.0000 score=0.0039 decision=0
+1797871549.729 RP_PERF block env=ml idx=558 kind=ml_block us=329705 rms=0.0000 score=0.4570 decision=0
+1797871550.764 RP_PERF block env=ml idx=559 kind=ml_block us=329743 rms=0.0000 score=0.0742 decision=0
+1797871551.814 RP_PERF block env=ml idx=560 kind=ml_block us=329745 rms=0.0000 score=0.2500 decision=0
+1797871552.848 RP_PERF block env=ml idx=561 kind=ml_block us=329679 rms=0.0000 score=0.1484 decision=0
+1797871552.856 I (675328) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.85) [RMS L:0.024 R:0.024]
+1797871554.148 I (676628) traffic_ctrl: Normal cycle: LANE_RIGHT now GREEN
+1797871554.934 RP_PERF block env=ml idx=562 kind=ml_block us=329681 rms=0.0000 score=0.2188 decision=0
+1797871555.970 RP_PERF block env=ml idx=563 kind=ml_block us=329711 rms=0.0000 score=0.1406 decision=0
+1797871557.005 RP_PERF block env=ml idx=564 kind=ml_block us=329750 rms=0.0000 score=0.3398 decision=0
+1797871558.053 RP_PERF block env=ml idx=565 kind=ml_block us=329760 rms=0.0000 score=0.2031 decision=0
+1797871558.062 I (680528) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.80) [RMS L:0.108 R:0.100]
+1797871559.089 RP_PERF block env=ml idx=566 kind=ml_block us=329681 rms=0.0000 score=0.2695 decision=0
+1797871560.124 RP_PERF block env=ml idx=567 kind=ml_block us=329766 rms=0.0000 score=0.2695 decision=0
+1797871561.174 RP_PERF block env=ml idx=568 kind=ml_block us=329737 rms=0.0000 score=0.2695 decision=0
+1797871562.208 RP_PERF block env=ml idx=569 kind=ml_block us=329689 rms=0.0000 score=0.2812 decision=0
+1797871562.217 I (684688) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.72) [RMS L:0.106 R:0.094]
+1797871563.244 RP_PERF block env=ml idx=570 kind=ml_block us=329746 rms=0.0000 score=0.0820 decision=0
+1797871564.293 RP_PERF block env=ml idx=571 kind=ml_block us=329756 rms=0.0000 score=0.3047 decision=0
+1797871564.299 I (686768) traffic_ctrl: Normal cycle: LANE_CENTER now GREEN
+1797871565.329 RP_PERF block env=ml idx=572 kind=ml_block us=329725 rms=0.0000 score=0.1484 decision=0
+1797871566.363 RP_PERF block env=ml idx=573 kind=ml_block us=329764 rms=0.0000 score=0.1289 decision=0
+1797871566.372 I (688838) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.87) [RMS L:0.095 R:0.084]
+1797871567.414 RP_PERF block env=ml idx=574 kind=ml_block us=329701 rms=0.0000 score=0.0586 decision=0
+1797871568.449 RP_PERF block env=ml idx=575 kind=ml_block us=329683 rms=0.0000 score=0.2812 decision=0
+1797871569.484 RP_PERF block env=ml idx=576 kind=ml_block us=329769 rms=0.0000 score=0.1836 decision=0
+1797871570.533 RP_PERF block env=ml idx=577 kind=ml_block us=329749 rms=0.0000 score=0.1680 decision=0
+1797871570.542 I (693008) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.83) [RMS L:0.100 R:0.083]
+1797871571.569 RP_PERF block env=ml idx=578 kind=ml_block us=329705 rms=0.0000 score=0.2305 decision=0
+1797871572.604 RP_PERF block env=ml idx=579 kind=ml_block us=329755 rms=0.0000 score=0.2930 decision=0
+1797871573.654 RP_PERF block env=ml idx=580 kind=ml_block us=329751 rms=0.0000 score=0.1680 decision=0
+1797871574.688 RP_PERF block env=ml idx=581 kind=ml_block us=329687 rms=0.0000 score=0.2812 decision=0
+1797871574.696 I (697168) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.72) [RMS L:0.093 R:0.083]
+1797871574.702 I (697168) traffic_ctrl: Normal cycle: LANE_LEFT now GREEN
+1797871575.724 RP_PERF block env=ml idx=582 kind=ml_block us=329703 rms=0.0000 score=0.4727 decision=0
+1797871576.774 RP_PERF block env=ml idx=583 kind=ml_block us=329739 rms=0.0000 score=0.3672 decision=0
+1797871577.809 RP_PERF block env=ml idx=584 kind=ml_block us=329685 rms=0.0000 score=0.1289 decision=0
+1797871578.843 RP_PERF block env=ml idx=585 kind=ml_block us=329780 rms=0.0000 score=0.1094 decision=0
+1797871578.852 I (701318) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.89) [RMS L:0.089 R:0.081]
+1797871579.894 RP_PERF block env=ml idx=586 kind=ml_block us=329687 rms=0.0000 score=0.4453 decision=0
+1797871580.929 RP_PERF block env=ml idx=587 kind=ml_block us=329734 rms=0.0000 score=0.0703 decision=0
+1797871581.964 RP_PERF block env=ml idx=588 kind=ml_block us=329758 rms=0.0000 score=0.3164 decision=0
+1797871583.013 RP_PERF block env=ml idx=589 kind=ml_block us=329748 rms=0.0000 score=0.5156 decision=1
+1797871583.022 I (705488) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.52) [RMS L:0.070 R:0.075]
+1797871584.049 RP_PERF block env=ml idx=590 kind=ml_block us=329692 rms=0.0000 score=0.0078 decision=0
+1797871585.048 I (707528) traffic_ctrl: Normal cycle: LANE_RIGHT now GREEN
+1797871587.170 RP_PERF block env=ml idx=591 kind=ml_block us=329714 rms=0.0000 score=0.0039 decision=0
+1797871590.289 RP_PERF block env=ml idx=592 kind=ml_block us=329693 rms=0.0000 score=0.0000 decision=0
+1797871591.324 RP_PERF block env=ml idx=593 kind=ml_block us=329675 rms=0.0000 score=0.0000 decision=0
+1797871592.375 RP_PERF block env=ml idx=594 kind=ml_block us=329714 rms=0.0000 score=0.0078 decision=0
+1797871593.408 RP_PERF block env=ml idx=595 kind=ml_block us=329687 rms=0.0000 score=0.0586 decision=0
+1797871593.417 I (715888) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.94) [RMS L:0.058 R:0.056]
+1797871594.445 RP_PERF block env=ml idx=596 kind=ml_block us=329741 rms=0.0000 score=0.0234 decision=0
+1797871595.493 RP_PERF block env=ml idx=597 kind=ml_block us=329757 rms=0.0000 score=0.0117 decision=0
+1797871595.500 I (717968) traffic_ctrl: Normal cycle: LANE_CENTER now GREEN
+1797871596.530 RP_PERF block env=ml idx=598 kind=ml_block us=329727 rms=0.0000 score=0.0586 decision=0
+1797871597.563 RP_PERF block env=ml idx=599 kind=ml_block us=329755 rms=0.0000 score=0.0273 decision=0
+1797871597.573 I (720038) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.97) [RMS L:0.061 R:0.056]
+1797871598.615 RP_PERF block env=ml idx=600 kind=ml_block us=329704 rms=0.0000 score=0.0156 decision=0
+1797871599.650 RP_PERF block env=ml idx=601 kind=ml_block us=329697 rms=0.0000 score=0.0273 decision=0
+1797871600.685 RP_PERF block env=ml idx=602 kind=ml_block us=329762 rms=0.0000 score=0.0703 decision=0
+1797871601.733 RP_PERF block env=ml idx=603 kind=ml_block us=329727 rms=0.0000 score=0.2383 decision=0
+1797871601.742 I (724208) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.76) [RMS L:0.076 R:0.081]
+1797871602.770 RP_PERF block env=ml idx=604 kind=ml_block us=329704 rms=0.0000 score=0.1484 decision=0
+1797871603.805 RP_PERF block env=ml idx=605 kind=ml_block us=329756 rms=0.0000 score=0.1758 decision=0
+1797871604.855 RP_PERF block env=ml idx=606 kind=ml_block us=329753 rms=0.0000 score=0.1172 decision=0
+1797871605.889 RP_PERF block env=ml idx=607 kind=ml_block us=329701 rms=0.0000 score=0.1758 decision=0
+1797871605.897 I (728368) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.82) [RMS L:0.082 R:0.071]
+1797871605.903 I (728368) traffic_ctrl: Normal cycle: LANE_LEFT now GREEN
+1797871606.925 RP_PERF block env=ml idx=608 kind=ml_block us=329727 rms=0.0000 score=0.3672 decision=0
+1797871607.975 RP_PERF block env=ml idx=609 kind=ml_block us=329744 rms=0.0000 score=0.0039 decision=0
+1797871609.010 RP_PERF block env=ml idx=610 kind=ml_block us=329673 rms=0.0000 score=0.0469 decision=0
+1797871610.044 RP_PERF block env=ml idx=611 kind=ml_block us=329791 rms=0.0000 score=0.0039 decision=0
+1797871610.053 I (732518) rescuepulse: 🔇 Background Noise [0/4] (Conf: 1.00) [RMS L:0.041 R:0.041]
+1797871611.095 RP_PERF block env=ml idx=612 kind=ml_block us=329688 rms=0.0000 score=0.0078 decision=0
+1797871612.130 RP_PERF block env=ml idx=613 kind=ml_block us=329712 rms=0.0000 score=0.0586 decision=0
+1797871613.165 RP_PERF block env=ml idx=614 kind=ml_block us=329772 rms=0.0000 score=0.1523 decision=0
+1797871614.214 RP_PERF block env=ml idx=615 kind=ml_block us=329747 rms=0.0000 score=0.0156 decision=0
+1797871614.223 I (736688) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.98) [RMS L:0.050 R:0.046]
+1797871615.250 RP_PERF block env=ml idx=616 kind=ml_block us=329690 rms=0.0000 score=0.0156 decision=0
+1797871616.284 RP_PERF block env=ml idx=617 kind=ml_block us=329766 rms=0.0000 score=0.0430 decision=0
+1797871616.290 I (738758) traffic_ctrl: Normal cycle: LANE_RIGHT now GREEN
+1797871617.335 RP_PERF block env=ml idx=618 kind=ml_block us=329731 rms=0.0000 score=0.1523 decision=0
+1797871618.369 RP_PERF block env=ml idx=619 kind=ml_block us=329708 rms=0.0000 score=0.0117 decision=0
+1797871618.378 I (740848) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.99) [RMS L:0.065 R:0.058]
+1797871619.407 RP_PERF block env=ml idx=620 kind=ml_block us=329761 rms=0.0000 score=0.1055 decision=0
+1797871620.457 RP_PERF block env=ml idx=621 kind=ml_block us=329752 rms=0.0000 score=0.0625 decision=0
+1797871621.490 RP_PERF block env=ml idx=622 kind=ml_block us=329701 rms=0.0000 score=0.0195 decision=0
+1797871622.524 RP_PERF block env=ml idx=623 kind=ml_block us=329747 rms=0.0000 score=0.0117 decision=0
+1797871622.533 I (744998) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.99) [RMS L:0.044 R:0.038]
+1797871625.645 RP_PERF block env=ml idx=624 kind=ml_block us=329710 rms=0.0000 score=0.0391 decision=0
+1797871626.339 I (748818) traffic_ctrl: Normal cycle: LANE_CENTER now GREEN
+1797871626.695 RP_PERF block env=ml idx=625 kind=ml_block us=329747 rms=0.0000 score=0.0039 decision=0
+1797871629.815 RP_PERF block env=ml idx=626 kind=ml_block us=329726 rms=0.0000 score=0.0039 decision=0
+1797871630.850 RP_PERF block env=ml idx=627 kind=ml_block us=329714 rms=0.0000 score=0.0039 decision=0
+1797871631.885 RP_PERF block env=ml idx=628 kind=ml_block us=329753 rms=0.0000 score=0.0039 decision=0
+1797871632.934 RP_PERF block env=ml idx=629 kind=ml_block us=329758 rms=0.0000 score=0.0195 decision=0
+1797871632.943 I (755408) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.98) [RMS L:0.027 R:0.026]
+1797871633.970 RP_PERF block env=ml idx=630 kind=ml_block us=329683 rms=0.0000 score=0.0000 decision=0
+1797871636.055 RP_PERF block env=ml idx=631 kind=ml_block us=329730 rms=0.0000 score=0.0000 decision=0
+1797871636.449 I (758928) traffic_ctrl: Normal cycle: LANE_LEFT now GREEN
+1797871637.090 RP_PERF block env=ml idx=632 kind=ml_block us=329739 rms=0.0000 score=0.0000 decision=0
+1797871638.125 RP_PERF block env=ml idx=633 kind=ml_block us=329706 rms=0.0000 score=0.0195 decision=0
+1797871640.210 RP_PERF block env=ml idx=634 kind=ml_block us=329700 rms=0.0000 score=0.0039 decision=0
+1797871641.245 RP_PERF block env=ml idx=635 kind=ml_block us=329778 rms=0.0000 score=0.2109 decision=0
+1797871642.295 RP_PERF block env=ml idx=636 kind=ml_block us=329742 rms=0.0000 score=0.5547 decision=1
+1797871643.329 RP_PERF block env=ml idx=637 kind=ml_block us=329693 rms=0.0000 score=0.1406 decision=0
+1797871643.338 I (765808) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.86) [RMS L:0.021 R:0.025]
+1797871644.365 RP_PERF block env=ml idx=638 kind=ml_block us=329764 rms=0.0000 score=0.1094 decision=0
+1797871645.415 RP_PERF block env=ml idx=639 kind=ml_block us=329722 rms=0.0000 score=0.2383 decision=0
+1797871646.450 RP_PERF block env=ml idx=640 kind=ml_block us=329743 rms=0.0000 score=0.3398 decision=0
+1797871646.549 I (769028) traffic_ctrl: Normal cycle: LANE_RIGHT now GREEN
+1797871647.484 RP_PERF block env=ml idx=641 kind=ml_block us=329696 rms=0.0000 score=0.0039 decision=0
+1797871647.493 I (769958) rescuepulse: 🔇 Background Noise [0/4] (Conf: 1.00) [RMS L:0.026 R:0.025]
+1797871648.537 RP_PERF block env=ml idx=642 kind=ml_block us=329746 rms=0.0000 score=0.0195 decision=0
+1797871649.571 RP_PERF block env=ml idx=643 kind=ml_block us=329701 rms=0.0000 score=0.0078 decision=0
+1797871650.606 RP_PERF block env=ml idx=644 kind=ml_block us=329785 rms=0.0000 score=0.0156 decision=0
+1797871651.654 RP_PERF block env=ml idx=645 kind=ml_block us=329723 rms=0.0000 score=0.0078 decision=0
+1797871651.663 I (774128) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.99) [RMS L:0.031 R:0.027]
+1797871652.690 RP_PERF block env=ml idx=646 kind=ml_block us=329702 rms=0.0000 score=0.0000 decision=0
+1797871653.726 RP_PERF block env=ml idx=647 kind=ml_block us=329695 rms=0.0000 score=0.0039 decision=0
+1797871654.776 RP_PERF block env=ml idx=648 kind=ml_block us=329753 rms=0.0000 score=0.2617 decision=0
+1797871655.809 RP_PERF block env=ml idx=649 kind=ml_block us=329671 rms=0.0000 score=0.2109 decision=0
+1797871655.818 I (778288) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.79) [RMS L:0.028 R:0.033]
+1797871656.844 RP_PERF block env=ml idx=650 kind=ml_block us=329767 rms=0.0000 score=0.0000 decision=0
+1797871656.851 I (779318) traffic_ctrl: Normal cycle: LANE_CENTER now GREEN
+1797871657.896 RP_PERF block env=ml idx=651 kind=ml_block us=329719 rms=0.0000 score=0.0000 decision=0
+1797871658.931 RP_PERF block env=ml idx=652 kind=ml_block us=329701 rms=0.0000 score=0.9609 decision=1
+1797871659.965 RP_PERF block env=ml idx=653 kind=ml_block us=329719 rms=0.0000 score=0.0352 decision=0
+1797871659.973 I (782438) rescuepulse: 🔇 Background Noise [1/4] (Conf: 0.96) [RMS L:0.031 R:0.032]
+1797871664.136 RP_PERF block env=ml idx=654 kind=ml_block us=329720 rms=0.0000 score=0.0000 decision=0
+1797871666.206 RP_PERF block env=ml idx=655 kind=ml_block us=329744 rms=0.0000 score=0.0039 decision=0
+1797871667.254 RP_PERF block env=ml idx=656 kind=ml_block us=329774 rms=0.0000 score=0.0000 decision=0
+1797871667.261 I (789728) traffic_ctrl: Normal cycle: LANE_LEFT now GREEN
+1797871668.291 RP_PERF block env=ml idx=657 kind=ml_block us=329683 rms=0.0000 score=0.0000 decision=0
+1797871669.324 RP_PERF block env=ml idx=658 kind=ml_block us=329695 rms=0.0000 score=0.0000 decision=0
+1797871669.333 I (791798) rescuepulse: 🔇 Background Noise [0/4] (Conf: 1.00) [RMS L:0.051 R:0.038]
+1797871670.376 RP_PERF block env=ml idx=659 kind=ml_block us=329712 rms=0.0000 score=0.0000 decision=0
+1797871671.411 RP_PERF block env=ml idx=660 kind=ml_block us=329679 rms=0.0000 score=0.0000 decision=0
+1797871672.446 RP_PERF block env=ml idx=661 kind=ml_block us=329675 rms=0.0000 score=0.0000 decision=0
+1797871673.494 RP_PERF block env=ml idx=662 kind=ml_block us=329706 rms=0.0000 score=0.0000 decision=0
+1797871673.503 I (795968) rescuepulse: 🔇 Background Noise [0/4] (Conf: 1.00) [RMS L:0.050 R:0.048]
+1797871674.531 RP_PERF block env=ml idx=663 kind=ml_block us=329683 rms=0.0000 score=0.0039 decision=0
+1797871675.566 RP_PERF block env=ml idx=664 kind=ml_block us=329752 rms=0.0000 score=0.0000 decision=0
+1797871676.616 RP_PERF block env=ml idx=665 kind=ml_block us=329694 rms=0.0000 score=0.0117 decision=0
+1797871677.650 RP_PERF block env=ml idx=666 kind=ml_block us=329690 rms=0.0000 score=0.0234 decision=0
+1797871677.658 I (800128) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.98) [RMS L:0.035 R:0.040]
+1797871677.664 I (800128) traffic_ctrl: Normal cycle: LANE_RIGHT now GREEN
+1797871678.686 RP_PERF block env=ml idx=667 kind=ml_block us=329724 rms=0.0000 score=0.0000 decision=0
+1797871679.736 RP_PERF block env=ml idx=668 kind=ml_block us=329716 rms=0.0000 score=0.0000 decision=0
+1797871680.771 RP_PERF block env=ml idx=669 kind=ml_block us=329681 rms=0.0000 score=0.0000 decision=0
+1797871681.804 RP_PERF block env=ml idx=670 kind=ml_block us=329684 rms=0.0000 score=0.0000 decision=0
+1797871681.813 I (804278) rescuepulse: 🔇 Background Noise [0/4] (Conf: 1.00) [RMS L:0.050 R:0.036]
+1797871682.856 RP_PERF block env=ml idx=671 kind=ml_block us=329710 rms=0.0000 score=0.0000 decision=0
+1797871683.891 RP_PERF block env=ml idx=672 kind=ml_block us=329672 rms=0.0000 score=0.0000 decision=0
+1797871684.926 RP_PERF block env=ml idx=673 kind=ml_block us=329705 rms=0.0000 score=0.0039 decision=0
+1797871685.975 RP_PERF block env=ml idx=674 kind=ml_block us=329758 rms=0.0000 score=0.0000 decision=0
+1797871685.984 I (808448) rescuepulse: 🔇 Background Noise [0/4] (Conf: 1.00) [RMS L:0.031 R:0.027]
+1797871687.011 RP_PERF block env=ml idx=675 kind=ml_block us=329675 rms=0.0000 score=0.0039 decision=0
+1797871688.045 RP_PERF block env=ml idx=676 kind=ml_block us=329751 rms=0.0000 score=0.0039 decision=0
+1797871688.051 I (810518) traffic_ctrl: Normal cycle: LANE_CENTER now GREEN
+1797871689.096 RP_PERF block env=ml idx=677 kind=ml_block us=329748 rms=0.0000 score=0.0000 decision=0
+1797871690.130 RP_PERF block env=ml idx=678 kind=ml_block us=329678 rms=0.0000 score=0.0000 decision=0
+1797871690.139 I (812608) rescuepulse: 🔇 Background Noise [0/4] (Conf: 1.00) [RMS L:0.035 R:0.024]
+1797871691.166 RP_PERF block env=ml idx=679 kind=ml_block us=329755 rms=0.0000 score=0.0000 decision=0
+1797871692.216 RP_PERF block env=ml idx=680 kind=ml_block us=329699 rms=0.0000 score=0.0000 decision=0
+1797871693.251 RP_PERF block env=ml idx=681 kind=ml_block us=329700 rms=0.0000 score=0.0000 decision=0
+1797871694.285 RP_PERF block env=ml idx=682 kind=ml_block us=329696 rms=0.0000 score=0.0078 decision=0
+1797871694.294 I (816758) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.99) [RMS L:0.055 R:0.052]
+1797871695.336 RP_PERF block env=ml idx=683 kind=ml_block us=329709 rms=0.0000 score=0.0000 decision=0
+1797871696.371 RP_PERF block env=ml idx=684 kind=ml_block us=329679 rms=0.0000 score=0.0000 decision=0
+1797871698.455 RP_PERF block env=ml idx=685 kind=ml_block us=329748 rms=0.0000 score=0.0781 decision=0
+1797871698.461 I (820928) traffic_ctrl: Normal cycle: LANE_LEFT now GREEN
+1797871699.491 RP_PERF block env=ml idx=686 kind=ml_block us=329720 rms=0.0000 score=0.9297 decision=1
+1797871700.526 RP_PERF block env=ml idx=687 kind=ml_block us=329692 rms=0.0000 score=0.7500 decision=1
+1797871701.575 RP_PERF block env=ml idx=688 kind=ml_block us=329746 rms=0.0000 score=0.2305 decision=0
+1797871701.584 I (824048) rescuepulse: 🔇 Background Noise [2/4] (Conf: 0.77) [RMS L:0.040 R:0.031]
+1797871702.611 RP_PERF block env=ml idx=689 kind=ml_block us=329693 rms=0.0000 score=0.1680 decision=0
+1797871703.646 RP_PERF block env=ml idx=690 kind=ml_block us=329733 rms=0.0000 score=0.2305 decision=0
+1797871704.696 RP_PERF block env=ml idx=691 kind=ml_block us=329757 rms=0.0000 score=0.2930 decision=0
+1797871705.730 RP_PERF block env=ml idx=692 kind=ml_block us=329688 rms=0.0000 score=0.1484 decision=0
+1797871705.739 I (828208) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.85) [RMS L:0.121 R:0.103]
+1797871706.766 RP_PERF block env=ml idx=693 kind=ml_block us=329767 rms=0.0000 score=0.0859 decision=0
+1797871707.816 RP_PERF block env=ml idx=694 kind=ml_block us=329720 rms=0.0000 score=0.4062 decision=0
+1797871708.850 RP_PERF block env=ml idx=695 kind=ml_block us=329708 rms=0.0000 score=0.0586 decision=0
+1797871708.857 I (831328) traffic_ctrl: Normal cycle: LANE_RIGHT now GREEN
+1797871709.885 RP_PERF block env=ml idx=696 kind=ml_block us=329753 rms=0.0000 score=0.1094 decision=0
+1797871709.894 I (832358) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.89) [RMS L:0.147 R:0.113]
+1797871710.936 RP_PERF block env=ml idx=697 kind=ml_block us=329701 rms=0.0000 score=0.4844 decision=0
+1797871711.971 RP_PERF block env=ml idx=698 kind=ml_block us=329700 rms=0.0000 score=0.3047 decision=0
+1797871713.006 RP_PERF block env=ml idx=699 kind=ml_block us=329782 rms=0.0000 score=0.0977 decision=0
+1797871714.055 RP_PERF block env=ml idx=700 kind=ml_block us=329757 rms=0.0000 score=0.2930 decision=0
+1797871714.064 I (836528) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.71) [RMS L:0.145 R:0.136]
+1797871715.091 RP_PERF block env=ml idx=701 kind=ml_block us=329672 rms=0.0000 score=0.2383 decision=0
+1797871716.126 RP_PERF block env=ml idx=702 kind=ml_block us=329768 rms=0.0000 score=0.1680 decision=0
+1797871717.176 RP_PERF block env=ml idx=703 kind=ml_block us=329742 rms=0.0000 score=0.0859 decision=0
+1797871718.210 RP_PERF block env=ml idx=704 kind=ml_block us=329701 rms=0.0000 score=0.2617 decision=0
+1797871718.219 I (840688) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.74) [RMS L:0.138 R:0.113]
+1797871719.245 RP_PERF block env=ml idx=705 kind=ml_block us=329752 rms=0.0000 score=0.5430 decision=1
+1797871719.252 I (841718) traffic_ctrl: Normal cycle: LANE_CENTER now GREEN
+1797871720.296 RP_PERF block env=ml idx=706 kind=ml_block us=329723 rms=0.0000 score=0.1094 decision=0
+1797871721.332 RP_PERF block env=ml idx=707 kind=ml_block us=329718 rms=0.0000 score=0.3398 decision=0
+1797871722.365 RP_PERF block env=ml idx=708 kind=ml_block us=329741 rms=0.0000 score=0.2695 decision=0
+1797871722.374 I (844838) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.73) [RMS L:0.128 R:0.102]
+1797871723.416 RP_PERF block env=ml idx=709 kind=ml_block us=329727 rms=0.0000 score=0.5547 decision=1
+1797871724.452 RP_PERF block env=ml idx=710 kind=ml_block us=329678 rms=0.0000 score=0.1523 decision=0
+1797871725.486 RP_PERF block env=ml idx=711 kind=ml_block us=329766 rms=0.0000 score=0.1680 decision=0
+1797871726.535 RP_PERF block env=ml idx=712 kind=ml_block us=329735 rms=0.0000 score=0.5820 decision=1
+1797871726.544 I (849008) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.58) [RMS L:0.074 R:0.067]
+1797871727.572 RP_PERF block env=ml idx=713 kind=ml_block us=329705 rms=0.0000 score=0.4062 decision=0
+1797871728.607 RP_PERF block env=ml idx=714 kind=ml_block us=329737 rms=0.0000 score=0.3047 decision=0
+1797871729.655 RP_PERF block env=ml idx=715 kind=ml_block us=329761 rms=0.0000 score=0.1406 decision=0
+1797871729.662 I (852128) traffic_ctrl: Normal cycle: LANE_LEFT now GREEN
+1797871730.690 RP_PERF block env=ml idx=716 kind=ml_block us=329712 rms=0.0000 score=0.2031 decision=0
+1797871730.699 I (853168) rescuepulse: 🔇 Background Noise [0/4] (Conf: 0.80) [RMS L:0.138 R:0.090]
+1797871731.727 RP_PERF block env=ml idx=717 kind=ml_block us=329757 rms=0.0000 score=0.1758 decision=0
+1797871732.777 RP_PERF block env=ml idx=718 kind=ml_block us=329737 rms=0.0000 score=0.0508 decision=0
+1797871733.812 RP_PERF block env=ml idx=719 kind=ml_block us=329686 rms=0.0000 score=0.0547 decision=0

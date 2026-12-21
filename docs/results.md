@@ -149,7 +149,7 @@ clips to separate them; the held-out test above is the larger comparison.
 was committed before recording. There were 11 songs, each played from 0:30 for
 30 s at normal speed and again at 2x. The setup matched the siren test above:
 same speakers, volume and board position, and the same 3-of-4 vote for both
-detectors. Raw logs and playback times are in `results/live/`.
+detectors. Raw logs and playback times are in `results/live/` (`music_*.txt` logs, `music_*_schedule.json`).
 
 | | ML | DSP |
 |---|---|---|

@@ -1,0 +1,1414 @@
+1797870007.509 ESP-ROM:esp32s3-20210327
+1797870007.513 Build:Mar 27 2021
+1797870007.518 rst:0x1 (POWERON),boot:0x2b (SPI_FAST_FLASH_BOOT)
+1797870007.518 SPIWP:0xee
+1797870007.521 mode:DIO, clock div:1
+1797870007.524 load:0x3fce2820,len:0x14f0
+1797870007.524 load:0x403c8700,len:0xdc8
+1797870007.527 load:0x403cb700,len:0x3008
+1797870007.530 entry 0x403c8900
+1797870007.533 I (24) boot: ESP-IDF 6.0.1 2nd stage bootloader
+1797870007.538 I (25) boot: compile time Dec 20 2026 21:53:18
+1797870007.541 I (25) boot: Multicore bootloader
+1797870007.544 I (25) boot: chip revision: v0.2
+1797870007.547 I (28) boot: efuse block revision: v1.4
+1797870007.552 I (31) boot.esp32s3: Boot SPI Speed : 80MHz
+1797870007.555 I (35) boot.esp32s3: SPI Mode       : DIO
+1797870007.561 I (39) boot.esp32s3: SPI Flash Size : 16MB
+1797870007.564 I (43) boot: Enabling RNG early entropy source...
+1797870007.566 I (47) boot: Partition Table:
+1797870007.572 I (50) boot: ## Label            Usage          Type ST Offset   Length
+1797870007.580 I (56) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+1797870007.586 I (63) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+1797870007.591 I (69) boot:  2 factory          factory app      00 00 00010000 00100000
+1797870007.597 I (76) boot: End of partition table
+1797870007.604 I (79) esp_image: segment 0: paddr=00010020 vaddr=3c020020 size=22b94h (142228) map
+1797870007.624 I (112) esp_image: segment 1: paddr=00032bbc vaddr=3fc94400 size=03660h ( 13920) load
+1797870007.633 I (115) esp_image: segment 2: paddr=00036224 vaddr=40374000 size=09df4h ( 40436) load
+1797870007.641 I (125) esp_image: segment 3: paddr=00040020 vaddr=42000020 size=1e8b4h (125108) map
+1797870007.660 I (147) esp_image: segment 4: paddr=0005e8dc vaddr=4037ddf4 size=0656ch ( 25964) load
+1797870007.668 I (154) esp_image: segment 5: paddr=00064e50 vaddr=50000000 size=00024h (    36) load
+1797870007.674 I (161) boot: Loaded app from partition at offset 0x10000
+1797870007.678 I (161) boot: Disabling RNG early entropy source...
+1797870007.684 I (174) octal_psram: vendor id    : 0x0d (AP)
+1797870007.689 I (174) octal_psram: dev id       : 0x02 (generation 3)
+1797870007.692 I (174) octal_psram: density      : 0x03 (64 Mbit)
+1797870007.697 I (176) octal_psram: good-die     : 0x01 (Pass)
+1797870007.700 I (180) octal_psram: Latency      : 0x01 (Fixed)
+1797870007.706 I (185) octal_psram: VCC          : 0x01 (3V)
+1797870007.711 I (189) octal_psram: SRF          : 0x01 (Fast Refresh)
+1797870007.714 I (194) octal_psram: BurstType    : 0x01 (Hybrid Wrap)
+1797870007.720 I (198) octal_psram: BurstLen     : 0x01 (32 Byte)
+1797870007.725 I (203) octal_psram: Readlatency  : 0x02 (10 cycles@Fixed)
+1797870007.728 I (208) octal_psram: DriveStrength: 0x00 (1/1)
+1797870007.734 I (212) esp_psram: Found 8MB PSRAM device
+1797870007.736 I (216) esp_psram: Speed: 40MHz
+1797870007.739 I (219) cpu_start: Multicore app
+1797870008.463 I (953) esp_psram: SPI SRAM memory test OK
+1797870008.474 I (961) cpu_start: GPIO 44 and 43 are used as console UART I/O pins
+1797870008.477 I (962) cpu_start: Pro cpu start user code
+1797870008.479 I (962) cpu_start: cpu freq: 160000000 Hz
+1797870008.485 I (963) app_init: Application information:
+1797870008.488 I (967) app_init: Project name:     Rescue_Pulse_PIO
+1797870008.493 I (972) app_init: App version:      v0.1.0-23-gaf0707c-dirty
+1797870008.499 I (977) app_init: Compile time:     Dec 20 2026 21:51:10
+1797870008.504 I (982) app_init: ELF file SHA256:  bd52f421c...
+1797870008.507 I (987) app_init: ESP-IDF:          6.0.1
+1797870008.510 I (990) efuse_init: Min chip rev:     v0.0
+1797870008.515 I (994) efuse_init: Max chip rev:     v0.99 
+1797870008.518 I (998) efuse_init: Chip rev:         v0.2
+1797870008.527 I (1002) heap_init: Initializing. RAM available for dynamic allocation:
+1797870008.529 I (1009) heap_init: At 3FCC74B0 len 00022260 (136 KiB): RAM
+1797870008.535 I (1014) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+1797870008.540 I (1019) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+1797870008.546 I (1024) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM
+1797870008.554 I (1030) esp_psram: Adding pool of 8192K of PSRAM memory to heap allocator
+1797870008.557 I (1037) spi_flash: detected chip: generic
+1797870008.560 I (1040) spi_flash: flash io: qio
+1797870008.565 I (1043) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+1797870008.574 I (1050) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+1797870008.577 I (1057) main_task: Started on CPU0
+1797870008.597 I (1087) main_task: Calling app_main()
+1797870008.605 I (1087) rescuepulse: BUILD MARKER PHASE11 (ST7735S SPI TFT + Dual-Mic TDOA DoA Siren Detection)
+1797870008.614 I (1087) st7735s: Initializing ST7735S SPI LCD (SCLK=12 MOSI=11 DC=10 CS=9 RST=8 BL=7) 128x128
+1797870008.723 I (1217) st7735s: ui_display_task started on core 0
+1797870009.222 I (1717) rescuepulse: ST7735S Display Init: OK
+1797870009.230 I (1717) siren_dsp: init: sr=16000 frame=512 hop=160 harm=4 ema=0.10 on=0.65/0.35 sustain=10/8 glide=125Hz
+1797870009.235 I (1717) rescuepulse: DSP Detector Init: OK (frame=512 hop=160)
+1797870009.246 I (1717) i2s_capture: I2S RX ready: 16000 Hz, 32-bit slot -> 16-bit PCM, stereo (BCLK=15 WS=16 DIN=17)
+1797870009.249 I (1727) rescuepulse: I2S Init: OK
+1797870009.255 I (1737) traffic_ctrl: Initializing Emergency Vehicle Priority Traffic Controller
+1797870009.260 I (1737) traffic_ctrl: GPIO pins configured: 1-6, 13-14, 21
+1797870009.269 I (1747) traffic_ctrl: Traffic control task launched (priority 3, stack 4096 bytes)
+1797870009.274 I (1747) traffic_ctrl: Traffic control task started on core 1
+1797870009.277 I (1757) rescuepulse: Traffic Controller Init: OK
+1797870009.286 I (1757) traffic_ctrl: Entering NORMAL mode: starting with LANE_LEFT GREEN
+1797870009.422 RP_PERF bench env=dsp idx=0 kind=dsp_block us=145971 rms=0.0000 score=0.5771 decision=1
+1797870009.571 RP_PERF bench env=dsp idx=1 kind=dsp_block us=145064 rms=0.0000 score=0.3216 decision=0
+1797870009.720 RP_PERF bench env=dsp idx=2 kind=dsp_block us=144233 rms=0.0000 score=0.5771 decision=1
+1797870009.871 RP_PERF bench env=dsp idx=3 kind=dsp_block us=145058 rms=0.0000 score=0.3216 decision=0
+1797870010.020 RP_PERF bench env=dsp idx=4 kind=dsp_block us=144223 rms=0.0000 score=0.5771 decision=1
+1797870010.171 RP_PERF bench env=dsp idx=5 kind=dsp_block us=145068 rms=0.0000 score=0.3216 decision=0
+1797870010.320 RP_PERF bench env=dsp idx=6 kind=dsp_block us=144223 rms=0.0000 score=0.5771 decision=1
+1797870010.471 RP_PERF bench env=dsp idx=7 kind=dsp_block us=145058 rms=0.0000 score=0.3216 decision=0
+1797870010.620 RP_PERF bench env=dsp idx=8 kind=dsp_block us=144233 rms=0.0000 score=0.5771 decision=1
+1797870010.771 RP_PERF bench env=dsp idx=9 kind=dsp_block us=145058 rms=0.0000 score=0.3216 decision=0
+1797870010.920 RP_PERF bench env=dsp idx=10 kind=dsp_block us=144223 rms=0.0000 score=0.5771 decision=1
+1797870011.071 RP_PERF bench env=dsp idx=11 kind=dsp_block us=145068 rms=0.0000 score=0.3216 decision=0
+1797870011.221 RP_PERF bench env=dsp idx=12 kind=dsp_block us=144222 rms=0.0000 score=0.5771 decision=1
+1797870011.371 RP_PERF bench env=dsp idx=13 kind=dsp_block us=145058 rms=0.0000 score=0.3216 decision=0
+1797870011.520 RP_PERF bench env=dsp idx=14 kind=dsp_block us=144233 rms=0.0000 score=0.5771 decision=1
+1797870011.672 RP_PERF bench env=dsp idx=15 kind=dsp_block us=145058 rms=0.0000 score=0.3216 decision=0
+1797870011.820 RP_PERF bench env=dsp idx=16 kind=dsp_block us=144223 rms=0.0000 score=0.5771 decision=1
+1797870011.972 RP_PERF bench env=dsp idx=17 kind=dsp_block us=145068 rms=0.0000 score=0.3216 decision=0
+1797870012.121 RP_PERF bench env=dsp idx=18 kind=dsp_block us=144222 rms=0.0000 score=0.5771 decision=1
+1797870012.272 RP_PERF bench env=dsp idx=19 kind=dsp_block us=145058 rms=0.0000 score=0.3216 decision=0
+1797870012.420 RP_PERF bench env=dsp idx=20 kind=dsp_block us=144233 rms=0.0000 score=0.5771 decision=1
+1797870012.572 RP_PERF bench env=dsp idx=21 kind=dsp_block us=145058 rms=0.0000 score=0.3216 decision=0
+1797870012.720 RP_PERF bench env=dsp idx=22 kind=dsp_block us=144223 rms=0.0000 score=0.5771 decision=1
+1797870012.871 RP_PERF bench env=dsp idx=23 kind=dsp_block us=145068 rms=0.0000 score=0.3216 decision=0
+1797870013.021 RP_PERF bench env=dsp idx=24 kind=dsp_block us=144223 rms=0.0000 score=0.5771 decision=1
+1797870013.171 RP_PERF bench env=dsp idx=25 kind=dsp_block us=145059 rms=0.0000 score=0.3216 decision=0
+1797870013.320 RP_PERF bench env=dsp idx=26 kind=dsp_block us=144233 rms=0.0000 score=0.5771 decision=1
+1797870013.472 RP_PERF bench env=dsp idx=27 kind=dsp_block us=145059 rms=0.0000 score=0.3216 decision=0
+1797870013.620 RP_PERF bench env=dsp idx=28 kind=dsp_block us=144224 rms=0.0000 score=0.5771 decision=1
+1797870013.771 RP_PERF bench env=dsp idx=29 kind=dsp_block us=145068 rms=0.0000 score=0.3216 decision=0
+1797870013.920 RP_PERF bench env=dsp idx=30 kind=dsp_block us=144223 rms=0.0000 score=0.5771 decision=1
+1797870014.071 RP_PERF bench env=dsp idx=31 kind=dsp_block us=145059 rms=0.0000 score=0.3216 decision=0
+1797870014.220 RP_PERF bench env=dsp idx=32 kind=dsp_block us=144233 rms=0.0000 score=0.5771 decision=1
+1797870014.371 RP_PERF bench env=dsp idx=33 kind=dsp_block us=145059 rms=0.0000 score=0.3216 decision=0
+1797870014.521 RP_PERF bench env=dsp idx=34 kind=dsp_block us=144224 rms=0.0000 score=0.5771 decision=1
+1797870014.672 RP_PERF bench env=dsp idx=35 kind=dsp_block us=145068 rms=0.0000 score=0.3216 decision=0
+1797870014.821 RP_PERF bench env=dsp idx=36 kind=dsp_block us=144223 rms=0.0000 score=0.5771 decision=1
+1797870014.972 RP_PERF bench env=dsp idx=37 kind=dsp_block us=145059 rms=0.0000 score=0.3216 decision=0
+1797870015.120 RP_PERF bench env=dsp idx=38 kind=dsp_block us=144233 rms=0.0000 score=0.5771 decision=1
+1797870015.271 RP_PERF bench env=dsp idx=39 kind=dsp_block us=145059 rms=0.0000 score=0.3216 decision=0
+1797870015.421 RP_PERF bench env=dsp idx=40 kind=dsp_block us=144224 rms=0.0000 score=0.5771 decision=1
+1797870015.572 RP_PERF bench env=dsp idx=41 kind=dsp_block us=145068 rms=0.0000 score=0.3216 decision=0
+1797870015.720 RP_PERF bench env=dsp idx=42 kind=dsp_block us=144223 rms=0.0000 score=0.5771 decision=1
+1797870015.872 RP_PERF bench env=dsp idx=43 kind=dsp_block us=145059 rms=0.0000 score=0.3216 decision=0
+1797870016.020 RP_PERF bench env=dsp idx=44 kind=dsp_block us=144233 rms=0.0000 score=0.5771 decision=1
+1797870016.171 RP_PERF bench env=dsp idx=45 kind=dsp_block us=145059 rms=0.0000 score=0.3216 decision=0
+1797870016.321 RP_PERF bench env=dsp idx=46 kind=dsp_block us=144224 rms=0.0000 score=0.5771 decision=1
+1797870016.472 RP_PERF bench env=dsp idx=47 kind=dsp_block us=145068 rms=0.0000 score=0.3216 decision=0
+1797870016.621 RP_PERF bench env=dsp idx=48 kind=dsp_block us=144223 rms=0.0000 score=0.5771 decision=1
+1797870016.772 RP_PERF bench env=dsp idx=49 kind=dsp_block us=145059 rms=0.0000 score=0.3216 decision=0
+1797870016.921 RP_PERF bench env=dsp idx=50 kind=dsp_block us=144233 rms=0.0000 score=0.5771 decision=1
+1797870017.071 RP_PERF bench env=dsp idx=51 kind=dsp_block us=145059 rms=0.0000 score=0.3216 decision=0
+1797870017.221 RP_PERF bench env=dsp idx=52 kind=dsp_block us=144224 rms=0.0000 score=0.5771 decision=1
+1797870017.371 RP_PERF bench env=dsp idx=53 kind=dsp_block us=145073 rms=0.0000 score=0.3216 decision=0
+1797870017.522 RP_PERF bench env=dsp idx=54 kind=dsp_block us=144223 rms=0.0000 score=0.5771 decision=1
+1797870017.672 RP_PERF bench env=dsp idx=55 kind=dsp_block us=145059 rms=0.0000 score=0.3216 decision=0
+1797870017.821 RP_PERF bench env=dsp idx=56 kind=dsp_block us=144233 rms=0.0000 score=0.5771 decision=1
+1797870017.971 RP_PERF bench env=dsp idx=57 kind=dsp_block us=145059 rms=0.0000 score=0.3216 decision=0
+1797870018.121 RP_PERF bench env=dsp idx=58 kind=dsp_block us=144224 rms=0.0000 score=0.5771 decision=1
+1797870018.272 RP_PERF bench env=dsp idx=59 kind=dsp_block us=145068 rms=0.0000 score=0.3216 decision=0
+1797870018.420 RP_PERF bench env=dsp idx=60 kind=dsp_block us=144223 rms=0.0000 score=0.5771 decision=1
+1797870018.572 RP_PERF bench env=dsp idx=61 kind=dsp_block us=145059 rms=0.0000 score=0.3216 decision=0
+1797870018.721 RP_PERF bench env=dsp idx=62 kind=dsp_block us=144233 rms=0.0000 score=0.5771 decision=1
+1797870018.872 RP_PERF bench env=dsp idx=63 kind=dsp_block us=145059 rms=0.0000 score=0.3216 decision=0
+1797870019.021 RP_PERF bench env=dsp idx=64 kind=dsp_block us=144224 rms=0.0000 score=0.5771 decision=1
+1797870019.172 RP_PERF bench env=dsp idx=65 kind=dsp_block us=145068 rms=0.0000 score=0.3216 decision=0
+1797870019.320 RP_PERF bench env=dsp idx=66 kind=dsp_block us=144223 rms=0.0000 score=0.5771 decision=1
+1797870019.379 I (11867) traffic_ctrl: Normal cycle: LANE_RIGHT now GREEN
+1797870019.472 RP_PERF bench env=dsp idx=67 kind=dsp_block us=145167 rms=0.0000 score=0.3216 decision=0
+1797870019.621 RP_PERF bench env=dsp idx=68 kind=dsp_block us=144260 rms=0.0000 score=0.5771 decision=1
+1797870019.771 RP_PERF bench env=dsp idx=69 kind=dsp_block us=145059 rms=0.0000 score=0.3216 decision=0
+1797870019.921 RP_PERF bench env=dsp idx=70 kind=dsp_block us=144233 rms=0.0000 score=0.5771 decision=1
+1797870020.071 RP_PERF bench env=dsp idx=71 kind=dsp_block us=145069 rms=0.0000 score=0.3216 decision=0
+1797870020.221 RP_PERF bench env=dsp idx=72 kind=dsp_block us=144232 rms=0.0000 score=0.5771 decision=1
+1797870020.371 RP_PERF bench env=dsp idx=73 kind=dsp_block us=145059 rms=0.0000 score=0.3216 decision=0
+1797870020.521 RP_PERF bench env=dsp idx=74 kind=dsp_block us=144244 rms=0.0000 score=0.5771 decision=1
+1797870020.671 RP_PERF bench env=dsp idx=75 kind=dsp_block us=145059 rms=0.0000 score=0.3216 decision=0
+1797870020.821 RP_PERF bench env=dsp idx=76 kind=dsp_block us=144233 rms=0.0000 score=0.5771 decision=1
+1797870020.971 RP_PERF bench env=dsp idx=77 kind=dsp_block us=145069 rms=0.0000 score=0.3216 decision=0
+1797870021.121 RP_PERF bench env=dsp idx=78 kind=dsp_block us=144232 rms=0.0000 score=0.5771 decision=1
+1797870021.271 RP_PERF bench env=dsp idx=79 kind=dsp_block us=145059 rms=0.0000 score=0.3216 decision=0
+1797870021.421 RP_PERF bench env=dsp idx=80 kind=dsp_block us=144244 rms=0.0000 score=0.5771 decision=1
+1797870021.571 RP_PERF bench env=dsp idx=81 kind=dsp_block us=145059 rms=0.0000 score=0.3216 decision=0
+1797870021.721 RP_PERF bench env=dsp idx=82 kind=dsp_block us=144233 rms=0.0000 score=0.5771 decision=1
+1797870021.871 RP_PERF bench env=dsp idx=83 kind=dsp_block us=145069 rms=0.0000 score=0.3216 decision=0
+1797870022.021 RP_PERF bench env=dsp idx=84 kind=dsp_block us=144232 rms=0.0000 score=0.5771 decision=1
+1797870022.172 RP_PERF bench env=dsp idx=85 kind=dsp_block us=145059 rms=0.0000 score=0.3216 decision=0
+1797870022.321 RP_PERF bench env=dsp idx=86 kind=dsp_block us=144244 rms=0.0000 score=0.5771 decision=1
+1797870022.471 RP_PERF bench env=dsp idx=87 kind=dsp_block us=145059 rms=0.0000 score=0.3216 decision=0
+1797870022.621 RP_PERF bench env=dsp idx=88 kind=dsp_block us=144233 rms=0.0000 score=0.5771 decision=1
+1797870022.772 RP_PERF bench env=dsp idx=89 kind=dsp_block us=145069 rms=0.0000 score=0.3216 decision=0
+1797870022.921 RP_PERF bench env=dsp idx=90 kind=dsp_block us=144232 rms=0.0000 score=0.5771 decision=1
+1797870023.071 RP_PERF bench env=dsp idx=91 kind=dsp_block us=145059 rms=0.0000 score=0.3216 decision=0
+1797870023.221 RP_PERF bench env=dsp idx=92 kind=dsp_block us=144244 rms=0.0000 score=0.5771 decision=1
+1797870023.372 RP_PERF bench env=dsp idx=93 kind=dsp_block us=145059 rms=0.0000 score=0.3216 decision=0
+1797870023.521 RP_PERF bench env=dsp idx=94 kind=dsp_block us=144233 rms=0.0000 score=0.5771 decision=1
+1797870023.671 RP_PERF bench env=dsp idx=95 kind=dsp_block us=145069 rms=0.0000 score=0.3216 decision=0
+1797870023.821 RP_PERF bench env=dsp idx=96 kind=dsp_block us=144232 rms=0.0000 score=0.5771 decision=1
+1797870023.971 RP_PERF bench env=dsp idx=97 kind=dsp_block us=145059 rms=0.0000 score=0.3216 decision=0
+1797870024.121 RP_PERF bench env=dsp idx=98 kind=dsp_block us=144244 rms=0.0000 score=0.5771 decision=1
+1797870024.270 RP_PERF bench env=dsp idx=99 kind=dsp_block us=145059 rms=0.0000 score=0.3216 decision=0
+1797870024.281 RP_PERF boot env=dsp free_heap=8549064 min_free_heap=8549064 stack_main=2584 reset_reason=1 cpu_mhz=160
+1797870024.284 I (16767) rescuepulse: audio_capture_task started on core 0
+1797870024.292 I (16767) rescuepulse: Pipeline started: capture(Core0) -> inference(Core1)
+1797870024.298 I (16767) rescuepulse: inference_task (DSP) started on core 1
+1797870024.302 I (16777) main_task: Returned from app_main()
+1797870025.430 RP_PERF block env=dsp idx=0 kind=dsp_block us=154855 rms=0.0412 score=0.0176 decision=0
+1797870026.458 RP_PERF block env=dsp idx=1 kind=dsp_block us=147782 rms=0.1104 score=0.7926 decision=0
+1797870027.495 RP_PERF block env=dsp idx=2 kind=dsp_block us=150467 rms=0.1353 score=0.7006 decision=1
+1797870028.546 RP_PERF block env=dsp idx=3 kind=dsp_block us=152415 rms=0.1675 score=0.2453 decision=1
+1797870028.557 I (21037) rescuepulse: Background Noise (DSP) [2/4] score=0.25 f0=438Hz [RMS L:0.168 R:0.127] block_us=152415
+1797870029.582 RP_PERF block env=dsp idx=4 kind=dsp_block us=153089 rms=0.1755 score=0.7914 decision=1
+1797870029.588 I (22067) traffic_ctrl: Normal cycle: LANE_CENTER now GREEN
+1797870030.618 RP_PERF block env=dsp idx=5 kind=dsp_block us=153423 rms=0.1485 score=0.7978 decision=1
+1797870031.669 RP_PERF block env=dsp idx=6 kind=dsp_block us=153771 rms=0.1573 score=0.5846 decision=1
+1797870032.701 RP_PERF block env=dsp idx=7 kind=dsp_block us=152076 rms=0.1479 score=0.8620 decision=1
+1797870032.712 W (25187) rescuepulse: SIREN DETECTED (DSP) [CENTER] [4/4] score=0.86 f0=625Hz lag=-2 maxpcm=21822 block_us=152076
+1797870032.717 I (25197) traffic_ctrl: 🚨 Siren detected: LANE_CENTER (confidence: 0.86)
+1797870032.726 I (25197) traffic_ctrl: Siren on active GREEN lane - extending without clearance
+1797870033.739 RP_PERF block env=dsp idx=8 kind=dsp_block us=153885 rms=0.1581 score=0.4773 decision=1
+1797870034.788 RP_PERF block env=dsp idx=9 kind=dsp_block us=153340 rms=0.1455 score=0.6738 decision=1
+1797870035.824 RP_PERF block env=dsp idx=10 kind=dsp_block us=153390 rms=0.1576 score=0.3721 decision=1
+1797870036.856 RP_PERF block env=dsp idx=11 kind=dsp_block us=152312 rms=0.1629 score=0.8033 decision=1
+1797870036.867 W (29347) rescuepulse: SIREN DETECTED (DSP) [LEFT] [4/4] score=0.80 f0=562Hz lag=-27 maxpcm=20014 block_us=152312
+1797870036.873 I (29347) traffic_ctrl: 🚨 Siren detected: LANE_LEFT (confidence: 0.80)
+1797870036.882 I (29357) traffic_ctrl: Entering CLEARANCE mode: 2s all-red before emergency LANE_LEFT
+1797870037.909 RP_PERF block env=dsp idx=12 kind=dsp_block us=153714 rms=0.1431 score=0.7765 decision=1
+1797870038.942 RP_PERF block env=dsp idx=13 kind=dsp_block us=153102 rms=0.1567 score=0.6434 decision=1
+1797870038.951 I (31427) traffic_ctrl: Entering EMERGENCY mode: LANE_LEFT GREEN (emergency vehicle)
+1797870039.978 RP_PERF block env=dsp idx=14 kind=dsp_block us=152615 rms=0.1610 score=0.8538 decision=1
+1797870041.027 RP_PERF block env=dsp idx=15 kind=dsp_block us=153025 rms=0.1710 score=0.6203 decision=1
+1797870041.038 W (33517) rescuepulse: SIREN DETECTED (DSP) [LEFT] [4/4] score=0.62 f0=562Hz lag=-3 maxpcm=23432 block_us=153025
+1797870041.045 I (33517) traffic_ctrl: 🚨 Siren detected: LANE_LEFT (confidence: 0.62)
+1797870042.061 RP_PERF block env=dsp idx=16 kind=dsp_block us=150718 rms=0.1480 score=0.5364 decision=1
+1797870043.096 RP_PERF block env=dsp idx=17 kind=dsp_block us=150097 rms=0.1502 score=0.4605 decision=1
+1797870044.147 RP_PERF block env=dsp idx=18 kind=dsp_block us=151072 rms=0.1557 score=0.5946 decision=1
+1797870045.180 RP_PERF block env=dsp idx=19 kind=dsp_block us=151308 rms=0.1464 score=0.5900 decision=1
+1797870045.192 W (37667) rescuepulse: SIREN DETECTED (DSP) [RIGHT] [4/4] score=0.59 f0=562Hz lag=6 maxpcm=23289 block_us=151308
+1797870045.197 I (37677) traffic_ctrl: 🚨 Siren detected: LANE_RIGHT (confidence: 0.59)
+1797870045.206 I (37677) traffic_ctrl: Entering CLEARANCE mode: 2s all-red before emergency LANE_RIGHT
+1797870046.216 RP_PERF block env=dsp idx=20 kind=dsp_block us=150089 rms=0.1519 score=0.5926 decision=1
+1797870047.265 RP_PERF block env=dsp idx=21 kind=dsp_block us=151112 rms=0.1682 score=0.8628 decision=1
+1797870047.274 I (39747) traffic_ctrl: Entering EMERGENCY mode: LANE_RIGHT GREEN (emergency vehicle)
+1797870048.301 RP_PERF block env=dsp idx=22 kind=dsp_block us=149598 rms=0.1807 score=0.6009 decision=1
+1797870049.335 RP_PERF block env=dsp idx=23 kind=dsp_block us=150874 rms=0.1546 score=0.5277 decision=1
+1797870049.346 W (41817) rescuepulse: SIREN DETECTED (DSP) [RIGHT] [4/4] score=0.53 f0=812Hz lag=5 maxpcm=20785 block_us=150874
+1797870049.353 I (41827) traffic_ctrl: 🚨 Siren detected: LANE_RIGHT (confidence: 0.53)
+1797870050.385 RP_PERF block env=dsp idx=24 kind=dsp_block us=149536 rms=0.1629 score=0.6939 decision=0
+1797870051.422 RP_PERF block env=dsp idx=25 kind=dsp_block us=151127 rms=0.1451 score=0.5712 decision=0
+1797870052.456 RP_PERF block env=dsp idx=26 kind=dsp_block us=150112 rms=0.1349 score=0.3995 decision=0
+1797870053.504 RP_PERF block env=dsp idx=27 kind=dsp_block us=149729 rms=0.1415 score=0.6482 decision=0
+1797870053.515 I (45987) rescuepulse: Background Noise (DSP) [0/4] score=0.65 f0=531Hz [RMS L:0.142 R:0.117] block_us=149729
+1797870054.542 RP_PERF block env=dsp idx=28 kind=dsp_block us=150586 rms=0.1470 score=0.4360 decision=0
+1797870055.576 RP_PERF block env=dsp idx=29 kind=dsp_block us=149754 rms=0.1391 score=0.5287 decision=0
+1797870056.630 RP_PERF block env=dsp idx=30 kind=dsp_block us=154207 rms=0.0378 score=0.0000 decision=0
+1797870057.662 RP_PERF block env=dsp idx=31 kind=dsp_block us=152700 rms=0.0537 score=0.8770 decision=0
+1797870057.674 I (50147) rescuepulse: Background Noise (DSP) [0/4] score=0.88 f0=312Hz [RMS L:0.054 R:0.028] block_us=152700
+1797870058.698 RP_PERF block env=dsp idx=32 kind=dsp_block us=152065 rms=0.0458 score=0.9564 decision=1
+1797870059.401 I (51887) traffic_ctrl: No siren for 10059 ms, exiting emergency mode
+1797870059.749 RP_PERF block env=dsp idx=33 kind=dsp_block us=152787 rms=0.0705 score=0.9310 decision=1
+1797870060.783 RP_PERF block env=dsp idx=34 kind=dsp_block us=151978 rms=0.1035 score=0.4064 decision=0
+1797870061.402 I (53887) traffic_ctrl: Entering NORMAL mode: starting with LANE_LEFT GREEN
+1797870061.818 RP_PERF block env=dsp idx=35 kind=dsp_block us=152898 rms=0.0685 score=0.8824 decision=0
+1797870061.829 I (54307) rescuepulse: Background Noise (DSP) [2/4] score=0.88 f0=750Hz [RMS L:0.069 R:0.052] block_us=152898
+1797870062.870 RP_PERF block env=dsp idx=36 kind=dsp_block us=153379 rms=0.0818 score=0.5136 decision=0
+1797870063.902 RP_PERF block env=dsp idx=37 kind=dsp_block us=150837 rms=0.1286 score=0.4077 decision=1
+1797870064.937 RP_PERF block env=dsp idx=38 kind=dsp_block us=150211 rms=0.1391 score=0.5403 decision=1
+1797870065.986 RP_PERF block env=dsp idx=39 kind=dsp_block us=149257 rms=0.1458 score=0.8197 decision=1
+1797870065.995 W (58467) rescuepulse: SIREN DETECTED (DSP) [RIGHT] [3/4] score=0.82 f0=625Hz lag=24 maxpcm=17042 block_us=149257
+1797870066.001 I (58477) traffic_ctrl: 🚨 Siren detected: LANE_RIGHT (confidence: 0.82)
+1797870066.010 I (58487) traffic_ctrl: Entering CLEARANCE mode: 2s all-red before emergency LANE_RIGHT
+1797870067.022 RP_PERF block env=dsp idx=40 kind=dsp_block us=150371 rms=0.1475 score=0.6710 decision=1
+1797870068.053 RP_PERF block env=dsp idx=41 kind=dsp_block us=148214 rms=0.1460 score=0.8355 decision=1
+1797870068.062 I (60537) traffic_ctrl: Entering EMERGENCY mode: LANE_RIGHT GREEN (emergency vehicle)
+1797870069.106 RP_PERF block env=dsp idx=42 kind=dsp_block us=149275 rms=0.1663 score=0.8595 decision=1
+1797870070.140 RP_PERF block env=dsp idx=43 kind=dsp_block us=150211 rms=0.1596 score=0.8549 decision=1
+1797870070.152 W (62627) rescuepulse: SIREN DETECTED (DSP) [CENTER] [4/4] score=0.85 f0=531Hz lag=0 maxpcm=20628 block_us=150211
+1797870070.157 I (62637) traffic_ctrl: 🚨 Siren detected: LANE_CENTER (confidence: 0.85)
+1797870070.166 I (62637) traffic_ctrl: Entering CLEARANCE mode: 2s all-red before emergency LANE_CENTER
+1797870071.178 RP_PERF block env=dsp idx=44 kind=dsp_block us=150853 rms=0.1435 score=0.4343 decision=1
+1797870072.225 RP_PERF block env=dsp idx=45 kind=dsp_block us=149129 rms=0.1199 score=0.4581 decision=0
+1797870072.234 I (64707) traffic_ctrl: Entering EMERGENCY mode: LANE_CENTER GREEN (emergency vehicle)
+1797870073.261 RP_PERF block env=dsp idx=46 kind=dsp_block us=148739 rms=0.1320 score=0.8273 decision=1
+1797870074.294 RP_PERF block env=dsp idx=47 kind=dsp_block us=148842 rms=0.1410 score=0.5923 decision=1
+1797870074.306 W (66777) rescuepulse: SIREN DETECTED (DSP) [CENTER] [3/4] score=0.59 f0=656Hz lag=1 maxpcm=18367 block_us=148842
+1797870074.312 I (66787) traffic_ctrl: 🚨 Siren detected: LANE_CENTER (confidence: 0.59)
+1797870075.346 RP_PERF block env=dsp idx=48 kind=dsp_block us=148805 rms=0.1390 score=0.7501 decision=1
+1797870076.380 RP_PERF block env=dsp idx=49 kind=dsp_block us=148012 rms=0.1719 score=0.7511 decision=1
+1797870077.415 RP_PERF block env=dsp idx=50 kind=dsp_block us=148361 rms=0.1367 score=0.8141 decision=1
+1797870078.465 RP_PERF block env=dsp idx=51 kind=dsp_block us=149243 rms=0.1725 score=0.7833 decision=1
+1797870078.476 W (70947) rescuepulse: SIREN DETECTED (DSP) [CENTER] [4/4] score=0.78 f0=594Hz lag=0 maxpcm=20027 block_us=149243
+1797870078.483 I (70957) traffic_ctrl: 🚨 Siren detected: LANE_CENTER (confidence: 0.78)
+1797870079.504 RP_PERF block env=dsp idx=52 kind=dsp_block us=150490 rms=0.1606 score=0.6874 decision=1
+1797870080.539 RP_PERF block env=dsp idx=53 kind=dsp_block us=151922 rms=0.2130 score=0.9225 decision=1
+1797870081.589 RP_PERF block env=dsp idx=54 kind=dsp_block us=151577 rms=0.2258 score=0.7783 decision=1
+1797870082.624 RP_PERF block env=dsp idx=55 kind=dsp_block us=153345 rms=0.2134 score=0.7722 decision=1
+1797870082.635 W (75107) rescuepulse: SIREN DETECTED (DSP) [CENTER] [4/4] score=0.77 f0=750Hz lag=1 maxpcm=25627 block_us=153345
+1797870082.642 I (75117) traffic_ctrl: 🚨 Siren detected: LANE_CENTER (confidence: 0.77)
+1797870083.659 RP_PERF block env=dsp idx=56 kind=dsp_block us=151448 rms=0.1793 score=0.8720 decision=1
+1797870084.708 RP_PERF block env=dsp idx=57 kind=dsp_block us=151039 rms=0.2032 score=0.8760 decision=1
+1797870085.740 RP_PERF block env=dsp idx=58 kind=dsp_block us=147909 rms=0.1832 score=0.9023 decision=1
+1797870086.774 RP_PERF block env=dsp idx=59 kind=dsp_block us=148564 rms=0.1758 score=0.6254 decision=1
+1797870086.786 W (79257) rescuepulse: SIREN DETECTED (DSP) [RIGHT] [4/4] score=0.63 f0=844Hz lag=30 maxpcm=24721 block_us=148564
+1797870086.791 I (79267) traffic_ctrl: 🚨 Siren detected: LANE_RIGHT (confidence: 0.63)
+1797870086.800 I (79277) traffic_ctrl: Entering CLEARANCE mode: 2s all-red before emergency LANE_RIGHT
+1797870087.827 RP_PERF block env=dsp idx=60 kind=dsp_block us=149080 rms=0.1705 score=0.7801 decision=1
+1797870088.858 RP_PERF block env=dsp idx=61 kind=dsp_block us=146901 rms=0.1608 score=0.4558 decision=1
+1797870088.867 I (81347) traffic_ctrl: Entering EMERGENCY mode: LANE_RIGHT GREEN (emergency vehicle)
+1797870089.893 RP_PERF block env=dsp idx=62 kind=dsp_block us=145704 rms=0.1923 score=0.6846 decision=1
+1797870090.941 RP_PERF block env=dsp idx=63 kind=dsp_block us=145096 rms=0.1499 score=0.6087 decision=1
+1797870090.952 W (83427) rescuepulse: SIREN DETECTED (DSP) [LEFT] [4/4] score=0.61 f0=594Hz lag=-3 maxpcm=20140 block_us=145096
+1797870090.958 I (83437) traffic_ctrl: 🚨 Siren detected: LANE_LEFT (confidence: 0.61)
+1797870090.967 I (83437) traffic_ctrl: Entering CLEARANCE mode: 2s all-red before emergency LANE_LEFT
+1797870091.980 RP_PERF block env=dsp idx=64 kind=dsp_block us=146900 rms=0.1410 score=0.7619 decision=1
+1797870093.017 RP_PERF block env=dsp idx=65 kind=dsp_block us=150344 rms=0.1155 score=0.0092 decision=1
+1797870093.026 I (85497) traffic_ctrl: Entering EMERGENCY mode: LANE_LEFT GREEN (emergency vehicle)
+1797870094.070 RP_PERF block env=dsp idx=66 kind=dsp_block us=152289 rms=0.0725 score=0.0051 decision=0
+1797870095.104 RP_PERF block env=dsp idx=67 kind=dsp_block us=152963 rms=0.0614 score=0.0288 decision=0
+1797870095.115 I (87587) rescuepulse: Background Noise (DSP) [2/4] score=0.03 f0=312Hz [RMS L:0.061 R:0.018] block_us=152963
+1797870096.142 RP_PERF block env=dsp idx=68 kind=dsp_block us=153521 rms=0.0674 score=0.0163 decision=0
+1797870097.192 RP_PERF block env=dsp idx=69 kind=dsp_block us=153837 rms=0.0918 score=0.0501 decision=0
+1797870098.227 RP_PERF block env=dsp idx=70 kind=dsp_block us=154166 rms=0.0644 score=0.0000 decision=0
+1797870099.260 RP_PERF block env=dsp idx=71 kind=dsp_block us=153915 rms=0.0476 score=0.6806 decision=0
+1797870099.271 I (91747) rescuepulse: Background Noise (DSP) [0/4] score=0.68 f0=625Hz [RMS L:0.048 R:0.040] block_us=153915
+1797870100.310 RP_PERF block env=dsp idx=72 kind=dsp_block us=151671 rms=0.1549 score=0.8529 decision=0
+1797870101.013 I (93497) traffic_ctrl: No siren for 10064 ms, exiting emergency mode
+1797870101.344 RP_PERF block env=dsp idx=73 kind=dsp_block us=151290 rms=0.1311 score=0.5703 decision=1
+1797870102.379 RP_PERF block env=dsp idx=74 kind=dsp_block us=150898 rms=0.1789 score=0.6921 decision=1
+1797870103.014 I (95497) traffic_ctrl: Entering NORMAL mode: starting with LANE_LEFT GREEN
+1797870103.428 RP_PERF block env=dsp idx=75 kind=dsp_block us=151756 rms=0.1334 score=0.8475 decision=1
+1797870103.440 W (95917) rescuepulse: SIREN DETECTED (DSP) [CENTER] [3/4] score=0.85 f0=656Hz lag=1 maxpcm=17747 block_us=151756
+1797870103.445 I (95917) traffic_ctrl: 🚨 Siren detected: LANE_CENTER (confidence: 0.85)
+1797870103.454 I (95927) traffic_ctrl: Entering CLEARANCE mode: 2s all-red before emergency LANE_CENTER
+1797870104.465 RP_PERF block env=dsp idx=76 kind=dsp_block us=151929 rms=0.1668 score=1.0000 decision=1
+1797870105.497 RP_PERF block env=dsp idx=77 kind=dsp_block us=150613 rms=0.1935 score=0.4904 decision=1
+1797870105.506 I (97977) traffic_ctrl: Entering EMERGENCY mode: LANE_CENTER GREEN (emergency vehicle)
+1797870106.550 RP_PERF block env=dsp idx=78 kind=dsp_block us=152041 rms=0.1072 score=0.8358 decision=1
+1797870107.581 RP_PERF block env=dsp idx=79 kind=dsp_block us=148899 rms=0.1293 score=0.5550 decision=1
+1797870107.592 W (100067) rescuepulse: SIREN DETECTED (DSP) [CENTER] [4/4] score=0.56 f0=656Hz lag=1 maxpcm=15938 block_us=148899
+1797870107.599 I (100067) traffic_ctrl: 🚨 Siren detected: LANE_CENTER (confidence: 0.56)
+1797870108.616 RP_PERF block env=dsp idx=80 kind=dsp_block us=147913 rms=0.1381 score=0.7451 decision=1
+1797870109.669 RP_PERF block env=dsp idx=81 kind=dsp_block us=150668 rms=0.1477 score=0.8832 decision=1
+1797870110.701 RP_PERF block env=dsp idx=82 kind=dsp_block us=147511 rms=0.1504 score=0.6271 decision=1
+1797870111.738 RP_PERF block env=dsp idx=83 kind=dsp_block us=150992 rms=0.1175 score=0.5695 decision=1
+1797870111.749 W (104217) rescuepulse: SIREN DETECTED (DSP) [CENTER] [4/4] score=0.57 f0=438Hz lag=0 maxpcm=17407 block_us=150992
+1797870111.756 I (104227) traffic_ctrl: 🚨 Siren detected: LANE_CENTER (confidence: 0.57)
+1797870112.788 RP_PERF block env=dsp idx=84 kind=dsp_block us=149839 rms=0.1513 score=0.5692 decision=1
+1797870113.824 RP_PERF block env=dsp idx=85 kind=dsp_block us=150702 rms=0.1226 score=0.6535 decision=1
+1797870114.859 RP_PERF block env=dsp idx=86 kind=dsp_block us=150816 rms=0.1690 score=0.5716 decision=1
+1797870115.908 RP_PERF block env=dsp idx=87 kind=dsp_block us=150649 rms=0.1502 score=0.4959 decision=1
+1797870115.919 W (108387) rescuepulse: SIREN DETECTED (DSP) [CENTER] [4/4] score=0.50 f0=594Hz lag=1 maxpcm=20116 block_us=150649
+1797870115.926 I (108397) traffic_ctrl: 🚨 Siren detected: LANE_CENTER (confidence: 0.50)
+1797870116.943 RP_PERF block env=dsp idx=88 kind=dsp_block us=148789 rms=0.1182 score=0.5282 decision=1
+1797870117.980 RP_PERF block env=dsp idx=89 kind=dsp_block us=151656 rms=0.1663 score=0.8983 decision=1
+1797870119.030 RP_PERF block env=dsp idx=90 kind=dsp_block us=150990 rms=0.1657 score=0.4929 decision=1
+1797870120.064 RP_PERF block env=dsp idx=91 kind=dsp_block us=151366 rms=0.1564 score=0.5330 decision=1
+1797870120.075 W (112547) rescuepulse: SIREN DETECTED (DSP) [CENTER] [4/4] score=0.53 f0=750Hz lag=1 maxpcm=17791 block_us=151366
+1797870120.082 I (112557) traffic_ctrl: 🚨 Siren detected: LANE_CENTER (confidence: 0.53)
+1797870121.100 RP_PERF block env=dsp idx=92 kind=dsp_block us=151652 rms=0.1958 score=0.8441 decision=0
+1797870122.151 RP_PERF block env=dsp idx=93 kind=dsp_block us=152259 rms=0.1309 score=0.5953 decision=1
+1797870123.185 RP_PERF block env=dsp idx=94 kind=dsp_block us=150949 rms=0.1566 score=0.8901 decision=1
+1797870124.220 RP_PERF block env=dsp idx=95 kind=dsp_block us=152048 rms=0.1678 score=0.5196 decision=0
+1797870124.231 I (116707) rescuepulse: Background Noise (DSP) [2/4] score=0.52 f0=500Hz [RMS L:0.168 R:0.126] block_us=152048
+1797870125.271 RP_PERF block env=dsp idx=96 kind=dsp_block us=151754 rms=0.1376 score=0.5435 decision=1
+1797870126.304 RP_PERF block env=dsp idx=97 kind=dsp_block us=150324 rms=0.1619 score=0.8061 decision=1
+1797870127.341 RP_PERF block env=dsp idx=98 kind=dsp_block us=152271 rms=0.1407 score=0.6107 decision=1
+1797870128.390 RP_PERF block env=dsp idx=99 kind=dsp_block us=152182 rms=0.1795 score=0.9359 decision=1
+1797870128.401 W (120877) rescuepulse: SIREN DETECTED (DSP) [RIGHT] [4/4] score=0.94 f0=656Hz lag=28 maxpcm=24321 block_us=152182
+1797870128.406 I (120877) traffic_ctrl: 🚨 Siren detected: LANE_RIGHT (confidence: 0.94)
+1797870128.416 I (120887) traffic_ctrl: Entering CLEARANCE mode: 2s all-red before emergency LANE_RIGHT
+1797870129.427 RP_PERF block env=dsp idx=100 kind=dsp_block us=152561 rms=0.1940 score=0.0303 decision=0
+1797870130.461 RP_PERF block env=dsp idx=101 kind=dsp_block us=153843 rms=0.0448 score=0.0000 decision=0
+1797870130.471 I (122947) traffic_ctrl: Entering EMERGENCY mode: LANE_RIGHT GREEN (emergency vehicle)
+1797870131.513 RP_PERF block env=dsp idx=102 kind=dsp_block us=153966 rms=0.0570 score=0.0268 decision=0
+1797870132.547 RP_PERF block env=dsp idx=103 kind=dsp_block us=154058 rms=0.0573 score=0.2268 decision=0
+1797870132.558 I (125027) rescuepulse: Background Noise (DSP) [0/4] score=0.23 f0=344Hz [RMS L:0.057 R:0.028] block_us=154058
+1797870133.582 RP_PERF block env=dsp idx=104 kind=dsp_block us=152938 rms=0.0795 score=0.2189 decision=0
+1797870134.633 RP_PERF block env=dsp idx=105 kind=dsp_block us=153313 rms=0.1003 score=0.1006 decision=0
+1797870135.667 RP_PERF block env=dsp idx=106 kind=dsp_block us=152700 rms=0.0658 score=0.0369 decision=0
+1797870136.699 RP_PERF block env=dsp idx=107 kind=dsp_block us=150826 rms=0.0996 score=0.7447 decision=1
+1797870136.710 I (129177) rescuepulse: Background Noise (DSP) [1/4] score=0.74 f0=531Hz [RMS L:0.100 R:0.076] block_us=150826
+1797870137.749 RP_PERF block env=dsp idx=108 kind=dsp_block us=149584 rms=0.1171 score=0.6114 decision=1
+1797870138.444 I (130927) traffic_ctrl: No siren for 10047 ms, exiting emergency mode
+1797870138.785 RP_PERF block env=dsp idx=109 kind=dsp_block us=150819 rms=0.0975 score=0.5269 decision=1
+1797870139.822 RP_PERF block env=dsp idx=110 kind=dsp_block us=152643 rms=0.1108 score=0.8667 decision=1
+1797870140.445 I (132927) traffic_ctrl: Entering NORMAL mode: starting with LANE_LEFT GREEN
+1797870140.869 RP_PERF block env=dsp idx=111 kind=dsp_block us=150401 rms=0.1074 score=0.6794 decision=1
+1797870140.880 W (133347) rescuepulse: SIREN DETECTED (DSP) [LEFT] [4/4] score=0.68 f0=656Hz lag=-28 maxpcm=15295 block_us=150401
+1797870140.885 I (133357) traffic_ctrl: 🚨 Siren detected: LANE_LEFT (confidence: 0.68)
+1797870140.894 I (133367) traffic_ctrl: Siren on active GREEN lane - extending without clearance
+1797870141.904 RP_PERF block env=dsp idx=112 kind=dsp_block us=148875 rms=0.1019 score=0.5685 decision=1
+1797870142.938 RP_PERF block env=dsp idx=113 kind=dsp_block us=148330 rms=0.0963 score=0.5687 decision=1
+1797870143.988 RP_PERF block env=dsp idx=114 kind=dsp_block us=148224 rms=0.0939 score=0.4438 decision=1
+1797870145.024 RP_PERF block env=dsp idx=115 kind=dsp_block us=150985 rms=0.1137 score=0.3624 decision=1
+1797870145.035 W (137507) rescuepulse: SIREN DETECTED (DSP) [CENTER] [4/4] score=0.36 f0=312Hz lag=0 maxpcm=12571 block_us=150985
+1797870145.041 I (137517) traffic_ctrl: 🚨 Siren detected: LANE_CENTER (confidence: 0.36)
+1797870145.051 I (137517) traffic_ctrl: Entering CLEARANCE mode: 2s all-red before emergency LANE_CENTER
+1797870146.058 RP_PERF block env=dsp idx=116 kind=dsp_block us=148239 rms=0.1427 score=0.6348 decision=1
+1797870147.106 RP_PERF block env=dsp idx=117 kind=dsp_block us=147869 rms=0.1218 score=0.4855 decision=1
+1797870147.116 I (139587) traffic_ctrl: Entering EMERGENCY mode: LANE_CENTER GREEN (emergency vehicle)
+1797870148.145 RP_PERF block env=dsp idx=118 kind=dsp_block us=150232 rms=0.1316 score=0.8576 decision=1
+1797870149.177 RP_PERF block env=dsp idx=119 kind=dsp_block us=148257 rms=0.0986 score=0.5602 decision=1
+1797870149.188 W (141657) rescuepulse: SIREN DETECTED (DSP) [RIGHT] [4/4] score=0.56 f0=594Hz lag=6 maxpcm=14924 block_us=148257
+1797870149.193 I (141667) traffic_ctrl: 🚨 Siren detected: LANE_RIGHT (confidence: 0.56)
+1797870149.203 I (141677) traffic_ctrl: Entering CLEARANCE mode: 2s all-red before emergency LANE_RIGHT
+1797870150.232 RP_PERF block env=dsp idx=120 kind=dsp_block us=151400 rms=0.0973 score=0.7746 decision=1
+1797870151.264 RP_PERF block env=dsp idx=121 kind=dsp_block us=150129 rms=0.1119 score=0.5839 decision=1
+1797870151.273 I (143747) traffic_ctrl: Entering EMERGENCY mode: LANE_RIGHT GREEN (emergency vehicle)
+1797870152.302 RP_PERF block env=dsp idx=122 kind=dsp_block us=151501 rms=0.1167 score=0.8574 decision=1
+1797870153.350 RP_PERF block env=dsp idx=123 kind=dsp_block us=151063 rms=0.0903 score=0.7638 decision=1
+1797870153.361 W (145827) rescuepulse: SIREN DETECTED (DSP) [LEFT] [4/4] score=0.76 f0=594Hz lag=-3 maxpcm=12589 block_us=151063
+1797870153.366 I (145837) traffic_ctrl: 🚨 Siren detected: LANE_LEFT (confidence: 0.76)
+1797870153.376 I (145847) traffic_ctrl: Entering CLEARANCE mode: 2s all-red before emergency LANE_LEFT
+1797870154.385 RP_PERF block env=dsp idx=124 kind=dsp_block us=149358 rms=0.0815 score=0.5479 decision=1
+1797870155.418 RP_PERF block env=dsp idx=125 kind=dsp_block us=149400 rms=0.0932 score=0.4603 decision=1
+1797870155.427 I (147897) traffic_ctrl: Entering EMERGENCY mode: LANE_LEFT GREEN (emergency vehicle)
+1797870156.471 RP_PERF block env=dsp idx=126 kind=dsp_block us=150872 rms=0.0783 score=0.6059 decision=1
+1797870157.506 RP_PERF block env=dsp idx=127 kind=dsp_block us=152011 rms=0.1154 score=0.8179 decision=1
+1797870157.517 W (149987) rescuepulse: SIREN DETECTED (DSP) [CENTER] [4/4] score=0.82 f0=688Hz lag=-1 maxpcm=14092 block_us=152011
+1797870157.522 I (149997) traffic_ctrl: 🚨 Siren detected: LANE_CENTER (confidence: 0.82)
+1797870157.532 I (149997) traffic_ctrl: Entering CLEARANCE mode: 2s all-red before emergency LANE_CENTER
+1797870158.543 RP_PERF block env=dsp idx=128 kind=dsp_block us=152485 rms=0.0972 score=0.6739 decision=1
+1797870159.589 RP_PERF block env=dsp idx=129 kind=dsp_block us=150537 rms=0.1067 score=0.5432 decision=1
+1797870159.599 I (152067) traffic_ctrl: Entering EMERGENCY mode: LANE_CENTER GREEN (emergency vehicle)
+1797870160.626 RP_PERF block env=dsp idx=130 kind=dsp_block us=150611 rms=0.1123 score=0.5130 decision=1
+1797870161.657 RP_PERF block env=dsp idx=131 kind=dsp_block us=148565 rms=0.0940 score=0.4013 decision=1
+1797870161.669 W (154137) rescuepulse: SIREN DETECTED (DSP) [CENTER] [4/4] score=0.40 f0=562Hz lag=0 maxpcm=14285 block_us=148565
+1797870161.676 I (154147) traffic_ctrl: 🚨 Siren detected: LANE_CENTER (confidence: 0.40)
+1797870162.712 RP_PERF block env=dsp idx=132 kind=dsp_block us=151617 rms=0.1667 score=0.6115 decision=1
+1797870163.746 RP_PERF block env=dsp idx=133 kind=dsp_block us=150615 rms=0.0916 score=0.5943 decision=1
+1797870164.780 RP_PERF block env=dsp idx=134 kind=dsp_block us=149173 rms=0.1055 score=0.4681 decision=1
+1797870165.830 RP_PERF block env=dsp idx=135 kind=dsp_block us=150510 rms=0.0884 score=0.3817 decision=1
+1797870165.841 W (158307) rescuepulse: SIREN DETECTED (DSP) [CENTER] [4/4] score=0.38 f0=594Hz lag=0 maxpcm=14249 block_us=150510
+1797870165.848 I (158317) traffic_ctrl: 🚨 Siren detected: LANE_CENTER (confidence: 0.38)
+1797870166.870 RP_PERF block env=dsp idx=136 kind=dsp_block us=154027 rms=0.0779 score=0.0122 decision=1
+1797870167.904 RP_PERF block env=dsp idx=137 kind=dsp_block us=153558 rms=0.0588 score=0.0048 decision=0
+1797870168.955 RP_PERF block env=dsp idx=138 kind=dsp_block us=153884 rms=0.0429 score=0.8620 decision=0
+1797870169.988 RP_PERF block env=dsp idx=139 kind=dsp_block us=153888 rms=0.0469 score=0.2333 decision=0
+1797870169.999 I (162467) rescuepulse: Background Noise (DSP) [1/4] score=0.23 f0=344Hz [RMS L:0.047 R:0.037] block_us=153888
+1797870171.025 RP_PERF block env=dsp idx=140 kind=dsp_block us=154126 rms=0.0644 score=0.3984 decision=0
+1797870172.075 RP_PERF block env=dsp idx=141 kind=dsp_block us=154215 rms=0.0658 score=0.0881 decision=0
+1797870173.110 RP_PERF block env=dsp idx=142 kind=dsp_block us=153803 rms=0.0513 score=0.3908 decision=0
+1797870174.144 RP_PERF block env=dsp idx=143 kind=dsp_block us=154809 rms=0.0317 score=0.0123 decision=0
+1797870174.155 I (166627) rescuepulse: Background Noise (DSP) [0/4] score=0.01 f0=625Hz [RMS L:0.032 R:0.024] block_us=154809
+1797870175.196 RP_PERF block env=dsp idx=144 kind=dsp_block us=154902 rms=0.0964 score=0.0425 decision=0
+1797870175.896 I (168377) traffic_ctrl: No siren for 10059 ms, exiting emergency mode
+1797870176.232 RP_PERF block env=dsp idx=145 kind=dsp_block us=155502 rms=0.0567 score=0.2388 decision=0
+1797870177.267 RP_PERF block env=dsp idx=146 kind=dsp_block us=155686 rms=0.0680 score=0.9208 decision=1
+1797870177.897 I (170377) traffic_ctrl: Entering NORMAL mode: starting with LANE_LEFT GREEN
+1797870178.315 RP_PERF block env=dsp idx=147 kind=dsp_block us=155839 rms=0.0795 score=0.7115 decision=0
+1797870178.327 I (170797) rescuepulse: Background Noise (DSP) [1/4] score=0.71 f0=469Hz [RMS L:0.080 R:0.044] block_us=155839
+1797870179.352 RP_PERF block env=dsp idx=148 kind=dsp_block us=155451 rms=0.0717 score=0.0672 decision=1
+1797870180.386 RP_PERF block env=dsp idx=149 kind=dsp_block us=155132 rms=0.0597 score=0.5910 decision=0
+1797870181.437 RP_PERF block env=dsp idx=150 kind=dsp_block us=156099 rms=0.0774 score=0.0623 decision=0
+1797870182.470 RP_PERF block env=dsp idx=151 kind=dsp_block us=155446 rms=0.0916 score=0.3914 decision=0
+1797870182.481 I (174947) rescuepulse: Background Noise (DSP) [1/4] score=0.39 f0=344Hz [RMS L:0.092 R:0.059] block_us=155446
+1797870183.507 RP_PERF block env=dsp idx=152 kind=dsp_block us=155157 rms=0.0975 score=0.3308 decision=0
+1797870184.557 RP_PERF block env=dsp idx=153 kind=dsp_block us=155558 rms=0.1067 score=0.9273 decision=0
+1797870185.592 RP_PERF block env=dsp idx=154 kind=dsp_block us=155569 rms=0.1027 score=0.8178 decision=0
+1797870186.626 RP_PERF block env=dsp idx=155 kind=dsp_block us=155691 rms=0.0890 score=0.2746 decision=1
+1797870186.637 I (179107) rescuepulse: Background Noise (DSP) [1/4] score=0.27 f0=500Hz [RMS L:0.089 R:0.085] block_us=155691
+1797870187.677 RP_PERF block env=dsp idx=156 kind=dsp_block us=155687 rms=0.0939 score=0.5289 decision=1
+1797870188.076 I (180557) traffic_ctrl: Normal cycle: LANE_RIGHT now GREEN
+1797870188.713 RP_PERF block env=dsp idx=157 kind=dsp_block us=155426 rms=0.0445 score=0.0859 decision=0
+1797870189.747 RP_PERF block env=dsp idx=158 kind=dsp_block us=155208 rms=0.0658 score=0.2818 decision=1
+1797870190.794 RP_PERF block env=dsp idx=159 kind=dsp_block us=154386 rms=0.0940 score=0.0541 decision=1
+1797870190.806 W (183277) rescuepulse: SIREN DETECTED (DSP) [CENTER] [3/4] score=0.05 f0=531Hz lag=0 maxpcm=8095 block_us=154386
+1797870190.811 I (183277) traffic_ctrl: 🚨 Siren detected: LANE_CENTER (confidence: 0.05)
+1797870190.821 I (183287) traffic_ctrl: Entering CLEARANCE mode: 2s all-red before emergency LANE_CENTER
+1797870191.829 RP_PERF block env=dsp idx=160 kind=dsp_block us=152358 rms=0.0878 score=1.0000 decision=0
+1797870192.865 RP_PERF block env=dsp idx=161 kind=dsp_block us=155031 rms=0.1104 score=0.0623 decision=0
+1797870192.874 I (185347) traffic_ctrl: Entering EMERGENCY mode: LANE_CENTER GREEN (emergency vehicle)
+1797870193.917 RP_PERF block env=dsp idx=162 kind=dsp_block us=155232 rms=0.1047 score=0.1500 decision=0
+1797870194.950 RP_PERF block env=dsp idx=163 kind=dsp_block us=154872 rms=0.0797 score=0.1939 decision=0
+1797870194.961 I (187427) rescuepulse: Background Noise (DSP) [0/4] score=0.19 f0=531Hz [RMS L:0.080 R:0.044] block_us=154872
+1797870195.987 RP_PERF block env=dsp idx=164 kind=dsp_block us=155000 rms=0.0740 score=0.6145 decision=0
+1797870197.037 RP_PERF block env=dsp idx=165 kind=dsp_block us=155194 rms=0.0682 score=0.3074 decision=0
+1797870198.072 RP_PERF block env=dsp idx=166 kind=dsp_block us=155587 rms=0.0786 score=0.0000 decision=1
+1797870199.105 RP_PERF block env=dsp idx=167 kind=dsp_block us=154602 rms=0.0424 score=0.0454 decision=0
+1797870199.116 I (191587) rescuepulse: Background Noise (DSP) [1/4] score=0.05 f0=531Hz [RMS L:0.042 R:0.025] block_us=154602
+1797870200.155 RP_PERF block env=dsp idx=168 kind=dsp_block us=153050 rms=0.0905 score=1.0000 decision=0
+1797870200.857 I (193337) traffic_ctrl: No siren for 10055 ms, exiting emergency mode
+1797870201.191 RP_PERF block env=dsp idx=169 kind=dsp_block us=153480 rms=0.0935 score=0.9431 decision=0
+1797870202.226 RP_PERF block env=dsp idx=170 kind=dsp_block us=154233 rms=0.0894 score=0.9315 decision=1
+1797870202.858 I (195337) traffic_ctrl: Entering NORMAL mode: starting with LANE_LEFT GREEN
+1797870203.275 RP_PERF block env=dsp idx=171 kind=dsp_block us=154223 rms=0.0625 score=0.0000 decision=1
+1797870203.286 I (195757) rescuepulse: Background Noise (DSP) [2/4] score=0.00 f0=344Hz [RMS L:0.063 R:0.041] block_us=154223
+1797870204.311 RP_PERF block env=dsp idx=172 kind=dsp_block us=153692 rms=0.0791 score=0.3283 decision=0
+1797870205.346 RP_PERF block env=dsp idx=173 kind=dsp_block us=153481 rms=0.0447 score=0.0473 decision=0
+1797870206.396 RP_PERF block env=dsp idx=174 kind=dsp_block us=153558 rms=0.0987 score=0.0426 decision=0
+1797870207.429 RP_PERF block env=dsp idx=175 kind=dsp_block us=153421 rms=0.0600 score=0.0000 decision=0
+1797870207.440 I (199907) rescuepulse: Background Noise (DSP) [0/4] score=0.00 f0=312Hz [RMS L:0.060 R:0.022] block_us=153421
+1797870208.466 RP_PERF block env=dsp idx=176 kind=dsp_block us=153349 rms=0.0263 score=0.1012 decision=0
+1797870209.515 RP_PERF block env=dsp idx=177 kind=dsp_block us=152808 rms=0.0390 score=0.0000 decision=0
+1797870210.552 RP_PERF block env=dsp idx=178 kind=dsp_block us=154996 rms=0.1286 score=0.8455 decision=0
+1797870211.587 RP_PERF block env=dsp idx=179 kind=dsp_block us=155887 rms=0.1485 score=0.9136 decision=0
+1797870211.598 I (204067) rescuepulse: Background Noise (DSP) [0/4] score=0.91 f0=406Hz [RMS L:0.148 R:0.137] block_us=155887
+1797870212.635 RP_PERF block env=dsp idx=180 kind=dsp_block us=152702 rms=0.1195 score=0.8873 decision=0
+1797870213.037 I (205517) traffic_ctrl: Normal cycle: LANE_RIGHT now GREEN
+1797870213.671 RP_PERF block env=dsp idx=181 kind=dsp_block us=153199 rms=0.1144 score=0.8991 decision=1
+1797870214.707 RP_PERF block env=dsp idx=182 kind=dsp_block us=154875 rms=0.1302 score=0.9350 decision=1
+1797870215.757 RP_PERF block env=dsp idx=183 kind=dsp_block us=156185 rms=0.1598 score=0.8462 decision=1
+1797870215.768 W (208237) rescuepulse: SIREN DETECTED (DSP) [CENTER] [3/4] score=0.85 f0=344Hz lag=1 maxpcm=16796 block_us=156185
+1797870215.774 I (208247) traffic_ctrl: 🚨 Siren detected: LANE_CENTER (confidence: 0.85)
+1797870215.783 I (208247) traffic_ctrl: Entering CLEARANCE mode: 2s all-red before emergency LANE_CENTER
+1797870216.796 RP_PERF block env=dsp idx=184 kind=dsp_block us=156461 rms=0.1538 score=0.9751 decision=1
+1797870217.825 RP_PERF block env=dsp idx=185 kind=dsp_block us=153963 rms=0.1226 score=0.0763 decision=1
+1797870217.834 I (210307) traffic_ctrl: Entering EMERGENCY mode: LANE_CENTER GREEN (emergency vehicle)
+1797870218.876 RP_PERF block env=dsp idx=186 kind=dsp_block us=153530 rms=0.0397 score=0.0976 decision=0
+1797870219.910 RP_PERF block env=dsp idx=187 kind=dsp_block us=153423 rms=0.0533 score=0.0234 decision=0
+1797870219.921 I (212387) rescuepulse: Background Noise (DSP) [2/4] score=0.02 f0=312Hz [RMS L:0.053 R:0.039] block_us=153423
+1797870220.947 RP_PERF block env=dsp idx=188 kind=dsp_block us=153558 rms=0.0496 score=0.0547 decision=0
+1797870221.997 RP_PERF block env=dsp idx=189 kind=dsp_block us=154058 rms=0.0732 score=0.0078 decision=0
+1797870223.031 RP_PERF block env=dsp idx=190 kind=dsp_block us=153648 rms=0.0786 score=0.0287 decision=0
+1797870224.065 RP_PERF block env=dsp idx=191 kind=dsp_block us=153818 rms=0.0747 score=0.0435 decision=0
+1797870224.076 I (216547) rescuepulse: Background Noise (DSP) [0/4] score=0.04 f0=375Hz [RMS L:0.075 R:0.031] block_us=153818
+1797870225.117 RP_PERF block env=dsp idx=192 kind=dsp_block us=153199 rms=0.0506 score=0.0096 decision=0
+1797870225.818 I (218297) traffic_ctrl: No siren for 10053 ms, exiting emergency mode
+1797870226.152 RP_PERF block env=dsp idx=193 kind=dsp_block us=153671 rms=0.0605 score=0.0067 decision=0
+1797870227.187 RP_PERF block env=dsp idx=194 kind=dsp_block us=153445 rms=0.0777 score=0.0208 decision=0
+1797870227.819 I (220297) traffic_ctrl: Entering NORMAL mode: starting with LANE_LEFT GREEN
+1797870228.235 RP_PERF block env=dsp idx=195 kind=dsp_block us=153388 rms=0.0742 score=0.0069 decision=0
+1797870228.247 I (220717) rescuepulse: Background Noise (DSP) [0/4] score=0.01 f0=500Hz [RMS L:0.074 R:0.049] block_us=153388
+1797870229.272 RP_PERF block env=dsp idx=196 kind=dsp_block us=153544 rms=0.0985 score=0.0619 decision=0
+1797870230.307 RP_PERF block env=dsp idx=197 kind=dsp_block us=153024 rms=0.0636 score=0.0256 decision=0
+1797870231.357 RP_PERF block env=dsp idx=198 kind=dsp_block us=153606 rms=0.0567 score=0.0210 decision=0
+1797870232.391 RP_PERF block env=dsp idx=199 kind=dsp_block us=153779 rms=0.0624 score=0.0000 decision=0
+1797870232.402 I (224867) rescuepulse: Background Noise (DSP) [0/4] score=0.00 f0=312Hz [RMS L:0.062 R:0.030] block_us=153779
+1797870233.427 RP_PERF block env=dsp idx=200 kind=dsp_block us=153757 rms=0.0452 score=0.0000 decision=0
+1797870234.478 RP_PERF block env=dsp idx=201 kind=dsp_block us=153690 rms=0.0811 score=0.0007 decision=0
+1797870235.512 RP_PERF block env=dsp idx=202 kind=dsp_block us=153673 rms=0.1205 score=0.0288 decision=0
+1797870236.546 RP_PERF block env=dsp idx=203 kind=dsp_block us=153928 rms=0.0472 score=0.0088 decision=0
+1797870236.557 I (229027) rescuepulse: Background Noise (DSP) [0/4] score=0.01 f0=438Hz [RMS L:0.047 R:0.024] block_us=153928
+1797870237.597 RP_PERF block env=dsp idx=204 kind=dsp_block us=153717 rms=0.0690 score=0.0365 decision=0
+1797870237.997 I (230477) traffic_ctrl: Normal cycle: LANE_RIGHT now GREEN
+1797870238.632 RP_PERF block env=dsp idx=205 kind=dsp_block us=153351 rms=0.0422 score=0.0000 decision=0
+1797870239.667 RP_PERF block env=dsp idx=206 kind=dsp_block us=153663 rms=0.0633 score=0.0435 decision=0
+1797870240.715 RP_PERF block env=dsp idx=207 kind=dsp_block us=153139 rms=0.0697 score=0.1043 decision=0
+1797870240.727 I (233197) rescuepulse: Background Noise (DSP) [0/4] score=0.10 f0=344Hz [RMS L:0.070 R:0.064] block_us=153139
+1797870241.752 RP_PERF block env=dsp idx=208 kind=dsp_block us=153154 rms=0.0355 score=0.0133 decision=0
+1797870242.787 RP_PERF block env=dsp idx=209 kind=dsp_block us=153572 rms=0.0580 score=0.0000 decision=0
+1797870243.837 RP_PERF block env=dsp idx=210 kind=dsp_block us=153682 rms=0.0438 score=0.0121 decision=0
+1797870244.871 RP_PERF block env=dsp idx=211 kind=dsp_block us=154147 rms=0.0505 score=0.0000 decision=0
+1797870244.882 I (237347) rescuepulse: Background Noise (DSP) [0/4] score=0.00 f0=344Hz [RMS L:0.051 R:0.047] block_us=154147
+1797870245.906 RP_PERF block env=dsp idx=212 kind=dsp_block us=151673 rms=0.0284 score=0.0000 decision=0
+1797870246.959 RP_PERF block env=dsp idx=213 kind=dsp_block us=154329 rms=0.0270 score=0.0842 decision=0
+1797870247.992 RP_PERF block env=dsp idx=214 kind=dsp_block us=153099 rms=0.1079 score=0.7581 decision=0
+1797870248.088 I (240567) traffic_ctrl: Normal cycle: LANE_CENTER now GREEN
+1797870249.025 RP_PERF block env=dsp idx=215 kind=dsp_block us=149569 rms=0.1009 score=0.3688 decision=0
+1797870249.033 I (241497) rescuepulse: Background Noise (DSP) [0/4] score=0.37 f0=625Hz [RMS L:0.101 R:0.077] block_us=149569
+1797870250.080 RP_PERF block env=dsp idx=216 kind=dsp_block us=155520 rms=0.0984 score=0.4890 decision=1
+1797870251.115 RP_PERF block env=dsp idx=217 kind=dsp_block us=156328 rms=0.0983 score=0.4872 decision=1
+1797870252.150 RP_PERF block env=dsp idx=218 kind=dsp_block us=155094 rms=0.1146 score=0.6682 decision=1
+1797870253.195 RP_PERF block env=dsp idx=219 kind=dsp_block us=152634 rms=0.1596 score=0.8842 decision=1
+1797870253.206 W (245677) rescuepulse: SIREN DETECTED (DSP) [LEFT] [4/4] score=0.88 f0=875Hz lag=-3 maxpcm=27022 block_us=152634
+1797870253.212 I (245677) traffic_ctrl: 🚨 Siren detected: LANE_LEFT (confidence: 0.88)
+1797870253.221 I (245687) traffic_ctrl: Entering CLEARANCE mode: 2s all-red before emergency LANE_LEFT
+1797870254.231 RP_PERF block env=dsp idx=220 kind=dsp_block us=151922 rms=0.1637 score=0.5404 decision=1
+1797870255.263 RP_PERF block env=dsp idx=221 kind=dsp_block us=150396 rms=0.1650 score=0.6390 decision=1
+1797870255.272 I (247737) traffic_ctrl: Entering EMERGENCY mode: LANE_LEFT GREEN (emergency vehicle)
+1797870256.315 RP_PERF block env=dsp idx=222 kind=dsp_block us=151703 rms=0.1544 score=0.4681 decision=1
+1797870257.347 RP_PERF block env=dsp idx=223 kind=dsp_block us=150781 rms=0.1660 score=0.7415 decision=1
+1797870257.359 W (249827) rescuepulse: SIREN DETECTED (DSP) [CENTER] [4/4] score=0.74 f0=625Hz lag=-1 maxpcm=24136 block_us=150781
+1797870257.364 I (249837) traffic_ctrl: 🚨 Siren detected: LANE_CENTER (confidence: 0.74)
+1797870257.374 I (249837) traffic_ctrl: Entering CLEARANCE mode: 2s all-red before emergency LANE_CENTER
+1797870258.384 RP_PERF block env=dsp idx=224 kind=dsp_block us=151178 rms=0.1683 score=0.6314 decision=1
+1797870259.432 RP_PERF block env=dsp idx=225 kind=dsp_block us=150735 rms=0.1763 score=0.6424 decision=1
+1797870259.441 I (251907) traffic_ctrl: Entering EMERGENCY mode: LANE_CENTER GREEN (emergency vehicle)
+1797870260.466 RP_PERF block env=dsp idx=226 kind=dsp_block us=148664 rms=0.1295 score=0.4246 decision=1
+1797870261.503 RP_PERF block env=dsp idx=227 kind=dsp_block us=152050 rms=0.1527 score=0.7411 decision=1
+1797870261.513 W (253987) rescuepulse: SIREN DETECTED (DSP) [CENTER] [4/4] score=0.74 f0=594Hz lag=0 maxpcm=28683 block_us=152050
+1797870261.520 I (253987) traffic_ctrl: 🚨 Siren detected: LANE_CENTER (confidence: 0.74)
+1797870262.553 RP_PERF block env=dsp idx=228 kind=dsp_block us=151152 rms=0.1761 score=0.7987 decision=1
+1797870263.585 RP_PERF block env=dsp idx=229 kind=dsp_block us=148866 rms=0.1417 score=0.8063 decision=1
+1797870264.622 RP_PERF block env=dsp idx=230 kind=dsp_block us=151215 rms=0.1493 score=0.7053 decision=1
+1797870265.669 RP_PERF block env=dsp idx=231 kind=dsp_block us=150438 rms=0.1560 score=0.8732 decision=1
+1797870265.680 W (258147) rescuepulse: SIREN DETECTED (DSP) [CENTER] [4/4] score=0.87 f0=656Hz lag=-1 maxpcm=20449 block_us=150438
+1797870265.688 I (258157) traffic_ctrl: 🚨 Siren detected: LANE_CENTER (confidence: 0.87)
+1797870266.704 RP_PERF block env=dsp idx=232 kind=dsp_block us=149518 rms=0.1562 score=0.7922 decision=1
+1797870267.738 RP_PERF block env=dsp idx=233 kind=dsp_block us=149181 rms=0.1217 score=0.8027 decision=1
+1797870268.789 RP_PERF block env=dsp idx=234 kind=dsp_block us=149851 rms=0.1194 score=0.6168 decision=1
+1797870269.822 RP_PERF block env=dsp idx=235 kind=dsp_block us=150387 rms=0.1197 score=0.4156 decision=1
+1797870269.834 W (262307) rescuepulse: SIREN DETECTED (DSP) [CENTER] [4/4] score=0.42 f0=344Hz lag=1 maxpcm=18423 block_us=150387
+1797870269.841 I (262317) traffic_ctrl: 🚨 Siren detected: LANE_CENTER (confidence: 0.42)
+1797870270.857 RP_PERF block env=dsp idx=236 kind=dsp_block us=148549 rms=0.1323 score=0.3806 decision=1
+1797870271.909 RP_PERF block env=dsp idx=237 kind=dsp_block us=151243 rms=0.1520 score=0.5692 decision=1
+1797870272.942 RP_PERF block env=dsp idx=238 kind=dsp_block us=149303 rms=0.1350 score=0.5415 decision=1
+1797870273.976 RP_PERF block env=dsp idx=239 kind=dsp_block us=149875 rms=0.1357 score=0.8658 decision=1
+1797870273.987 W (266457) rescuepulse: SIREN DETECTED (DSP) [CENTER] [4/4] score=0.87 f0=594Hz lag=1 maxpcm=22790 block_us=149875
+1797870273.994 I (266467) traffic_ctrl: 🚨 Siren detected: LANE_CENTER (confidence: 0.87)
+1797870275.027 RP_PERF block env=dsp idx=240 kind=dsp_block us=149968 rms=0.1293 score=0.6432 decision=1
+1797870276.063 RP_PERF block env=dsp idx=241 kind=dsp_block us=151590 rms=0.1091 score=0.6371 decision=1
+1797870277.098 RP_PERF block env=dsp idx=242 kind=dsp_block us=151560 rms=0.1029 score=0.0538 decision=1
+1797870278.147 RP_PERF block env=dsp idx=243 kind=dsp_block us=153171 rms=0.0813 score=0.0238 decision=0
+1797870278.159 W (270637) rescuepulse: SIREN DETECTED (DSP) [CENTER] [3/4] score=0.02 f0=375Hz lag=0 maxpcm=5384 block_us=153171
+1797870278.166 I (270637) traffic_ctrl: 🚨 Siren detected: LANE_CENTER (confidence: 0.02)
+1797870279.184 RP_PERF block env=dsp idx=244 kind=dsp_block us=153327 rms=0.0470 score=0.0607 decision=0
+1797870280.218 RP_PERF block env=dsp idx=245 kind=dsp_block us=153382 rms=0.0840 score=0.0086 decision=0
+1797870281.268 RP_PERF block env=dsp idx=246 kind=dsp_block us=153618 rms=0.0675 score=0.0351 decision=0
+1797870282.302 RP_PERF block env=dsp idx=247 kind=dsp_block us=154604 rms=0.0732 score=0.0997 decision=0
+1797870282.314 I (274787) rescuepulse: Background Noise (DSP) [0/4] score=0.10 f0=312Hz [RMS L:0.073 R:0.034] block_us=154604
+1797870283.338 RP_PERF block env=dsp idx=248 kind=dsp_block us=153588 rms=0.0394 score=0.0066 decision=0
+1797870284.387 RP_PERF block env=dsp idx=249 kind=dsp_block us=153294 rms=0.0634 score=0.4181 decision=0
+1797870285.422 RP_PERF block env=dsp idx=250 kind=dsp_block us=153828 rms=0.0900 score=0.0853 decision=0
+1797870286.454 RP_PERF block env=dsp idx=251 kind=dsp_block us=153029 rms=0.0871 score=0.9720 decision=1
+1797870286.466 I (278947) rescuepulse: Background Noise (DSP) [1/4] score=0.97 f0=562Hz [RMS L:0.087 R:0.074] block_us=153029
+1797870287.506 RP_PERF block env=dsp idx=252 kind=dsp_block us=153560 rms=0.1006 score=0.7015 decision=1
+1797870288.207 I (280697) traffic_ctrl: No siren for 10056 ms, exiting emergency mode
+1797870288.541 RP_PERF block env=dsp idx=253 kind=dsp_block us=153515 rms=0.0709 score=0.2041 decision=1
+1797870289.576 RP_PERF block env=dsp idx=254 kind=dsp_block us=154101 rms=0.1062 score=0.4428 decision=0
+1797870290.207 I (282697) traffic_ctrl: Entering NORMAL mode: starting with LANE_LEFT GREEN
+1797870290.625 RP_PERF block env=dsp idx=255 kind=dsp_block us=154533 rms=0.1199 score=0.1611 decision=1
+1797870290.636 W (283117) rescuepulse: SIREN DETECTED (DSP) [CENTER] [3/4] score=0.16 f0=656Hz lag=0 maxpcm=16477 block_us=154533
+1797870290.641 I (283117) traffic_ctrl: 🚨 Siren detected: LANE_CENTER (confidence: 0.16)
+1797870290.651 I (283127) traffic_ctrl: Entering CLEARANCE mode: 2s all-red before emergency LANE_CENTER
+1797870291.659 RP_PERF block env=dsp idx=256 kind=dsp_block us=152265 rms=0.1229 score=0.7889 decision=1
+1797870292.693 RP_PERF block env=dsp idx=257 kind=dsp_block us=153307 rms=0.0915 score=0.4719 decision=0
+1797870292.702 I (285187) traffic_ctrl: Entering EMERGENCY mode: LANE_CENTER GREEN (emergency vehicle)
+1797870293.743 RP_PERF block env=dsp idx=258 kind=dsp_block us=152502 rms=0.1170 score=0.8948 decision=0
+1797870294.776 RP_PERF block env=dsp idx=259 kind=dsp_block us=152015 rms=0.0743 score=0.7843 decision=1
+1797870294.787 I (287267) rescuepulse: Background Noise (DSP) [2/4] score=0.78 f0=312Hz [RMS L:0.074 R:0.062] block_us=152015
+1797870295.815 RP_PERF block env=dsp idx=260 kind=dsp_block us=154607 rms=0.1111 score=0.6393 decision=1
+1797870296.863 RP_PERF block env=dsp idx=261 kind=dsp_block us=153736 rms=0.1084 score=0.4839 decision=1
+1797870297.898 RP_PERF block env=dsp idx=262 kind=dsp_block us=153970 rms=0.0851 score=0.9029 decision=1
+1797870298.930 RP_PERF block env=dsp idx=263 kind=dsp_block us=152701 rms=0.1220 score=0.9311 decision=1
+1797870298.941 W (291427) rescuepulse: SIREN DETECTED (DSP) [CENTER] [4/4] score=0.93 f0=594Hz lag=0 maxpcm=12937 block_us=152701
+1797870298.948 I (291427) traffic_ctrl: 🚨 Siren detected: LANE_CENTER (confidence: 0.93)
+1797870299.981 RP_PERF block env=dsp idx=264 kind=dsp_block us=152016 rms=0.0920 score=0.8955 decision=0
+1797870301.014 RP_PERF block env=dsp idx=265 kind=dsp_block us=150978 rms=0.0950 score=0.9872 decision=0
+1797870302.052 RP_PERF block env=dsp idx=266 kind=dsp_block us=154397 rms=0.0841 score=0.7314 decision=1
+1797870303.101 RP_PERF block env=dsp idx=267 kind=dsp_block us=154919 rms=0.0734 score=0.8195 decision=1
+1797870303.112 I (295597) rescuepulse: Background Noise (DSP) [2/4] score=0.82 f0=406Hz [RMS L:0.073 R:0.071] block_us=154919
+1797870304.134 RP_PERF block env=dsp idx=268 kind=dsp_block us=151155 rms=0.0855 score=0.5169 decision=1
+1797870305.170 RP_PERF block env=dsp idx=269 kind=dsp_block us=153145 rms=0.0774 score=0.9323 decision=1
+1797870306.219 RP_PERF block env=dsp idx=270 kind=dsp_block us=151852 rms=0.0767 score=0.7925 decision=1
+1797870307.254 RP_PERF block env=dsp idx=271 kind=dsp_block us=153949 rms=0.0750 score=0.4757 decision=1
+1797870307.265 W (299747) rescuepulse: SIREN DETECTED (DSP) [CENTER] [4/4] score=0.48 f0=438Hz lag=1 maxpcm=12116 block_us=153949
+1797870307.273 I (299757) traffic_ctrl: 🚨 Siren detected: LANE_CENTER (confidence: 0.48)
+1797870308.291 RP_PERF block env=dsp idx=272 kind=dsp_block us=154343 rms=0.0798 score=0.8462 decision=1
+1797870309.340 RP_PERF block env=dsp idx=273 kind=dsp_block us=153931 rms=0.0885 score=0.4866 decision=1
+1797870310.373 RP_PERF block env=dsp idx=274 kind=dsp_block us=152726 rms=0.0659 score=0.8127 decision=1
+1797870311.407 RP_PERF block env=dsp idx=275 kind=dsp_block us=152507 rms=0.0802 score=0.7315 decision=1
+1797870311.417 W (303907) rescuepulse: SIREN DETECTED (DSP) [CENTER] [4/4] score=0.73 f0=344Hz lag=1 maxpcm=9892 block_us=152507
+1797870311.424 I (303907) traffic_ctrl: 🚨 Siren detected: LANE_CENTER (confidence: 0.73)
+1797870312.458 RP_PERF block env=dsp idx=276 kind=dsp_block us=153136 rms=0.0846 score=0.8771 decision=1
+1797870313.493 RP_PERF block env=dsp idx=277 kind=dsp_block us=153820 rms=0.0819 score=1.0000 decision=1
+1797870314.528 RP_PERF block env=dsp idx=278 kind=dsp_block us=154157 rms=0.0581 score=0.0000 decision=1
+1797870316.612 RP_PERF block env=dsp idx=279 kind=dsp_block us=153826 rms=0.0254 score=0.0000 decision=0
+1797870317.647 RP_PERF block env=dsp idx=280 kind=dsp_block us=154034 rms=0.0379 score=0.0781 decision=0
+1797870318.697 RP_PERF block env=dsp idx=281 kind=dsp_block us=153911 rms=0.0356 score=0.0000 decision=0
+1797870319.730 RP_PERF block env=dsp idx=282 kind=dsp_block us=153983 rms=0.0238 score=0.0200 decision=0
+1797870319.742 I (312227) rescuepulse: Background Noise (DSP) [0/4] score=0.02 f0=438Hz [RMS L:0.024 R:0.017] block_us=153983
+1797870320.767 RP_PERF block env=dsp idx=283 kind=dsp_block us=153964 rms=0.0273 score=0.5835 decision=0
+1797870321.467 I (313967) traffic_ctrl: No siren for 10057 ms, exiting emergency mode
+1797870321.816 RP_PERF block env=dsp idx=284 kind=dsp_block us=153940 rms=0.0355 score=0.1275 decision=0
+1797870322.851 RP_PERF block env=dsp idx=285 kind=dsp_block us=154305 rms=0.0875 score=0.1252 decision=0
+1797870323.467 I (315967) traffic_ctrl: Entering NORMAL mode: starting with LANE_LEFT GREEN
+1797870323.884 RP_PERF block env=dsp idx=286 kind=dsp_block us=154102 rms=0.0636 score=0.0111 decision=0
+1797870323.895 I (316387) rescuepulse: Background Noise (DSP) [0/4] score=0.01 f0=594Hz [RMS L:0.064 R:0.044] block_us=154102
+1797870324.936 RP_PERF block env=dsp idx=287 kind=dsp_block us=154153 rms=0.0692 score=0.2235 decision=0
+1797870325.971 RP_PERF block env=dsp idx=288 kind=dsp_block us=155294 rms=0.0374 score=0.3638 decision=0
+1797870327.007 RP_PERF block env=dsp idx=289 kind=dsp_block us=155922 rms=0.0482 score=0.5971 decision=0
+1797870328.054 RP_PERF block env=dsp idx=290 kind=dsp_block us=155306 rms=0.0560 score=0.9606 decision=0
+1797870328.065 I (320557) rescuepulse: Background Noise (DSP) [0/4] score=0.96 f0=344Hz [RMS L:0.056 R:0.041] block_us=155306
+1797870329.090 RP_PERF block env=dsp idx=291 kind=dsp_block us=154649 rms=0.0440 score=0.7859 decision=0
+1797870330.124 RP_PERF block env=dsp idx=292 kind=dsp_block us=154206 rms=0.0428 score=0.3262 decision=0
+1797870331.172 RP_PERF block env=dsp idx=293 kind=dsp_block us=152257 rms=0.0384 score=0.1488 decision=0
+1797870332.206 RP_PERF block env=dsp idx=294 kind=dsp_block us=153521 rms=0.1011 score=0.0552 decision=0
+1797870332.217 I (324707) rescuepulse: Background Noise (DSP) [0/4] score=0.06 f0=438Hz [RMS L:0.101 R:0.043] block_us=153521
+1797870333.243 RP_PERF block env=dsp idx=295 kind=dsp_block us=154215 rms=0.0901 score=0.0132 decision=0
+1797870333.543 I (326047) traffic_ctrl: Normal cycle: LANE_RIGHT now GREEN
+1797870334.293 RP_PERF block env=dsp idx=296 kind=dsp_block us=154769 rms=0.0609 score=0.5468 decision=0
+1797870335.329 RP_PERF block env=dsp idx=297 kind=dsp_block us=155760 rms=0.0763 score=0.4619 decision=0
+1797870336.363 RP_PERF block env=dsp idx=298 kind=dsp_block us=156115 rms=0.0859 score=0.4259 decision=0
+1797870336.374 I (328867) rescuepulse: Background Noise (DSP) [0/4] score=0.43 f0=688Hz [RMS L:0.086 R:0.059] block_us=156115
+1797870337.414 RP_PERF block env=dsp idx=299 kind=dsp_block us=155514 rms=0.0534 score=0.8965 decision=0
+1797870338.448 RP_PERF block env=dsp idx=300 kind=dsp_block us=154950 rms=0.0536 score=0.0248 decision=0
+1797870339.482 RP_PERF block env=dsp idx=301 kind=dsp_block us=154830 rms=0.0404 score=0.2295 decision=0
+1797870340.530 RP_PERF block env=dsp idx=302 kind=dsp_block us=154292 rms=0.0328 score=0.0000 decision=0
+1797870340.541 I (333037) rescuepulse: Background Noise (DSP) [0/4] score=0.00 f0=312Hz [RMS L:0.033 R:0.026] block_us=154292
+1797870341.565 RP_PERF block env=dsp idx=303 kind=dsp_block us=153679 rms=0.0483 score=0.0219 decision=0
+1797870342.600 RP_PERF block env=dsp idx=304 kind=dsp_block us=154155 rms=0.0887 score=1.0000 decision=0
+1797870343.650 RP_PERF block env=dsp idx=305 kind=dsp_block us=155051 rms=0.0689 score=0.3530 decision=0
+1797870343.657 I (336157) traffic_ctrl: Normal cycle: LANE_CENTER now GREEN
+1797870344.686 RP_PERF block env=dsp idx=306 kind=dsp_block us=156527 rms=0.0700 score=0.6245 decision=0
+1797870344.697 I (337197) rescuepulse: Background Noise (DSP) [0/4] score=0.62 f0=531Hz [RMS L:0.070 R:0.044] block_us=156527
+1797870345.722 RP_PERF block env=dsp idx=307 kind=dsp_block us=156231 rms=0.0487 score=0.2476 decision=1
+1797870346.769 RP_PERF block env=dsp idx=308 kind=dsp_block us=154204 rms=0.0787 score=0.0000 decision=1
+1797870347.803 RP_PERF block env=dsp idx=309 kind=dsp_block us=153445 rms=0.0354 score=0.2220 decision=0
+1797870348.838 RP_PERF block env=dsp idx=310 kind=dsp_block us=154465 rms=0.0366 score=0.0000 decision=0
+1797870348.849 I (341347) rescuepulse: Background Noise (DSP) [2/4] score=0.00 f0=438Hz [RMS L:0.037 R:0.027] block_us=154465
+1797870349.887 RP_PERF block env=dsp idx=311 kind=dsp_block us=152245 rms=0.0394 score=0.0903 decision=0
+1797870350.923 RP_PERF block env=dsp idx=312 kind=dsp_block us=154485 rms=0.0702 score=0.0000 decision=0
+1797870351.958 RP_PERF block env=dsp idx=313 kind=dsp_block us=153852 rms=0.0311 score=0.0443 decision=0
+1797870353.006 RP_PERF block env=dsp idx=314 kind=dsp_block us=153842 rms=0.0291 score=0.0000 decision=0
+1797870353.017 I (345517) rescuepulse: Background Noise (DSP) [0/4] score=0.00 f0=344Hz [RMS L:0.029 R:0.024] block_us=153842
+1797870353.807 I (346317) traffic_ctrl: Normal cycle: LANE_LEFT now GREEN
+1797870354.043 RP_PERF block env=dsp idx=315 kind=dsp_block us=154092 rms=0.0270 score=0.0507 decision=0
+1797870355.077 RP_PERF block env=dsp idx=316 kind=dsp_block us=153680 rms=0.0324 score=0.0632 decision=0
+1797870356.127 RP_PERF block env=dsp idx=317 kind=dsp_block us=153696 rms=0.0305 score=0.3342 decision=0
+1797870357.160 RP_PERF block env=dsp idx=318 kind=dsp_block us=154053 rms=0.0501 score=0.0000 decision=0
+1797870357.171 I (349667) rescuepulse: Background Noise (DSP) [0/4] score=0.00 f0=312Hz [RMS L:0.050 R:0.025] block_us=154053
+1797870358.197 RP_PERF block env=dsp idx=319 kind=dsp_block us=154145 rms=0.0556 score=0.0418 decision=0
+1797870359.248 RP_PERF block env=dsp idx=320 kind=dsp_block us=155908 rms=0.0719 score=1.0000 decision=1
+1797870360.283 RP_PERF block env=dsp idx=321 kind=dsp_block us=155875 rms=0.0826 score=0.8175 decision=1
+1797870361.316 RP_PERF block env=dsp idx=322 kind=dsp_block us=156166 rms=0.0858 score=0.8963 decision=1
+1797870361.327 W (353827) rescuepulse: SIREN DETECTED (DSP) [CENTER] [3/4] score=0.90 f0=500Hz lag=1 maxpcm=10627 block_us=156166
+1797870361.333 I (353837) traffic_ctrl: 🚨 Siren detected: LANE_CENTER (confidence: 0.90)
+1797870361.342 I (353837) traffic_ctrl: Entering CLEARANCE mode: 2s all-red before emergency LANE_CENTER
+1797870362.368 RP_PERF block env=dsp idx=323 kind=dsp_block us=156697 rms=0.1146 score=0.2285 decision=1
+1797870363.400 RP_PERF block env=dsp idx=324 kind=dsp_block us=155431 rms=0.0921 score=0.4374 decision=1
+1797870363.409 I (355907) traffic_ctrl: Entering EMERGENCY mode: LANE_CENTER GREEN (emergency vehicle)
+1797870364.437 RP_PERF block env=dsp idx=325 kind=dsp_block us=155770 rms=0.0683 score=0.9505 decision=1
+1797870365.485 RP_PERF block env=dsp idx=326 kind=dsp_block us=155876 rms=0.0741 score=0.8341 decision=1
+1797870365.496 W (357997) rescuepulse: SIREN DETECTED (DSP) [CENTER] [4/4] score=0.83 f0=625Hz lag=1 maxpcm=8927 block_us=155876
+1797870365.503 I (358007) traffic_ctrl: 🚨 Siren detected: LANE_CENTER (confidence: 0.83)
+1797870366.522 RP_PERF block env=dsp idx=327 kind=dsp_block us=156191 rms=0.0735 score=0.4631 decision=1
+1797870367.556 RP_PERF block env=dsp idx=328 kind=dsp_block us=156239 rms=0.0833 score=1.0000 decision=0
+1797870368.606 RP_PERF block env=dsp idx=329 kind=dsp_block us=156152 rms=0.0977 score=0.7350 decision=0
+1797870369.638 RP_PERF block env=dsp idx=330 kind=dsp_block us=155516 rms=0.1017 score=0.2520 decision=0
+1797870369.650 I (362147) rescuepulse: Background Noise (DSP) [1/4] score=0.25 f0=500Hz [RMS L:0.102 R:0.041] block_us=155516
+1797870370.675 RP_PERF block env=dsp idx=331 kind=dsp_block us=155394 rms=0.0610 score=0.3613 decision=0
+1797870371.724 RP_PERF block env=dsp idx=332 kind=dsp_block us=155041 rms=0.0632 score=0.9688 decision=0
+1797870372.759 RP_PERF block env=dsp idx=333 kind=dsp_block us=155703 rms=0.0831 score=0.3816 decision=0
+1797870373.793 RP_PERF block env=dsp idx=334 kind=dsp_block us=156158 rms=0.0822 score=0.3415 decision=0
+1797870373.804 I (366307) rescuepulse: Background Noise (DSP) [0/4] score=0.34 f0=562Hz [RMS L:0.082 R:0.051] block_us=156158
+1797870374.844 RP_PERF block env=dsp idx=335 kind=dsp_block us=155930 rms=0.0515 score=0.8946 decision=0
+1797870375.543 I (368057) traffic_ctrl: No siren for 10053 ms, exiting emergency mode
+1797870375.879 RP_PERF block env=dsp idx=336 kind=dsp_block us=156077 rms=0.0529 score=0.6439 decision=0
+1797870376.914 RP_PERF block env=dsp idx=337 kind=dsp_block us=155950 rms=0.0560 score=0.6118 decision=0
+1797870377.543 I (370057) traffic_ctrl: Entering NORMAL mode: starting with LANE_LEFT GREEN
+1797870377.961 RP_PERF block env=dsp idx=338 kind=dsp_block us=155494 rms=0.0771 score=0.8716 decision=0
+1797870377.973 I (370477) rescuepulse: Background Noise (DSP) [0/4] score=0.87 f0=312Hz [RMS L:0.077 R:0.046] block_us=155494
+1797870378.997 RP_PERF block env=dsp idx=339 kind=dsp_block us=155097 rms=0.0705 score=0.5847 decision=0
+1797870380.032 RP_PERF block env=dsp idx=340 kind=dsp_block us=155055 rms=0.0485 score=0.9440 decision=0
+1797870381.082 RP_PERF block env=dsp idx=341 kind=dsp_block us=155070 rms=0.0916 score=0.9467 decision=0
+1797870382.116 RP_PERF block env=dsp idx=342 kind=dsp_block us=155693 rms=0.0725 score=0.8375 decision=0
+1797870382.127 I (374627) rescuepulse: Background Noise (DSP) [0/4] score=0.84 f0=344Hz [RMS L:0.072 R:0.041] block_us=155693
+1797870383.152 RP_PERF block env=dsp idx=343 kind=dsp_block us=155971 rms=0.0596 score=0.7873 decision=0
+1797870384.201 RP_PERF block env=dsp idx=344 kind=dsp_block us=154936 rms=0.0990 score=0.0181 decision=0
+1797870385.236 RP_PERF block env=dsp idx=345 kind=dsp_block us=155679 rms=0.0970 score=0.8123 decision=0
+1797870386.271 RP_PERF block env=dsp idx=346 kind=dsp_block us=156703 rms=0.0672 score=0.6292 decision=0
+1797870386.282 I (378787) rescuepulse: Background Noise (DSP) [0/4] score=0.63 f0=531Hz [RMS L:0.067 R:0.045] block_us=156703
+1797870387.322 RP_PERF block env=dsp idx=347 kind=dsp_block us=156845 rms=0.0826 score=0.3870 decision=1
+1797870387.719 I (380237) traffic_ctrl: Normal cycle: LANE_RIGHT now GREEN
+1797870388.355 RP_PERF block env=dsp idx=348 kind=dsp_block us=154890 rms=0.0853 score=0.0647 decision=1
+1797870389.388 RP_PERF block env=dsp idx=349 kind=dsp_block us=153428 rms=0.0448 score=0.0467 decision=0
+1797870390.437 RP_PERF block env=dsp idx=350 kind=dsp_block us=153479 rms=0.0731 score=0.1144 decision=0
+1797870390.448 I (382957) rescuepulse: Background Noise (DSP) [2/4] score=0.11 f0=312Hz [RMS L:0.073 R:0.027] block_us=153479
+1797870391.473 RP_PERF block env=dsp idx=351 kind=dsp_block us=153266 rms=0.0946 score=0.5392 decision=0
+1797870392.507 RP_PERF block env=dsp idx=352 kind=dsp_block us=152574 rms=0.0865 score=0.2162 decision=1
+1797870393.556 RP_PERF block env=dsp idx=353 kind=dsp_block us=152130 rms=0.0637 score=0.9631 decision=1
+1797870394.590 RP_PERF block env=dsp idx=354 kind=dsp_block us=152908 rms=0.0531 score=0.1280 decision=1
+1797870394.601 W (387107) rescuepulse: SIREN DETECTED (DSP) [CENTER] [3/4] score=0.13 f0=312Hz lag=0 maxpcm=6824 block_us=152908
+1797870394.607 I (387117) traffic_ctrl: 🚨 Siren detected: LANE_CENTER (confidence: 0.13)
+1797870394.616 I (387117) traffic_ctrl: Entering CLEARANCE mode: 2s all-red before emergency LANE_CENTER
+1797870395.628 RP_PERF block env=dsp idx=355 kind=dsp_block us=154812 rms=0.1080 score=0.4715 decision=0
+1797870396.675 RP_PERF block env=dsp idx=356 kind=dsp_block us=153496 rms=0.1128 score=0.8363 decision=1
+1797870396.684 I (389197) traffic_ctrl: Entering EMERGENCY mode: LANE_CENTER GREEN (emergency vehicle)
+1797870397.709 RP_PERF block env=dsp idx=357 kind=dsp_block us=151296 rms=0.1767 score=0.8632 decision=1
+1797870398.745 RP_PERF block env=dsp idx=358 kind=dsp_block us=152513 rms=0.1570 score=0.8245 decision=1
+1797870398.755 W (391267) rescuepulse: SIREN DETECTED (DSP) [CENTER] [3/4] score=0.82 f0=562Hz lag=1 maxpcm=19105 block_us=152513
+1797870398.762 I (391267) traffic_ctrl: 🚨 Siren detected: LANE_CENTER (confidence: 0.82)
+1797870399.795 RP_PERF block env=dsp idx=359 kind=dsp_block us=152071 rms=0.1390 score=0.8578 decision=1
+1797870400.830 RP_PERF block env=dsp idx=360 kind=dsp_block us=153140 rms=0.1453 score=0.8197 decision=1
+1797870401.864 RP_PERF block env=dsp idx=361 kind=dsp_block us=151960 rms=0.1570 score=0.9028 decision=1
+1797870402.911 RP_PERF block env=dsp idx=362 kind=dsp_block us=151061 rms=0.1733 score=0.8531 decision=1
+1797870402.922 W (395427) rescuepulse: SIREN DETECTED (DSP) [LEFT] [4/4] score=0.85 f0=688Hz lag=-26 maxpcm=26919 block_us=151061
+1797870402.928 I (395437) traffic_ctrl: 🚨 Siren detected: LANE_LEFT (confidence: 0.85)
+1797870402.937 I (395447) traffic_ctrl: Entering CLEARANCE mode: 2s all-red before emergency LANE_LEFT
+1797870403.947 RP_PERF block env=dsp idx=363 kind=dsp_block us=150115 rms=0.1490 score=0.8553 decision=1
+1797870404.979 RP_PERF block env=dsp idx=364 kind=dsp_block us=149385 rms=0.2071 score=1.0000 decision=0
+1797870404.988 I (397497) traffic_ctrl: Entering EMERGENCY mode: LANE_LEFT GREEN (emergency vehicle)
+1797870406.032 RP_PERF block env=dsp idx=365 kind=dsp_block us=150706 rms=0.2964 score=0.8754 decision=0
+1797870407.066 RP_PERF block env=dsp idx=366 kind=dsp_block us=151842 rms=0.1751 score=0.8942 decision=1
+1797870407.077 I (399587) rescuepulse: Background Noise (DSP) [2/4] score=0.89 f0=625Hz [RMS L:0.175 R:0.125] block_us=151842
+1797870408.102 RP_PERF block env=dsp idx=367 kind=dsp_block us=151322 rms=0.1762 score=0.6496 decision=0
+1797870409.152 RP_PERF block env=dsp idx=368 kind=dsp_block us=151475 rms=0.1438 score=0.9460 decision=0
+1797870410.189 RP_PERF block env=dsp idx=369 kind=dsp_block us=153350 rms=0.1474 score=0.9360 decision=0
+1797870411.219 RP_PERF block env=dsp idx=370 kind=dsp_block us=150459 rms=0.1504 score=0.8671 decision=1
+1797870411.230 I (403737) rescuepulse: Background Noise (DSP) [1/4] score=0.87 f0=656Hz [RMS L:0.150 R:0.126] block_us=150459
+1797870412.267 RP_PERF block env=dsp idx=371 kind=dsp_block us=146991 rms=0.1516 score=0.9335 decision=1
+1797870412.965 I (405487) traffic_ctrl: No siren for 10048 ms, exiting emergency mode
+1797870413.304 RP_PERF block env=dsp idx=372 kind=dsp_block us=149788 rms=0.2577 score=0.8074 decision=1
+1797870414.340 RP_PERF block env=dsp idx=373 kind=dsp_block us=150809 rms=0.1530 score=0.8630 decision=1
+1797870414.965 I (407487) traffic_ctrl: Entering NORMAL mode: starting with LANE_LEFT GREEN
+1797870415.388 RP_PERF block env=dsp idx=374 kind=dsp_block us=150232 rms=0.1629 score=0.9139 decision=1
+1797870415.399 W (407907) rescuepulse: SIREN DETECTED (DSP) [RIGHT] [4/4] score=0.91 f0=312Hz lag=26 maxpcm=19605 block_us=150232
+1797870415.405 I (407917) traffic_ctrl: 🚨 Siren detected: LANE_RIGHT (confidence: 0.91)
+1797870415.414 I (407927) traffic_ctrl: Entering CLEARANCE mode: 2s all-red before emergency LANE_RIGHT
+1797870416.422 RP_PERF block env=dsp idx=375 kind=dsp_block us=147492 rms=0.1568 score=0.9685 decision=1
+1797870417.455 RP_PERF block env=dsp idx=376 kind=dsp_block us=147580 rms=0.1993 score=0.7900 decision=1
+1797870417.464 I (409977) traffic_ctrl: Entering EMERGENCY mode: LANE_RIGHT GREEN (emergency vehicle)
+1797870418.510 RP_PERF block env=dsp idx=377 kind=dsp_block us=151079 rms=0.1302 score=0.7756 decision=1
+1797870419.543 RP_PERF block env=dsp idx=378 kind=dsp_block us=150825 rms=0.1460 score=0.7608 decision=1
+1797870419.554 W (412067) rescuepulse: SIREN DETECTED (DSP) [CENTER] [4/4] score=0.76 f0=625Hz lag=0 maxpcm=16989 block_us=150825
+1797870419.559 I (412077) traffic_ctrl: 🚨 Siren detected: LANE_CENTER (confidence: 0.76)
+1797870419.569 I (412077) traffic_ctrl: Entering CLEARANCE mode: 2s all-red before emergency LANE_CENTER
+1797870420.580 RP_PERF block env=dsp idx=379 kind=dsp_block us=151812 rms=0.2485 score=0.8287 decision=1
+1797870421.628 RP_PERF block env=dsp idx=380 kind=dsp_block us=151525 rms=0.1542 score=0.9082 decision=1
+1797870421.637 I (414157) traffic_ctrl: Entering EMERGENCY mode: LANE_CENTER GREEN (emergency vehicle)
+1797870422.666 RP_PERF block env=dsp idx=381 kind=dsp_block us=153072 rms=0.1846 score=0.4897 decision=1
+1797870423.698 RP_PERF block env=dsp idx=382 kind=dsp_block us=151803 rms=0.1295 score=0.7791 decision=1
+1797870423.709 W (416227) rescuepulse: SIREN DETECTED (DSP) [CENTER] [4/4] score=0.78 f0=344Hz lag=0 maxpcm=15710 block_us=151803
+1797870423.716 I (416227) traffic_ctrl: 🚨 Siren detected: LANE_CENTER (confidence: 0.78)
+1797870424.751 RP_PERF block env=dsp idx=383 kind=dsp_block us=153231 rms=0.1581 score=0.4746 decision=1
+1797870425.786 RP_PERF block env=dsp idx=384 kind=dsp_block us=154060 rms=0.0273 score=0.0000 decision=0
+1797870426.821 RP_PERF block env=dsp idx=385 kind=dsp_block us=154025 rms=0.0351 score=0.2365 decision=0
+1797870427.869 RP_PERF block env=dsp idx=386 kind=dsp_block us=153883 rms=0.0499 score=0.0045 decision=0
+1797870427.880 I (420397) rescuepulse: Background Noise (DSP) [1/4] score=0.00 f0=344Hz [RMS L:0.050 R:0.033] block_us=153883
+1797870428.906 RP_PERF block env=dsp idx=387 kind=dsp_block us=153927 rms=0.0519 score=0.2955 decision=0
+1797870429.939 RP_PERF block env=dsp idx=388 kind=dsp_block us=152523 rms=0.0266 score=0.0000 decision=0
+1797870430.991 RP_PERF block env=dsp idx=389 kind=dsp_block us=155304 rms=0.0639 score=0.0118 decision=0
+1797870432.021 RP_PERF block env=dsp idx=390 kind=dsp_block us=151644 rms=0.0867 score=0.3482 decision=0
+1797870432.032 I (424547) rescuepulse: Background Noise (DSP) [0/4] score=0.35 f0=531Hz [RMS L:0.087 R:0.059] block_us=151644
+1797870433.060 RP_PERF block env=dsp idx=391 kind=dsp_block us=153761 rms=0.1340 score=0.7584 decision=1
+1797870433.761 I (426287) traffic_ctrl: No siren for 10057 ms, exiting emergency mode
+1797870434.111 RP_PERF block env=dsp idx=392 kind=dsp_block us=155833 rms=0.1195 score=0.7752 decision=1
+1797870435.145 RP_PERF block env=dsp idx=393 kind=dsp_block us=154491 rms=0.1224 score=0.8033 decision=1
+1797870435.761 I (428287) traffic_ctrl: Entering NORMAL mode: starting with LANE_LEFT GREEN
+1797870436.179 RP_PERF block env=dsp idx=394 kind=dsp_block us=155191 rms=0.1345 score=0.5086 decision=1
+1797870436.190 W (428707) rescuepulse: SIREN DETECTED (DSP) [RIGHT] [4/4] score=0.51 f0=562Hz lag=7 maxpcm=15508 block_us=155191
+1797870436.196 I (428717) traffic_ctrl: 🚨 Siren detected: LANE_RIGHT (confidence: 0.51)
+1797870436.205 I (428717) traffic_ctrl: Entering CLEARANCE mode: 2s all-red before emergency LANE_RIGHT
+1797870437.230 RP_PERF block env=dsp idx=395 kind=dsp_block us=154626 rms=0.1288 score=0.1997 decision=1
+1797870438.264 RP_PERF block env=dsp idx=396 kind=dsp_block us=155539 rms=0.1340 score=0.8778 decision=1
+1797870438.273 I (430787) traffic_ctrl: Entering EMERGENCY mode: LANE_RIGHT GREEN (emergency vehicle)
+1797870439.299 RP_PERF block env=dsp idx=397 kind=dsp_block us=154527 rms=0.1294 score=0.5899 decision=1
+1797870440.345 RP_PERF block env=dsp idx=398 kind=dsp_block us=152117 rms=0.1253 score=0.6578 decision=1
+1797870440.356 W (432877) rescuepulse: SIREN DETECTED (DSP) [RIGHT] [4/4] score=0.66 f0=656Hz lag=27 maxpcm=15081 block_us=152117
+1797870440.363 I (432877) traffic_ctrl: 🚨 Siren detected: LANE_RIGHT (confidence: 0.66)
+1797870441.382 RP_PERF block env=dsp idx=399 kind=dsp_block us=153137 rms=0.1354 score=0.6514 decision=1
+1797870442.416 RP_PERF block env=dsp idx=400 kind=dsp_block us=152120 rms=0.1458 score=0.5238 decision=1
+1797870443.466 RP_PERF block env=dsp idx=401 kind=dsp_block us=151898 rms=0.1316 score=0.5593 decision=1
+1797870444.499 RP_PERF block env=dsp idx=402 kind=dsp_block us=151751 rms=0.1438 score=0.3483 decision=1
+1797870444.510 W (437027) rescuepulse: SIREN DETECTED (DSP) [LEFT] [4/4] score=0.35 f0=1094Hz lag=-24 maxpcm=20583 block_us=151751
+1797870444.516 I (437037) traffic_ctrl: 🚨 Siren detected: LANE_LEFT (confidence: 0.35)
+1797870444.525 I (437037) traffic_ctrl: Entering CLEARANCE mode: 2s all-red before emergency LANE_LEFT
+1797870445.535 RP_PERF block env=dsp idx=403 kind=dsp_block us=151582 rms=0.1382 score=0.8202 decision=1
+1797870446.583 RP_PERF block env=dsp idx=404 kind=dsp_block us=151332 rms=0.1261 score=0.4964 decision=1
+1797870446.592 I (439107) traffic_ctrl: Entering EMERGENCY mode: LANE_LEFT GREEN (emergency vehicle)
+1797870447.617 RP_PERF block env=dsp idx=405 kind=dsp_block us=149193 rms=0.1157 score=0.3983 decision=1
+1797870448.652 RP_PERF block env=dsp idx=406 kind=dsp_block us=150666 rms=0.1191 score=0.4227 decision=1
+1797870448.663 W (441177) rescuepulse: SIREN DETECTED (DSP) [CENTER] [4/4] score=0.42 f0=375Hz lag=-2 maxpcm=15805 block_us=150666
+1797870448.669 I (441187) traffic_ctrl: 🚨 Siren detected: LANE_CENTER (confidence: 0.42)
+1797870448.678 I (441197) traffic_ctrl: Entering CLEARANCE mode: 2s all-red before emergency LANE_CENTER
+1797870449.702 RP_PERF block env=dsp idx=407 kind=dsp_block us=149423 rms=0.0993 score=0.3713 decision=1
+1797870450.735 RP_PERF block env=dsp idx=408 kind=dsp_block us=149469 rms=0.1231 score=0.6784 decision=1
+1797870450.745 I (443267) traffic_ctrl: Entering EMERGENCY mode: LANE_CENTER GREEN (emergency vehicle)
+1797870451.773 RP_PERF block env=dsp idx=409 kind=dsp_block us=150446 rms=0.0962 score=0.5641 decision=1
+1797870452.820 RP_PERF block env=dsp idx=410 kind=dsp_block us=149871 rms=0.1006 score=0.7390 decision=1
+1797870452.832 W (445347) rescuepulse: SIREN DETECTED (DSP) [LEFT] [4/4] score=0.74 f0=562Hz lag=-28 maxpcm=15941 block_us=149871
+1797870452.837 I (445357) traffic_ctrl: 🚨 Siren detected: LANE_LEFT (confidence: 0.74)
+1797870452.846 I (445367) traffic_ctrl: Entering CLEARANCE mode: 2s all-red before emergency LANE_LEFT
+1797870453.857 RP_PERF block env=dsp idx=411 kind=dsp_block us=149950 rms=0.1274 score=0.7786 decision=1
+1797870454.889 RP_PERF block env=dsp idx=412 kind=dsp_block us=148742 rms=0.1532 score=0.7956 decision=1
+1797870454.898 I (447417) traffic_ctrl: Entering EMERGENCY mode: LANE_LEFT GREEN (emergency vehicle)
+1797870455.942 RP_PERF block env=dsp idx=413 kind=dsp_block us=150802 rms=0.0995 score=0.5142 decision=0
+1797870456.975 RP_PERF block env=dsp idx=414 kind=dsp_block us=149925 rms=0.1444 score=0.2259 decision=1
+1797870456.986 W (449507) rescuepulse: SIREN DETECTED (DSP) [LEFT] [3/4] score=0.23 f0=844Hz lag=-25 maxpcm=19762 block_us=149925
+1797870456.993 I (449517) traffic_ctrl: 🚨 Siren detected: LANE_LEFT (confidence: 0.23)
+1797870458.011 RP_PERF block env=dsp idx=415 kind=dsp_block us=149667 rms=0.1148 score=0.5840 decision=1
+1797870459.060 RP_PERF block env=dsp idx=416 kind=dsp_block us=149338 rms=0.1357 score=0.3628 decision=1
+1797870460.095 RP_PERF block env=dsp idx=417 kind=dsp_block us=148971 rms=0.1232 score=0.7467 decision=0
+1797870461.128 RP_PERF block env=dsp idx=418 kind=dsp_block us=148530 rms=0.1047 score=0.6085 decision=1
+1797870461.139 W (453657) rescuepulse: SIREN DETECTED (DSP) [CENTER] [3/4] score=0.61 f0=500Hz lag=-2 maxpcm=13804 block_us=148530
+1797870461.144 I (453667) traffic_ctrl: 🚨 Siren detected: LANE_CENTER (confidence: 0.61)
+1797870461.154 I (453677) traffic_ctrl: Entering CLEARANCE mode: 2s all-red before emergency LANE_CENTER
+1797870462.184 RP_PERF block env=dsp idx=419 kind=dsp_block us=152956 rms=0.0829 score=0.0041 decision=1
+1797870463.218 RP_PERF block env=dsp idx=420 kind=dsp_block us=153759 rms=0.0596 score=0.2787 decision=0
+1797870463.227 I (455747) traffic_ctrl: Entering EMERGENCY mode: LANE_CENTER GREEN (emergency vehicle)
+1797870464.252 RP_PERF block env=dsp idx=421 kind=dsp_block us=151820 rms=0.0947 score=0.0018 decision=0
+1797870465.302 RP_PERF block env=dsp idx=422 kind=dsp_block us=153213 rms=0.1067 score=0.7627 decision=0
+1797870465.313 I (457837) rescuepulse: Background Noise (DSP) [1/4] score=0.76 f0=531Hz [RMS L:0.107 R:0.049] block_us=153213
+1797870466.338 RP_PERF block env=dsp idx=423 kind=dsp_block us=153220 rms=0.0898 score=0.8739 decision=0
+1797870467.374 RP_PERF block env=dsp idx=424 kind=dsp_block us=154095 rms=0.0527 score=0.3264 decision=0
+1797870468.423 RP_PERF block env=dsp idx=425 kind=dsp_block us=153397 rms=0.0879 score=0.6504 decision=0
+1797870469.456 RP_PERF block env=dsp idx=426 kind=dsp_block us=153545 rms=0.0390 score=0.0560 decision=0
+1797870469.468 I (461987) rescuepulse: Background Noise (DSP) [0/4] score=0.06 f0=312Hz [RMS L:0.039 R:0.023] block_us=153545
+1797870470.492 RP_PERF block env=dsp idx=427 kind=dsp_block us=153018 rms=0.1018 score=0.3517 decision=0
+1797870471.194 I (463727) traffic_ctrl: No siren for 10061 ms, exiting emergency mode
+1797870471.541 RP_PERF block env=dsp idx=428 kind=dsp_block us=151699 rms=0.1397 score=0.7687 decision=1
+1797870472.575 RP_PERF block env=dsp idx=429 kind=dsp_block us=151102 rms=0.1451 score=0.6694 decision=1
+1797870473.195 I (465727) traffic_ctrl: Entering NORMAL mode: starting with LANE_LEFT GREEN
+1797870473.607 RP_PERF block env=dsp idx=430 kind=dsp_block us=149824 rms=0.1286 score=0.7713 decision=1
+1797870473.618 W (466137) rescuepulse: SIREN DETECTED (DSP) [CENTER] [3/4] score=0.77 f0=656Hz lag=1 maxpcm=15151 block_us=149824
+1797870473.624 I (466147) traffic_ctrl: 🚨 Siren detected: LANE_CENTER (confidence: 0.77)
+1797870473.633 I (466157) traffic_ctrl: Entering CLEARANCE mode: 2s all-red before emergency LANE_CENTER
+1797870474.661 RP_PERF block env=dsp idx=431 kind=dsp_block us=152353 rms=0.1394 score=0.8786 decision=1
+1797870475.692 RP_PERF block env=dsp idx=432 kind=dsp_block us=150249 rms=0.1131 score=0.6485 decision=1
+1797870475.701 I (468227) traffic_ctrl: Entering EMERGENCY mode: LANE_CENTER GREEN (emergency vehicle)
+1797870476.728 RP_PERF block env=dsp idx=433 kind=dsp_block us=149373 rms=0.1115 score=0.6057 decision=1
+1797870477.776 RP_PERF block env=dsp idx=434 kind=dsp_block us=149288 rms=0.1309 score=0.5001 decision=1
+1797870477.787 W (470307) rescuepulse: SIREN DETECTED (DSP) [RIGHT] [4/4] score=0.50 f0=531Hz lag=27 maxpcm=19394 block_us=149288
+1797870477.792 I (470317) traffic_ctrl: 🚨 Siren detected: LANE_RIGHT (confidence: 0.50)
+1797870477.802 I (470327) traffic_ctrl: Entering CLEARANCE mode: 2s all-red before emergency LANE_RIGHT
+1797870478.814 RP_PERF block env=dsp idx=435 kind=dsp_block us=151253 rms=0.1465 score=1.0000 decision=1
+1797870479.849 RP_PERF block env=dsp idx=436 kind=dsp_block us=153483 rms=0.2037 score=1.0000 decision=1
+1797870479.859 I (472387) traffic_ctrl: Entering EMERGENCY mode: LANE_RIGHT GREEN (emergency vehicle)
+1797870480.901 RP_PERF block env=dsp idx=437 kind=dsp_block us=153627 rms=0.1535 score=0.8988 decision=1
+1797870481.931 RP_PERF block env=dsp idx=438 kind=dsp_block us=149969 rms=0.1668 score=0.7408 decision=1
+1797870481.942 W (474467) rescuepulse: SIREN DETECTED (DSP) [CENTER] [4/4] score=0.74 f0=594Hz lag=-2 maxpcm=21017 block_us=149969
+1797870481.947 I (474477) traffic_ctrl: 🚨 Siren detected: LANE_CENTER (confidence: 0.74)
+1797870481.957 I (474477) traffic_ctrl: Entering CLEARANCE mode: 2s all-red before emergency LANE_CENTER
+1797870482.968 RP_PERF block env=dsp idx=439 kind=dsp_block us=150331 rms=0.1378 score=0.7741 decision=1
+1797870484.013 RP_PERF block env=dsp idx=440 kind=dsp_block us=147086 rms=0.1192 score=0.7391 decision=1
+1797870484.022 I (476547) traffic_ctrl: Entering EMERGENCY mode: LANE_CENTER GREEN (emergency vehicle)
+1797870485.048 RP_PERF block env=dsp idx=441 kind=dsp_block us=146670 rms=0.1238 score=0.5898 decision=1
+1797870486.082 RP_PERF block env=dsp idx=442 kind=dsp_block us=146814 rms=0.1064 score=0.6248 decision=1
+1797870486.093 W (478617) rescuepulse: SIREN DETECTED (DSP) [CENTER] [4/4] score=0.62 f0=500Hz lag=0 maxpcm=14551 block_us=146814
+1797870486.100 I (478627) traffic_ctrl: 🚨 Siren detected: LANE_CENTER (confidence: 0.62)
+1797870487.134 RP_PERF block env=dsp idx=443 kind=dsp_block us=146901 rms=0.1182 score=0.4634 decision=1
+1797870488.168 RP_PERF block env=dsp idx=444 kind=dsp_block us=147256 rms=0.1094 score=0.7732 decision=1
+1797870489.203 RP_PERF block env=dsp idx=445 kind=dsp_block us=146815 rms=0.1138 score=0.6460 decision=1
+1797870490.251 RP_PERF block env=dsp idx=446 kind=dsp_block us=146138 rms=0.1168 score=0.6230 decision=1
+1797870490.262 W (482787) rescuepulse: SIREN DETECTED (DSP) [CENTER] [4/4] score=0.62 f0=594Hz lag=0 maxpcm=19168 block_us=146138
+1797870490.269 I (482797) traffic_ctrl: 🚨 Siren detected: LANE_CENTER (confidence: 0.62)
+1797870491.287 RP_PERF block env=dsp idx=447 kind=dsp_block us=146366 rms=0.1118 score=0.7474 decision=1
+1797870492.322 RP_PERF block env=dsp idx=448 kind=dsp_block us=146597 rms=0.1165 score=0.7611 decision=1
+1797870493.377 RP_PERF block env=dsp idx=449 kind=dsp_block us=151388 rms=0.1122 score=0.8508 decision=1
+1797870494.405 RP_PERF block env=dsp idx=450 kind=dsp_block us=146261 rms=0.1088 score=0.8850 decision=1
+1797870494.416 W (486937) rescuepulse: SIREN DETECTED (DSP) [CENTER] [4/4] score=0.88 f0=344Hz lag=0 maxpcm=16363 block_us=146261
+1797870494.423 I (486947) traffic_ctrl: 🚨 Siren detected: LANE_CENTER (confidence: 0.88)
+1797870495.443 RP_PERF block env=dsp idx=451 kind=dsp_block us=147151 rms=0.1003 score=0.5496 decision=1
+1797870496.491 RP_PERF block env=dsp idx=452 kind=dsp_block us=146393 rms=0.0983 score=0.5099 decision=1
+1797870497.526 RP_PERF block env=dsp idx=453 kind=dsp_block us=146497 rms=0.1082 score=0.0214 decision=1
+1797870498.560 RP_PERF block env=dsp idx=454 kind=dsp_block us=146597 rms=0.1190 score=0.7285 decision=1
+1797870498.571 W (491097) rescuepulse: SIREN DETECTED (DSP) [CENTER] [4/4] score=0.73 f0=625Hz lag=0 maxpcm=17012 block_us=146597
+1797870498.578 I (491107) traffic_ctrl: 🚨 Siren detected: LANE_CENTER (confidence: 0.73)
+1797870499.616 RP_PERF block env=dsp idx=455 kind=dsp_block us=151724 rms=0.0310 score=0.0245 decision=1
+1797870500.653 RP_PERF block env=dsp idx=456 kind=dsp_block us=153438 rms=0.0510 score=0.0307 decision=0
+1797870501.688 RP_PERF block env=dsp idx=457 kind=dsp_block us=153567 rms=0.0722 score=0.0890 decision=0
+1797870502.736 RP_PERF block env=dsp idx=458 kind=dsp_block us=153465 rms=0.0576 score=0.2970 decision=0
+1797870502.747 I (495277) rescuepulse: Background Noise (DSP) [1/4] score=0.30 f0=406Hz [RMS L:0.058 R:0.034] block_us=153465
+1797870503.773 RP_PERF block env=dsp idx=459 kind=dsp_block us=153488 rms=0.0374 score=0.0229 decision=0
+1797870504.807 RP_PERF block env=dsp idx=460 kind=dsp_block us=153493 rms=0.0562 score=0.0301 decision=0
+1797870505.857 RP_PERF block env=dsp idx=461 kind=dsp_block us=153355 rms=0.1043 score=0.0695 decision=0
+1797870506.890 RP_PERF block env=dsp idx=462 kind=dsp_block us=153068 rms=0.1224 score=0.5242 decision=0
+1797870506.901 I (499427) rescuepulse: Background Noise (DSP) [0/4] score=0.52 f0=562Hz [RMS L:0.122 R:0.100] block_us=153068
+1797870507.926 RP_PERF block env=dsp idx=463 kind=dsp_block us=152573 rms=0.1348 score=0.6150 decision=1
+1797870508.628 I (501167) traffic_ctrl: No siren for 10063 ms, exiting emergency mode
+1797870508.976 RP_PERF block env=dsp idx=464 kind=dsp_block us=152418 rms=0.1627 score=1.0000 decision=1
+1797870510.010 RP_PERF block env=dsp idx=465 kind=dsp_block us=151927 rms=0.1166 score=0.8983 decision=1
+1797870510.628 I (503167) traffic_ctrl: Entering NORMAL mode: starting with LANE_LEFT GREEN
+1797870511.042 RP_PERF block env=dsp idx=466 kind=dsp_block us=150953 rms=0.0931 score=0.5834 decision=1
+1797870511.053 W (503577) rescuepulse: SIREN DETECTED (DSP) [CENTER] [4/4] score=0.58 f0=719Hz lag=1 maxpcm=13556 block_us=150953
+1797870511.059 I (503587) traffic_ctrl: 🚨 Siren detected: LANE_CENTER (confidence: 0.58)
+1797870511.069 I (503597) traffic_ctrl: Entering CLEARANCE mode: 2s all-red before emergency LANE_CENTER
+1797870512.095 RP_PERF block env=dsp idx=467 kind=dsp_block us=151770 rms=0.1387 score=0.3266 decision=1
+1797870513.128 RP_PERF block env=dsp idx=468 kind=dsp_block us=151816 rms=0.1165 score=0.6746 decision=1
+1797870513.137 I (505667) traffic_ctrl: Entering EMERGENCY mode: LANE_CENTER GREEN (emergency vehicle)
+1797870514.164 RP_PERF block env=dsp idx=469 kind=dsp_block us=151886 rms=0.1174 score=0.4510 decision=1
+1797870515.212 RP_PERF block env=dsp idx=470 kind=dsp_block us=151101 rms=0.0911 score=0.8615 decision=1
+1797870515.223 W (507747) rescuepulse: SIREN DETECTED (DSP) [CENTER] [4/4] score=0.86 f0=625Hz lag=1 maxpcm=15401 block_us=151101
+1797870515.230 I (507757) traffic_ctrl: 🚨 Siren detected: LANE_CENTER (confidence: 0.86)
+1797870516.249 RP_PERF block env=dsp idx=471 kind=dsp_block us=151853 rms=0.1336 score=0.8618 decision=1
+1797870517.285 RP_PERF block env=dsp idx=472 kind=dsp_block us=153253 rms=0.1401 score=0.6572 decision=1
+1797870518.334 RP_PERF block env=dsp idx=473 kind=dsp_block us=152448 rms=0.1213 score=0.8468 decision=1
+1797870519.368 RP_PERF block env=dsp idx=474 kind=dsp_block us=152493 rms=0.1121 score=0.9398 decision=1
+1797870519.379 W (511907) rescuepulse: SIREN DETECTED (DSP) [CENTER] [4/4] score=0.94 f0=656Hz lag=1 maxpcm=17060 block_us=152493
+1797870519.386 I (511917) traffic_ctrl: 🚨 Siren detected: LANE_CENTER (confidence: 0.94)
+1797870520.405 RP_PERF block env=dsp idx=475 kind=dsp_block us=153139 rms=0.1296 score=0.4546 decision=1
+1797870521.454 RP_PERF block env=dsp idx=476 kind=dsp_block us=153147 rms=0.1779 score=0.4412 decision=1
+1797870522.489 RP_PERF block env=dsp idx=477 kind=dsp_block us=152755 rms=0.1763 score=0.7307 decision=1
+1797870523.523 RP_PERF block env=dsp idx=478 kind=dsp_block us=153058 rms=0.1449 score=0.8960 decision=1
+1797870523.534 W (516067) rescuepulse: SIREN DETECTED (DSP) [RIGHT] [4/4] score=0.90 f0=344Hz lag=26 maxpcm=17378 block_us=153058
+1797870523.539 I (516067) traffic_ctrl: 🚨 Siren detected: LANE_RIGHT (confidence: 0.90)
+1797870523.549 I (516077) traffic_ctrl: Entering CLEARANCE mode: 2s all-red before emergency LANE_RIGHT
+1797870524.574 RP_PERF block env=dsp idx=479 kind=dsp_block us=153254 rms=0.1259 score=0.7472 decision=1
+1797870525.603 RP_PERF block env=dsp idx=480 kind=dsp_block us=148874 rms=0.1085 score=0.3598 decision=1
+1797870525.612 I (518147) traffic_ctrl: Entering EMERGENCY mode: LANE_RIGHT GREEN (emergency vehicle)
+1797870526.641 RP_PERF block env=dsp idx=481 kind=dsp_block us=150708 rms=0.1602 score=0.9115 decision=1
+1797870527.690 RP_PERF block env=dsp idx=482 kind=dsp_block us=150858 rms=0.1375 score=0.8906 decision=1
+1797870527.701 W (520227) rescuepulse: SIREN DETECTED (DSP) [CENTER] [4/4] score=0.89 f0=562Hz lag=0 maxpcm=16383 block_us=150858
+1797870527.706 I (520237) traffic_ctrl: 🚨 Siren detected: LANE_CENTER (confidence: 0.89)
+1797870527.716 I (520247) traffic_ctrl: Entering CLEARANCE mode: 2s all-red before emergency LANE_CENTER
+1797870528.727 RP_PERF block env=dsp idx=483 kind=dsp_block us=150927 rms=0.1076 score=0.8515 decision=1
+1797870529.759 RP_PERF block env=dsp idx=484 kind=dsp_block us=150457 rms=0.1128 score=0.9731 decision=1
+1797870529.768 I (522297) traffic_ctrl: Entering EMERGENCY mode: LANE_CENTER GREEN (emergency vehicle)
+1797870530.812 RP_PERF block env=dsp idx=485 kind=dsp_block us=152128 rms=0.1159 score=0.4532 decision=1
+1797870531.845 RP_PERF block env=dsp idx=486 kind=dsp_block us=151558 rms=0.1236 score=1.0000 decision=1
+1797870531.856 W (524387) rescuepulse: SIREN DETECTED (DSP) [CENTER] [4/4] score=1.00 f0=625Hz lag=0 maxpcm=16565 block_us=151558
+1797870531.863 I (524397) traffic_ctrl: 🚨 Siren detected: LANE_CENTER (confidence: 1.00)
+1797870532.882 RP_PERF block env=dsp idx=487 kind=dsp_block us=152011 rms=0.1341 score=0.5531 decision=1
+1797870533.933 RP_PERF block env=dsp idx=488 kind=dsp_block us=152852 rms=0.1072 score=0.7529 decision=1
+1797870534.967 RP_PERF block env=dsp idx=489 kind=dsp_block us=151973 rms=0.1114 score=0.9975 decision=1
+1797870536.001 RP_PERF block env=dsp idx=490 kind=dsp_block us=153263 rms=0.0789 score=0.0196 decision=1
+1797870536.012 W (528547) rescuepulse: SIREN DETECTED (DSP) [CENTER] [4/4] score=0.02 f0=344Hz lag=1 maxpcm=11386 block_us=153263
+1797870536.020 I (528547) traffic_ctrl: 🚨 Siren detected: LANE_CENTER (confidence: 0.02)
+1797870537.053 RP_PERF block env=dsp idx=491 kind=dsp_block us=153963 rms=0.0716 score=0.0513 decision=0
+1797870538.089 RP_PERF block env=dsp idx=492 kind=dsp_block us=154006 rms=0.0649 score=0.0370 decision=0
+1797870539.122 RP_PERF block env=dsp idx=493 kind=dsp_block us=153294 rms=0.0427 score=0.0505 decision=0
+1797870540.170 RP_PERF block env=dsp idx=494 kind=dsp_block us=153075 rms=0.0821 score=0.6896 decision=0
+1797870540.182 I (532717) rescuepulse: Background Noise (DSP) [0/4] score=0.69 f0=625Hz [RMS L:0.082 R:0.033] block_us=153075
+1797870541.207 RP_PERF block env=dsp idx=495 kind=dsp_block us=153336 rms=0.0318 score=0.0000 decision=0
+1797870542.242 RP_PERF block env=dsp idx=496 kind=dsp_block us=153229 rms=0.0597 score=0.2416 decision=0
+1797870543.289 RP_PERF block env=dsp idx=497 kind=dsp_block us=150206 rms=0.0932 score=0.6246 decision=1
+1797870544.324 RP_PERF block env=dsp idx=498 kind=dsp_block us=152047 rms=0.1071 score=0.5694 decision=1
+1797870544.335 I (536867) rescuepulse: Background Noise (DSP) [2/4] score=0.57 f0=656Hz [RMS L:0.107 R:0.080] block_us=152047
+1797870545.358 RP_PERF block env=dsp idx=499 kind=dsp_block us=149873 rms=0.1105 score=0.3186 decision=1
+1797870546.053 I (538597) traffic_ctrl: No siren for 10046 ms, exiting emergency mode
+1797870546.406 RP_PERF block env=dsp idx=500 kind=dsp_block us=148315 rms=0.0687 score=0.4657 decision=1
+1797870547.442 RP_PERF block env=dsp idx=501 kind=dsp_block us=149141 rms=0.0884 score=0.8652 decision=1
+1797870548.054 I (540597) traffic_ctrl: Entering NORMAL mode: starting with LANE_LEFT GREEN
+1797870548.476 RP_PERF block env=dsp idx=502 kind=dsp_block us=149396 rms=0.0875 score=0.7701 decision=1
+1797870548.487 W (541017) rescuepulse: SIREN DETECTED (DSP) [LEFT] [4/4] score=0.77 f0=594Hz lag=-29 maxpcm=11786 block_us=149396
+1797870548.492 I (541027) traffic_ctrl: 🚨 Siren detected: LANE_LEFT (confidence: 0.77)
+1797870548.501 I (541037) traffic_ctrl: Siren on active GREEN lane - extending without clearance
+1797870549.527 RP_PERF block env=dsp idx=503 kind=dsp_block us=149412 rms=0.0714 score=0.6223 decision=1
+1797870550.563 RP_PERF block env=dsp idx=504 kind=dsp_block us=150515 rms=0.0968 score=0.8559 decision=1
+1797870551.598 RP_PERF block env=dsp idx=505 kind=dsp_block us=150854 rms=0.1083 score=0.2028 decision=1
+1797870552.646 RP_PERF block env=dsp idx=506 kind=dsp_block us=150507 rms=0.1121 score=0.5801 decision=1
+1797870552.657 W (545187) rescuepulse: SIREN DETECTED (DSP) [LEFT] [4/4] score=0.58 f0=656Hz lag=-27 maxpcm=17316 block_us=150507
+1797870552.664 I (545197) traffic_ctrl: 🚨 Siren detected: LANE_LEFT (confidence: 0.58)
+1797870553.684 RP_PERF block env=dsp idx=507 kind=dsp_block us=152138 rms=0.1017 score=0.7479 decision=1
+1797870554.718 RP_PERF block env=dsp idx=508 kind=dsp_block us=151080 rms=0.1070 score=0.4470 decision=1
+1797870555.767 RP_PERF block env=dsp idx=509 kind=dsp_block us=149957 rms=0.1025 score=0.4405 decision=1
+1797870556.799 RP_PERF block env=dsp idx=510 kind=dsp_block us=149160 rms=0.0755 score=0.6383 decision=1
+1797870556.811 W (549347) rescuepulse: SIREN DETECTED (DSP) [CENTER] [4/4] score=0.64 f0=844Hz lag=0 maxpcm=11562 block_us=149160
+1797870556.816 I (549347) traffic_ctrl: 🚨 Siren detected: LANE_CENTER (confidence: 0.64)
+1797870556.826 I (549357) traffic_ctrl: Entering CLEARANCE mode: 2s all-red before emergency LANE_CENTER
+1797870557.837 RP_PERF block env=dsp idx=511 kind=dsp_block us=150633 rms=0.0891 score=0.6902 decision=1
+1797870558.886 RP_PERF block env=dsp idx=512 kind=dsp_block us=151355 rms=0.0798 score=0.5083 decision=1
+1797870558.895 I (551427) traffic_ctrl: Entering EMERGENCY mode: LANE_CENTER GREEN (emergency vehicle)
+1797870559.922 RP_PERF block env=dsp idx=513 kind=dsp_block us=150667 rms=0.1019 score=0.3745 decision=1
+1797870560.954 RP_PERF block env=dsp idx=514 kind=dsp_block us=149465 rms=0.1012 score=0.2311 decision=1
+1797870560.965 W (553497) rescuepulse: SIREN DETECTED (DSP) [CENTER] [4/4] score=0.23 f0=562Hz lag=0 maxpcm=14357 block_us=149465
+1797870560.972 I (553507) traffic_ctrl: 🚨 Siren detected: LANE_CENTER (confidence: 0.23)
+1797870562.008 RP_PERF block env=dsp idx=515 kind=dsp_block us=151930 rms=0.1361 score=0.4477 decision=1
+1797870563.042 RP_PERF block env=dsp idx=516 kind=dsp_block us=150692 rms=0.1030 score=0.1705 decision=1
+1797870564.075 RP_PERF block env=dsp idx=517 kind=dsp_block us=148821 rms=0.1162 score=0.0806 decision=1
+1797870565.124 RP_PERF block env=dsp idx=518 kind=dsp_block us=149720 rms=0.1168 score=0.7914 decision=1
+1797870565.135 W (557667) rescuepulse: SIREN DETECTED (DSP) [CENTER] [4/4] score=0.79 f0=594Hz lag=-1 maxpcm=17567 block_us=149720
+1797870565.142 I (557677) traffic_ctrl: 🚨 Siren detected: LANE_CENTER (confidence: 0.79)
+1797870566.161 RP_PERF block env=dsp idx=519 kind=dsp_block us=150433 rms=0.1021 score=0.7709 decision=1
+1797870567.198 RP_PERF block env=dsp idx=520 kind=dsp_block us=150722 rms=0.0726 score=0.2663 decision=1
+1797870568.247 RP_PERF block env=dsp idx=521 kind=dsp_block us=151481 rms=0.0922 score=0.5045 decision=1
+1797870569.280 RP_PERF block env=dsp idx=522 kind=dsp_block us=151393 rms=0.1246 score=0.6662 decision=1
+1797870569.291 W (561827) rescuepulse: SIREN DETECTED (DSP) [CENTER] [4/4] score=0.67 f0=781Hz lag=0 maxpcm=17744 block_us=151393
+1797870569.298 I (561837) traffic_ctrl: 🚨 Siren detected: LANE_CENTER (confidence: 0.67)
+1797870570.317 RP_PERF block env=dsp idx=523 kind=dsp_block us=151582 rms=0.0950 score=0.3919 decision=1
+1797870571.365 RP_PERF block env=dsp idx=524 kind=dsp_block us=150236 rms=0.1102 score=0.7189 decision=1
+1797870572.401 RP_PERF block env=dsp idx=525 kind=dsp_block us=150856 rms=0.1057 score=0.7599 decision=1
+1797870573.435 RP_PERF block env=dsp idx=526 kind=dsp_block us=151927 rms=0.0853 score=0.0241 decision=1
+1797870573.446 W (565987) rescuepulse: SIREN DETECTED (DSP) [LEFT] [4/4] score=0.02 f0=312Hz lag=-29 maxpcm=14709 block_us=151927
+1797870573.452 I (565987) traffic_ctrl: 🚨 Siren detected: LANE_LEFT (confidence: 0.02)
+1797870573.461 I (565997) traffic_ctrl: Entering CLEARANCE mode: 2s all-red before emergency LANE_LEFT
+1797870574.488 RP_PERF block env=dsp idx=527 kind=dsp_block us=153254 rms=0.1444 score=0.0270 decision=0
+1797870575.517 RP_PERF block env=dsp idx=528 kind=dsp_block us=149370 rms=0.0856 score=0.1941 decision=0
+1797870575.526 I (568067) traffic_ctrl: Entering EMERGENCY mode: LANE_LEFT GREEN (emergency vehicle)
+1797870576.557 RP_PERF block env=dsp idx=529 kind=dsp_block us=152253 rms=0.0717 score=0.0794 decision=0
+1797870577.607 RP_PERF block env=dsp idx=530 kind=dsp_block us=153806 rms=0.0819 score=0.0410 decision=0
+1797870577.618 I (570157) rescuepulse: Background Noise (DSP) [0/4] score=0.04 f0=312Hz [RMS L:0.082 R:0.036] block_us=153806
+1797870578.644 RP_PERF block env=dsp idx=531 kind=dsp_block us=154275 rms=0.0770 score=0.0882 decision=0
+1797870579.678 RP_PERF block env=dsp idx=532 kind=dsp_block us=153854 rms=0.0990 score=0.0919 decision=0
+1797870580.728 RP_PERF block env=dsp idx=533 kind=dsp_block us=153920 rms=0.0662 score=0.0194 decision=0
+1797870581.762 RP_PERF block env=dsp idx=534 kind=dsp_block us=155151 rms=0.0656 score=0.4284 decision=0
+1797870581.774 I (574307) rescuepulse: Background Noise (DSP) [0/4] score=0.43 f0=375Hz [RMS L:0.066 R:0.039] block_us=155151
+1797870582.799 RP_PERF block env=dsp idx=535 kind=dsp_block us=155002 rms=0.0910 score=0.0178 decision=0
+1797870583.499 I (576047) traffic_ctrl: No siren for 10057 ms, exiting emergency mode
+1797870583.848 RP_PERF block env=dsp idx=536 kind=dsp_block us=154339 rms=0.0594 score=0.0827 decision=0
+1797870584.881 RP_PERF block env=dsp idx=537 kind=dsp_block us=152642 rms=0.0612 score=0.4632 decision=0
+1797870585.499 I (578047) traffic_ctrl: Entering NORMAL mode: starting with LANE_LEFT GREEN
+1797870585.915 RP_PERF block env=dsp idx=538 kind=dsp_block us=153647 rms=0.0785 score=0.9499 decision=0
+1797870585.927 I (578467) rescuepulse: Background Noise (DSP) [0/4] score=0.95 f0=344Hz [RMS L:0.079 R:0.061] block_us=153647
+1797870586.968 RP_PERF block env=dsp idx=539 kind=dsp_block us=154588 rms=0.0600 score=0.1551 decision=0
+1797870588.002 RP_PERF block env=dsp idx=540 kind=dsp_block us=154209 rms=0.0607 score=0.2097 decision=0
+1797870589.038 RP_PERF block env=dsp idx=541 kind=dsp_block us=154641 rms=0.0873 score=0.2172 decision=0
+1797870590.086 RP_PERF block env=dsp idx=542 kind=dsp_block us=154712 rms=0.0816 score=0.0517 decision=0
+1797870590.097 I (582637) rescuepulse: Background Noise (DSP) [0/4] score=0.05 f0=469Hz [RMS L:0.082 R:0.049] block_us=154712
+1797870591.122 RP_PERF block env=dsp idx=543 kind=dsp_block us=153974 rms=0.0730 score=0.5436 decision=0
+1797870592.157 RP_PERF block env=dsp idx=544 kind=dsp_block us=154475 rms=0.0434 score=0.4025 decision=0
+1797870593.205 RP_PERF block env=dsp idx=545 kind=dsp_block us=152497 rms=0.0570 score=1.0000 decision=0
+1797870594.240 RP_PERF block env=dsp idx=546 kind=dsp_block us=154360 rms=0.0944 score=0.7149 decision=0
+1797870594.251 I (586787) rescuepulse: Background Noise (DSP) [0/4] score=0.71 f0=344Hz [RMS L:0.094 R:0.065] block_us=154360
+1797870595.277 RP_PERF block env=dsp idx=547 kind=dsp_block us=154054 rms=0.0678 score=0.8372 decision=1
+1797870595.576 I (588127) traffic_ctrl: Normal cycle: LANE_RIGHT now GREEN
+1797870596.324 RP_PERF block env=dsp idx=548 kind=dsp_block us=151879 rms=0.0669 score=0.1383 decision=1
+1797870597.361 RP_PERF block env=dsp idx=549 kind=dsp_block us=153900 rms=0.0737 score=0.1381 decision=1
+1797870598.395 RP_PERF block env=dsp idx=550 kind=dsp_block us=154931 rms=0.0807 score=1.0000 decision=1
+1797870598.407 W (590947) rescuepulse: SIREN DETECTED (DSP) [RIGHT] [4/4] score=1.00 f0=312Hz lag=5 maxpcm=9444 block_us=154931
+1797870598.412 I (590957) traffic_ctrl: 🚨 Siren detected: LANE_RIGHT (confidence: 1.00)
+1797870598.421 I (590957) traffic_ctrl: Siren on active GREEN lane - extending without clearance
+1797870599.447 RP_PERF block env=dsp idx=551 kind=dsp_block us=154530 rms=0.1560 score=1.0000 decision=1
+1797870600.482 RP_PERF block env=dsp idx=552 kind=dsp_block us=154793 rms=0.1822 score=1.0000 decision=1
+1797870601.517 RP_PERF block env=dsp idx=553 kind=dsp_block us=154850 rms=0.1083 score=0.0009 decision=1
+1797870602.565 RP_PERF block env=dsp idx=554 kind=dsp_block us=155099 rms=0.1255 score=0.1665 decision=1
+1797870602.576 W (595117) rescuepulse: SIREN DETECTED (DSP) [RIGHT] [4/4] score=0.17 f0=344Hz lag=3 maxpcm=12037 block_us=155099
+1797870602.583 I (595127) traffic_ctrl: 🚨 Siren detected: LANE_RIGHT (confidence: 0.17)
+1797870603.602 RP_PERF block env=dsp idx=555 kind=dsp_block us=155192 rms=0.0839 score=0.1927 decision=0
+1797870604.635 RP_PERF block env=dsp idx=556 kind=dsp_block us=154016 rms=0.1237 score=0.0518 decision=0
+1797870605.686 RP_PERF block env=dsp idx=557 kind=dsp_block us=155077 rms=0.1123 score=0.0304 decision=0
+1797870606.720 RP_PERF block env=dsp idx=558 kind=dsp_block us=154893 rms=0.0925 score=0.0687 decision=0
+1797870606.731 I (599267) rescuepulse: Background Noise (DSP) [0/4] score=0.07 f0=312Hz [RMS L:0.093 R:0.049] block_us=154893
+1797870607.756 RP_PERF block env=dsp idx=559 kind=dsp_block us=155177 rms=0.0802 score=0.0946 decision=0
+1797870608.806 RP_PERF block env=dsp idx=560 kind=dsp_block us=154974 rms=0.0642 score=0.3298 decision=0
+1797870609.841 RP_PERF block env=dsp idx=561 kind=dsp_block us=154753 rms=0.1339 score=0.0063 decision=0
+1797870610.874 RP_PERF block env=dsp idx=562 kind=dsp_block us=153924 rms=0.0914 score=0.0325 decision=0
+1797870610.884 I (603427) rescuepulse: Background Noise (DSP) [0/4] score=0.03 f0=344Hz [RMS L:0.091 R:0.035] block_us=153924
+1797870611.925 RP_PERF block env=dsp idx=563 kind=dsp_block us=153958 rms=0.0603 score=0.0202 decision=0
+1797870612.626 I (605177) traffic_ctrl: No siren for 10054 ms, exiting emergency mode
+1797870612.960 RP_PERF block env=dsp idx=564 kind=dsp_block us=153994 rms=0.0918 score=0.0164 decision=0
+1797870613.994 RP_PERF block env=dsp idx=565 kind=dsp_block us=153870 rms=0.0999 score=0.0067 decision=0
+1797870614.626 I (607177) traffic_ctrl: Entering NORMAL mode: starting with LANE_LEFT GREEN
+1797870615.042 RP_PERF block env=dsp idx=566 kind=dsp_block us=153462 rms=0.0828 score=0.0055 decision=0
+1797870615.054 I (607597) rescuepulse: Background Noise (DSP) [0/4] score=0.01 f0=469Hz [RMS L:0.083 R:0.037] block_us=153462
+1797870616.081 RP_PERF block env=dsp idx=567 kind=dsp_block us=153993 rms=0.0698 score=0.0775 decision=0
+1797870617.115 RP_PERF block env=dsp idx=568 kind=dsp_block us=154770 rms=0.1137 score=1.0000 decision=0
+1797870618.164 RP_PERF block env=dsp idx=569 kind=dsp_block us=154297 rms=0.1429 score=0.3811 decision=0
+1797870619.199 RP_PERF block env=dsp idx=570 kind=dsp_block us=156096 rms=0.1215 score=0.9944 decision=1
+1797870619.211 I (611747) rescuepulse: Background Noise (DSP) [1/4] score=0.99 f0=344Hz [RMS L:0.121 R:0.108] block_us=156096
+1797870620.235 RP_PERF block env=dsp idx=571 kind=dsp_block us=155411 rms=0.1257 score=1.0000 decision=1
+1797870621.284 RP_PERF block env=dsp idx=572 kind=dsp_block us=154469 rms=0.0976 score=0.4788 decision=1
+1797870622.316 RP_PERF block env=dsp idx=573 kind=dsp_block us=151557 rms=0.0875 score=0.9525 decision=1
+1797870623.351 RP_PERF block env=dsp idx=574 kind=dsp_block us=152678 rms=0.0844 score=0.2004 decision=1
+1797870623.362 W (615907) rescuepulse: SIREN DETECTED (DSP) [RIGHT] [4/4] score=0.20 f0=750Hz lag=26 maxpcm=11222 block_us=152678
+1797870623.367 I (615907) traffic_ctrl: 🚨 Siren detected: LANE_RIGHT (confidence: 0.20)
+1797870623.377 I (615917) traffic_ctrl: Entering CLEARANCE mode: 2s all-red before emergency LANE_RIGHT
+1797870624.401 RP_PERF block env=dsp idx=575 kind=dsp_block us=151778 rms=0.1325 score=0.6063 decision=0
+1797870625.437 RP_PERF block env=dsp idx=576 kind=dsp_block us=154160 rms=0.1341 score=0.2338 decision=1
+1797870625.446 I (617987) traffic_ctrl: Entering EMERGENCY mode: LANE_RIGHT GREEN (emergency vehicle)
+1797870626.472 RP_PERF block env=dsp idx=577 kind=dsp_block us=152707 rms=0.1559 score=0.9316 decision=0
+1797870627.523 RP_PERF block env=dsp idx=578 kind=dsp_block us=155330 rms=0.0842 score=0.9278 decision=1
+1797870627.534 I (620077) rescuepulse: Background Noise (DSP) [2/4] score=0.93 f0=875Hz [RMS L:0.084 R:0.082] block_us=155330
+1797870628.558 RP_PERF block env=dsp idx=579 kind=dsp_block us=154121 rms=0.1257 score=0.5448 decision=1
+1797870629.590 RP_PERF block env=dsp idx=580 kind=dsp_block us=150820 rms=0.1138 score=0.3263 decision=1
+1797870630.641 RP_PERF block env=dsp idx=581 kind=dsp_block us=152369 rms=0.1249 score=0.9716 decision=1
+1797870631.674 RP_PERF block env=dsp idx=582 kind=dsp_block us=151893 rms=0.1003 score=0.9414 decision=1
+1797870631.685 W (624227) rescuepulse: SIREN DETECTED (DSP) [RIGHT] [4/4] score=0.94 f0=312Hz lag=15 maxpcm=12236 block_us=151893
+1797870631.692 I (624237) traffic_ctrl: 🚨 Siren detected: LANE_RIGHT (confidence: 0.94)
+1797870632.713 RP_PERF block env=dsp idx=583 kind=dsp_block us=153854 rms=0.1060 score=0.1225 decision=1
+1797870633.763 RP_PERF block env=dsp idx=584 kind=dsp_block us=154446 rms=0.1365 score=0.2760 decision=1
+1797870634.796 RP_PERF block env=dsp idx=585 kind=dsp_block us=153110 rms=0.1174 score=0.8725 decision=0
+1797870635.828 RP_PERF block env=dsp idx=586 kind=dsp_block us=151287 rms=0.1196 score=0.6292 decision=1
+1797870635.840 W (628377) rescuepulse: SIREN DETECTED (DSP) [CENTER] [3/4] score=0.63 f0=500Hz lag=1 maxpcm=19627 block_us=151287
+1797870635.845 I (628387) traffic_ctrl: 🚨 Siren detected: LANE_CENTER (confidence: 0.63)
+1797870635.854 I (628397) traffic_ctrl: Entering CLEARANCE mode: 2s all-red before emergency LANE_CENTER
+1797870636.883 RP_PERF block env=dsp idx=587 kind=dsp_block us=155071 rms=0.2042 score=1.0000 decision=1
+1797870637.917 RP_PERF block env=dsp idx=588 kind=dsp_block us=155098 rms=0.1997 score=0.9698 decision=0
+1797870637.926 I (630467) traffic_ctrl: Entering EMERGENCY mode: LANE_CENTER GREEN (emergency vehicle)
+1797870638.953 RP_PERF block env=dsp idx=589 kind=dsp_block us=154827 rms=0.2076 score=0.9818 decision=1
+1797870640.002 RP_PERF block env=dsp idx=590 kind=dsp_block us=155992 rms=0.1942 score=1.0000 decision=1
+1797870640.014 W (632557) rescuepulse: SIREN DETECTED (DSP) [CENTER] [3/4] score=1.00 f0=625Hz lag=1 maxpcm=17395 block_us=155992
+1797870640.021 I (632567) traffic_ctrl: 🚨 Siren detected: LANE_CENTER (confidence: 1.00)
+1797870641.039 RP_PERF block env=dsp idx=591 kind=dsp_block us=155681 rms=0.1831 score=1.0000 decision=1
+1797870642.073 RP_PERF block env=dsp idx=592 kind=dsp_block us=155665 rms=0.1655 score=1.0000 decision=1
+1797870643.123 RP_PERF block env=dsp idx=593 kind=dsp_block us=155580 rms=0.2045 score=1.0000 decision=1
+1797870644.155 RP_PERF block env=dsp idx=594 kind=dsp_block us=153457 rms=0.1157 score=0.5100 decision=1
+1797870644.166 W (636707) rescuepulse: SIREN DETECTED (DSP) [CENTER] [4/4] score=0.51 f0=406Hz lag=0 maxpcm=12723 block_us=153457
+1797870644.173 I (636717) traffic_ctrl: 🚨 Siren detected: LANE_CENTER (confidence: 0.51)
+1797870645.194 RP_PERF block env=dsp idx=595 kind=dsp_block us=156240 rms=0.1348 score=1.0000 decision=1
+1797870646.241 RP_PERF block env=dsp idx=596 kind=dsp_block us=153497 rms=0.1848 score=0.5486 decision=1
+1797870647.276 RP_PERF block env=dsp idx=597 kind=dsp_block us=153549 rms=0.1171 score=0.0777 decision=0
+1797870648.309 RP_PERF block env=dsp idx=598 kind=dsp_block us=153364 rms=0.1293 score=0.0318 decision=0
+1797870648.320 I (640867) rescuepulse: Background Noise (DSP) [2/4] score=0.03 f0=312Hz [RMS L:0.129 R:0.069] block_us=153364
+1797870649.359 RP_PERF block env=dsp idx=599 kind=dsp_block us=151408 rms=0.0637 score=0.0329 decision=0
+1797870650.396 RP_PERF block env=dsp idx=600 kind=dsp_block us=154346 rms=0.1216 score=0.0405 decision=0
+1797870651.431 RP_PERF block env=dsp idx=601 kind=dsp_block us=154620 rms=0.0864 score=0.0235 decision=0
+1797870652.480 RP_PERF block env=dsp idx=602 kind=dsp_block us=154542 rms=0.0890 score=0.1969 decision=0
+1797870652.491 I (645037) rescuepulse: Background Noise (DSP) [0/4] score=0.20 f0=469Hz [RMS L:0.089 R:0.040] block_us=154542
+1797870653.515 RP_PERF block env=dsp idx=603 kind=dsp_block us=153483 rms=0.0633 score=0.7602 decision=1
+1797870654.212 I (646767) traffic_ctrl: No siren for 10051 ms, exiting emergency mode
+1797870654.548 RP_PERF block env=dsp idx=604 kind=dsp_block us=151613 rms=0.0715 score=0.7996 decision=1
+1797870655.602 RP_PERF block env=dsp idx=605 kind=dsp_block us=155391 rms=0.0637 score=0.7350 decision=1
+1797870656.212 I (648767) traffic_ctrl: Entering NORMAL mode: starting with LANE_LEFT GREEN
+1797870656.632 RP_PERF block env=dsp idx=606 kind=dsp_block us=152505 rms=0.1269 score=0.5637 decision=1
+1797870656.644 W (649187) rescuepulse: SIREN DETECTED (DSP) [CENTER] [4/4] score=0.56 f0=781Hz lag=2 maxpcm=19767 block_us=152505
+1797870656.649 I (649197) traffic_ctrl: 🚨 Siren detected: LANE_CENTER (confidence: 0.56)
+1797870656.659 I (649197) traffic_ctrl: Entering CLEARANCE mode: 2s all-red before emergency LANE_CENTER
+1797870657.667 RP_PERF block env=dsp idx=607 kind=dsp_block us=150628 rms=0.1429 score=0.2644 decision=1
+1797870658.715 RP_PERF block env=dsp idx=608 kind=dsp_block us=150715 rms=0.1264 score=0.7946 decision=1
+1797870658.725 I (651267) traffic_ctrl: Entering EMERGENCY mode: LANE_CENTER GREEN (emergency vehicle)
+1797870659.750 RP_PERF block env=dsp idx=609 kind=dsp_block us=149237 rms=0.1666 score=0.3416 decision=1
+1797870660.785 RP_PERF block env=dsp idx=610 kind=dsp_block us=150737 rms=0.1334 score=0.4010 decision=1
+1797870660.796 W (653337) rescuepulse: SIREN DETECTED (DSP) [RIGHT] [4/4] score=0.40 f0=625Hz lag=5 maxpcm=15934 block_us=150737
+1797870660.802 I (653347) traffic_ctrl: 🚨 Siren detected: LANE_RIGHT (confidence: 0.40)
+1797870660.811 I (653357) traffic_ctrl: Entering CLEARANCE mode: 2s all-red before emergency LANE_RIGHT
+1797870661.836 RP_PERF block env=dsp idx=611 kind=dsp_block us=149211 rms=0.1876 score=0.5929 decision=1
+1797870662.870 RP_PERF block env=dsp idx=612 kind=dsp_block us=150272 rms=0.1557 score=0.8769 decision=1
+1797870662.879 I (655427) traffic_ctrl: Entering EMERGENCY mode: LANE_RIGHT GREEN (emergency vehicle)
+1797870663.905 RP_PERF block env=dsp idx=613 kind=dsp_block us=149384 rms=0.1282 score=0.4988 decision=1
+1797870664.954 RP_PERF block env=dsp idx=614 kind=dsp_block us=149552 rms=0.1380 score=0.5871 decision=1
+1797870664.965 W (657507) rescuepulse: SIREN DETECTED (DSP) [CENTER] [4/4] score=0.59 f0=438Hz lag=1 maxpcm=20178 block_us=149552
+1797870664.970 I (657517) traffic_ctrl: 🚨 Siren detected: LANE_CENTER (confidence: 0.59)
+1797870664.980 I (657527) traffic_ctrl: Entering CLEARANCE mode: 2s all-red before emergency LANE_CENTER
+1797870665.991 RP_PERF block env=dsp idx=615 kind=dsp_block us=150364 rms=0.1061 score=0.6195 decision=1
+1797870667.024 RP_PERF block env=dsp idx=616 kind=dsp_block us=149804 rms=0.2101 score=0.7892 decision=1
+1797870667.033 I (659577) traffic_ctrl: Entering EMERGENCY mode: LANE_CENTER GREEN (emergency vehicle)
+1797870668.077 RP_PERF block env=dsp idx=617 kind=dsp_block us=151608 rms=0.1409 score=0.5087 decision=1
+1797870669.110 RP_PERF block env=dsp idx=618 kind=dsp_block us=151545 rms=0.1208 score=0.8650 decision=1
+1797870669.122 W (661667) rescuepulse: SIREN DETECTED (DSP) [CENTER] [4/4] score=0.86 f0=500Hz lag=1 maxpcm=18199 block_us=151545
+1797870669.129 I (661677) traffic_ctrl: 🚨 Siren detected: LANE_CENTER (confidence: 0.86)
+1797870670.148 RP_PERF block env=dsp idx=619 kind=dsp_block us=151546 rms=0.1200 score=0.8159 decision=1
+1797870671.195 RP_PERF block env=dsp idx=620 kind=dsp_block us=150051 rms=0.1761 score=0.6511 decision=1
+1797870672.232 RP_PERF block env=dsp idx=621 kind=dsp_block us=151705 rms=0.1458 score=0.8463 decision=1
+1797870673.264 RP_PERF block env=dsp idx=622 kind=dsp_block us=150756 rms=0.1005 score=0.4762 decision=1
+1797870673.276 W (665817) rescuepulse: SIREN DETECTED (DSP) [CENTER] [4/4] score=0.48 f0=625Hz lag=0 maxpcm=15716 block_us=150756
+1797870673.283 I (665827) traffic_ctrl: 🚨 Siren detected: LANE_CENTER (confidence: 0.48)
+1797870674.316 RP_PERF block env=dsp idx=623 kind=dsp_block us=150434 rms=0.1352 score=0.8980 decision=1
+1797870675.349 RP_PERF block env=dsp idx=624 kind=dsp_block us=148792 rms=0.1300 score=0.5052 decision=1
+1797870676.385 RP_PERF block env=dsp idx=625 kind=dsp_block us=150353 rms=0.1094 score=0.8514 decision=1
+1797870677.433 RP_PERF block env=dsp idx=626 kind=dsp_block us=150073 rms=0.1477 score=0.4266 decision=1
+1797870677.444 W (669987) rescuepulse: SIREN DETECTED (DSP) [CENTER] [4/4] score=0.43 f0=500Hz lag=-2 maxpcm=20109 block_us=150073
+1797870677.452 I (669997) traffic_ctrl: 🚨 Siren detected: LANE_CENTER (confidence: 0.43)
+1797870678.472 RP_PERF block env=dsp idx=627 kind=dsp_block us=151997 rms=0.1385 score=0.8280 decision=1
+1797870679.504 RP_PERF block env=dsp idx=628 kind=dsp_block us=149508 rms=0.1374 score=0.8553 decision=1
+1797870680.556 RP_PERF block env=dsp idx=629 kind=dsp_block us=151721 rms=0.1414 score=0.6513 decision=1
+1797870681.589 RP_PERF block env=dsp idx=630 kind=dsp_block us=150867 rms=0.1394 score=0.3833 decision=1
+1797870681.600 W (674147) rescuepulse: SIREN DETECTED (DSP) [CENTER] [4/4] score=0.38 f0=875Hz lag=-1 maxpcm=17252 block_us=150867
+1797870681.607 I (674157) traffic_ctrl: 🚨 Siren detected: LANE_CENTER (confidence: 0.38)
+1797870682.627 RP_PERF block env=dsp idx=631 kind=dsp_block us=152279 rms=0.1278 score=0.1926 decision=0
+1797870683.677 RP_PERF block env=dsp idx=632 kind=dsp_block us=153108 rms=0.1636 score=0.0635 decision=1
+1797870684.712 RP_PERF block env=dsp idx=633 kind=dsp_block us=152224 rms=0.1418 score=0.0455 decision=0
+1797870685.746 RP_PERF block env=dsp idx=634 kind=dsp_block us=153085 rms=0.1231 score=0.0000 decision=0
+1797870685.757 I (678307) rescuepulse: Background Noise (DSP) [1/4] score=0.00 f0=344Hz [RMS L:0.123 R:0.038] block_us=153085
+1797870686.798 RP_PERF block env=dsp idx=635 kind=dsp_block us=153726 rms=0.0888 score=0.0616 decision=0
+1797870687.833 RP_PERF block env=dsp idx=636 kind=dsp_block us=153800 rms=0.0532 score=0.0000 decision=0
+1797870688.868 RP_PERF block env=dsp idx=637 kind=dsp_block us=154049 rms=0.0956 score=0.0311 decision=0
+1797870689.915 RP_PERF block env=dsp idx=638 kind=dsp_block us=152657 rms=0.0775 score=0.1036 decision=0
+1797870689.926 I (682477) rescuepulse: Background Noise (DSP) [0/4] score=0.10 f0=344Hz [RMS L:0.077 R:0.043] block_us=152657
+1797870690.952 RP_PERF block env=dsp idx=639 kind=dsp_block us=153387 rms=0.0930 score=0.5132 decision=1
+1797870691.649 I (684207) traffic_ctrl: No siren for 10053 ms, exiting emergency mode
+1797870691.987 RP_PERF block env=dsp idx=640 kind=dsp_block us=153493 rms=0.0756 score=0.3412 decision=1
+1797870693.036 RP_PERF block env=dsp idx=641 kind=dsp_block us=152995 rms=0.0998 score=0.9664 decision=1
+1797870693.649 I (686207) traffic_ctrl: Entering NORMAL mode: starting with LANE_LEFT GREEN
+1797870694.069 RP_PERF block env=dsp idx=642 kind=dsp_block us=152268 rms=0.0880 score=0.8945 decision=1
+1797870694.080 W (686627) rescuepulse: SIREN DETECTED (DSP) [CENTER] [4/4] score=0.89 f0=406Hz lag=0 maxpcm=11986 block_us=152268
+1797870694.086 I (686637) traffic_ctrl: 🚨 Siren detected: LANE_CENTER (confidence: 0.89)
+1797870694.096 I (686637) traffic_ctrl: Entering CLEARANCE mode: 2s all-red before emergency LANE_CENTER
+1797870695.106 RP_PERF block env=dsp idx=643 kind=dsp_block us=151028 rms=0.0951 score=0.1055 decision=1
+1797870696.155 RP_PERF block env=dsp idx=644 kind=dsp_block us=153440 rms=0.0725 score=0.2815 decision=1
+1797870696.164 I (688717) traffic_ctrl: Entering EMERGENCY mode: LANE_CENTER GREEN (emergency vehicle)
+1797870697.193 RP_PERF block env=dsp idx=645 kind=dsp_block us=152766 rms=0.1080 score=0.2818 decision=1
+1797870698.223 RP_PERF block env=dsp idx=646 kind=dsp_block us=150386 rms=0.0950 score=0.4907 decision=0
+1797870698.233 W (690777) rescuepulse: SIREN DETECTED (DSP) [CENTER] [3/4] score=0.49 f0=594Hz lag=1 maxpcm=12873 block_us=150386
+1797870698.240 I (690787) traffic_ctrl: 🚨 Siren detected: LANE_CENTER (confidence: 0.49)
+1797870699.277 RP_PERF block env=dsp idx=647 kind=dsp_block us=153488 rms=0.1162 score=0.9696 decision=0
+1797870700.311 RP_PERF block env=dsp idx=648 kind=dsp_block us=153009 rms=0.1075 score=0.6487 decision=1
+1797870701.347 RP_PERF block env=dsp idx=649 kind=dsp_block us=153695 rms=0.1090 score=0.5288 decision=1
+1797870702.395 RP_PERF block env=dsp idx=650 kind=dsp_block us=153594 rms=0.1207 score=0.8131 decision=0
+1797870702.406 I (694957) rescuepulse: Background Noise (DSP) [2/4] score=0.81 f0=344Hz [RMS L:0.121 R:0.079] block_us=153594
+1797870703.430 RP_PERF block env=dsp idx=651 kind=dsp_block us=152287 rms=0.0988 score=0.4802 decision=1
+1797870704.466 RP_PERF block env=dsp idx=652 kind=dsp_block us=153307 rms=0.1062 score=1.0000 decision=1
+1797870705.517 RP_PERF block env=dsp idx=653 kind=dsp_block us=153952 rms=0.1260 score=0.4440 decision=0
+1797870706.551 RP_PERF block env=dsp idx=654 kind=dsp_block us=155017 rms=0.1120 score=0.4111 decision=0
+1797870706.562 I (699107) rescuepulse: Background Noise (DSP) [2/4] score=0.41 f0=562Hz [RMS L:0.112 R:0.059] block_us=155017
+1797870707.588 RP_PERF block env=dsp idx=655 kind=dsp_block us=155283 rms=0.0850 score=0.3141 decision=0
+1797870708.287 I (700847) traffic_ctrl: No siren for 10059 ms, exiting emergency mode
+1797870708.637 RP_PERF block env=dsp idx=656 kind=dsp_block us=154452 rms=0.0772 score=0.1819 decision=1
+1797870709.671 RP_PERF block env=dsp idx=657 kind=dsp_block us=153834 rms=0.0804 score=0.6686 decision=1
+1797870710.288 I (702847) traffic_ctrl: Entering NORMAL mode: starting with LANE_LEFT GREEN
+1797870710.705 RP_PERF block env=dsp idx=658 kind=dsp_block us=154451 rms=0.0666 score=0.4920 decision=1
+1797870710.716 W (703267) rescuepulse: SIREN DETECTED (DSP) [CENTER] [3/4] score=0.49 f0=531Hz lag=1 maxpcm=9758 block_us=154451
+1797870710.722 I (703267) traffic_ctrl: 🚨 Siren detected: LANE_CENTER (confidence: 0.49)
+1797870710.731 I (703277) traffic_ctrl: Entering CLEARANCE mode: 2s all-red before emergency LANE_CENTER
+1797870711.757 RP_PERF block env=dsp idx=659 kind=dsp_block us=154901 rms=0.0663 score=0.4052 decision=1
+1797870712.789 RP_PERF block env=dsp idx=660 kind=dsp_block us=153439 rms=0.1150 score=0.5652 decision=1
+1797870712.798 I (705347) traffic_ctrl: Entering EMERGENCY mode: LANE_CENTER GREEN (emergency vehicle)
+1797870713.826 RP_PERF block env=dsp idx=661 kind=dsp_block us=154240 rms=0.0868 score=0.8706 decision=1
+1797870714.874 RP_PERF block env=dsp idx=662 kind=dsp_block us=153676 rms=0.0881 score=0.8781 decision=0
+1797870714.885 W (707437) rescuepulse: SIREN DETECTED (DSP) [CENTER] [3/4] score=0.88 f0=500Hz lag=0 maxpcm=10488 block_us=153676
+1797870714.893 I (707437) traffic_ctrl: 🚨 Siren detected: LANE_CENTER (confidence: 0.88)
+1797870715.912 RP_PERF block env=dsp idx=663 kind=dsp_block us=155224 rms=0.1307 score=0.9540 decision=0
+1797870716.944 RP_PERF block env=dsp idx=664 kind=dsp_block us=152305 rms=0.1192 score=0.9032 decision=1
+1797870717.996 RP_PERF block env=dsp idx=665 kind=dsp_block us=154560 rms=0.1151 score=0.2063 decision=1
+1797870719.030 RP_PERF block env=dsp idx=666 kind=dsp_block us=154950 rms=0.1092 score=0.1399 decision=0
+1797870719.041 I (711587) rescuepulse: Background Noise (DSP) [2/4] score=0.14 f0=344Hz [RMS L:0.109 R:0.063] block_us=154950
+1797870720.067 RP_PERF block env=dsp idx=667 kind=dsp_block us=155017 rms=0.0911 score=0.0486 decision=1
+1797870721.115 RP_PERF block env=dsp idx=668 kind=dsp_block us=153744 rms=0.0888 score=0.0206 decision=0
+1797870722.151 RP_PERF block env=dsp idx=669 kind=dsp_block us=154253 rms=0.0767 score=0.0273 decision=0
+1797870723.184 RP_PERF block env=dsp idx=670 kind=dsp_block us=153834 rms=0.0715 score=0.0318 decision=0
+1797870723.195 I (715747) rescuepulse: Background Noise (DSP) [1/4] score=0.03 f0=438Hz [RMS L:0.072 R:0.054] block_us=153834
+1797870724.235 RP_PERF block env=dsp idx=671 kind=dsp_block us=153986 rms=0.0951 score=0.0149 decision=0
+1797870724.937 I (717497) traffic_ctrl: No siren for 10055 ms, exiting emergency mode
+1797870725.270 RP_PERF block env=dsp idx=672 kind=dsp_block us=154172 rms=0.0965 score=0.0028 decision=0
+1797870726.305 RP_PERF block env=dsp idx=673 kind=dsp_block us=153888 rms=0.0802 score=0.0874 decision=0
+1797870726.937 I (719497) traffic_ctrl: Entering NORMAL mode: starting with LANE_LEFT GREEN
+1797870727.354 RP_PERF block env=dsp idx=674 kind=dsp_block us=154344 rms=0.0903 score=0.2670 decision=0
+1797870727.365 I (719917) rescuepulse: Background Noise (DSP) [0/4] score=0.27 f0=344Hz [RMS L:0.090 R:0.052] block_us=154344
+1797870728.390 RP_PERF block env=dsp idx=675 kind=dsp_block us=154156 rms=0.0513 score=0.1202 decision=0
+1797870729.425 RP_PERF block env=dsp idx=676 kind=dsp_block us=154442 rms=0.1010 score=0.3134 decision=0
+1797870730.476 RP_PERF block env=dsp idx=677 kind=dsp_block us=155173 rms=0.0856 score=0.3121 decision=0
+1797870731.509 RP_PERF block env=dsp idx=678 kind=dsp_block us=155032 rms=0.0679 score=0.0594 decision=0
+1797870731.520 I (724067) rescuepulse: Background Noise (DSP) [0/4] score=0.06 f0=500Hz [RMS L:0.068 R:0.036] block_us=155032
+1797870732.545 RP_PERF block env=dsp idx=679 kind=dsp_block us=153850 rms=0.0777 score=0.1392 decision=0
+1797870733.595 RP_PERF block env=dsp idx=680 kind=dsp_block us=154564 rms=0.0701 score=0.7158 decision=0
+1797870734.632 RP_PERF block env=dsp idx=681 kind=dsp_block us=156185 rms=0.0458 score=0.8630 decision=0
+1797870735.664 RP_PERF block env=dsp idx=682 kind=dsp_block us=155295 rms=0.0606 score=0.2035 decision=0
+1797870735.676 I (728227) rescuepulse: Background Noise (DSP) [0/4] score=0.20 f0=312Hz [RMS L:0.061 R:0.043] block_us=155295
+1797870736.715 RP_PERF block env=dsp idx=683 kind=dsp_block us=154032 rms=0.0405 score=0.0056 decision=0
+1797870737.115 I (729677) traffic_ctrl: Normal cycle: LANE_RIGHT now GREEN
+1797870737.750 RP_PERF block env=dsp idx=684 kind=dsp_block us=154416 rms=0.0425 score=0.9288 decision=0
+1797870738.786 RP_PERF block env=dsp idx=685 kind=dsp_block us=155712 rms=0.0692 score=0.4144 decision=0
+1797870739.834 RP_PERF block env=dsp idx=686 kind=dsp_block us=155828 rms=0.0755 score=0.1033 decision=0
+1797870739.846 I (732397) rescuepulse: Background Noise (DSP) [0/4] score=0.10 f0=500Hz [RMS L:0.075 R:0.047] block_us=155828
+1797870740.870 RP_PERF block env=dsp idx=687 kind=dsp_block us=154540 rms=0.0501 score=0.0276 decision=0
+1797870741.904 RP_PERF block env=dsp idx=688 kind=dsp_block us=153716 rms=0.0770 score=0.0033 decision=0
+1797870742.955 RP_PERF block env=dsp idx=689 kind=dsp_block us=155055 rms=0.0929 score=0.6771 decision=1
+1797870743.989 RP_PERF block env=dsp idx=690 kind=dsp_block us=155663 rms=0.0519 score=0.2015 decision=1
+1797870744.000 I (736547) rescuepulse: Background Noise (DSP) [2/4] score=0.20 f0=438Hz [RMS L:0.052 R:0.041] block_us=155663
+1797870745.026 RP_PERF block env=dsp idx=691 kind=dsp_block us=155266 rms=0.0478 score=0.1724 decision=0
+1797870746.074 RP_PERF block env=dsp idx=692 kind=dsp_block us=154097 rms=0.0692 score=0.0053 decision=0
+1797870747.111 RP_PERF block env=dsp idx=693 kind=dsp_block us=156329 rms=0.0915 score=0.5196 decision=0
+1797870747.204 I (739767) traffic_ctrl: Normal cycle: LANE_CENTER now GREEN
+1797870748.146 RP_PERF block env=dsp idx=694 kind=dsp_block us=157785 rms=0.0712 score=0.5724 decision=1
+1797870748.157 I (740707) rescuepulse: Background Noise (DSP) [1/4] score=0.57 f0=312Hz [RMS L:0.071 R:0.049] block_us=157785
+1797870749.196 RP_PERF block env=dsp idx=695 kind=dsp_block us=155776 rms=0.0605 score=0.2021 decision=1
+1797870750.230 RP_PERF block env=dsp idx=696 kind=dsp_block us=155125 rms=0.0550 score=0.6738 decision=0
+1797870751.264 RP_PERF block env=dsp idx=697 kind=dsp_block us=154109 rms=0.0552 score=0.7909 decision=0
+1797870752.315 RP_PERF block env=dsp idx=698 kind=dsp_block us=157436 rms=0.0827 score=0.2127 decision=1
+1797870752.327 I (744877) rescuepulse: Background Noise (DSP) [2/4] score=0.21 f0=625Hz [RMS L:0.083 R:0.047] block_us=157436
+1797870753.348 RP_PERF block env=dsp idx=699 kind=dsp_block us=153819 rms=0.0332 score=0.0000 decision=0
+1797870754.385 RP_PERF block env=dsp idx=700 kind=dsp_block us=155693 rms=0.0903 score=0.3041 decision=0
+1797870755.434 RP_PERF block env=dsp idx=701 kind=dsp_block us=154848 rms=0.0827 score=0.3547 decision=0
+1797870756.469 RP_PERF block env=dsp idx=702 kind=dsp_block us=156218 rms=0.1101 score=0.6497 decision=1
+1797870756.480 I (749027) rescuepulse: Background Noise (DSP) [1/4] score=0.65 f0=656Hz [RMS L:0.110 R:0.077] block_us=156218
+1797870757.503 RP_PERF block env=dsp idx=703 kind=dsp_block us=155729 rms=0.0622 score=0.0296 decision=1
+1797870757.510 I (750067) traffic_ctrl: Normal cycle: LANE_LEFT now GREEN
+1797870758.553 RP_PERF block env=dsp idx=704 kind=dsp_block us=153895 rms=0.0553 score=0.0000 decision=0
+1797870759.588 RP_PERF block env=dsp idx=705 kind=dsp_block us=154205 rms=0.0355 score=0.1300 decision=0
+1797870760.620 RP_PERF block env=dsp idx=706 kind=dsp_block us=152288 rms=0.0813 score=0.0050 decision=0
+1797870760.631 I (753187) rescuepulse: Background Noise (DSP) [1/4] score=0.01 f0=500Hz [RMS L:0.055 R:0.081] block_us=152288
+1797870761.673 RP_PERF block env=dsp idx=707 kind=dsp_block us=154046 rms=0.0656 score=0.1286 decision=0
+1797870762.708 RP_PERF block env=dsp idx=708 kind=dsp_block us=154422 rms=0.0528 score=0.0271 decision=0
+1797870763.742 RP_PERF block env=dsp idx=709 kind=dsp_block us=153919 rms=0.0497 score=0.0000 decision=0
+1797870764.791 RP_PERF block env=dsp idx=710 kind=dsp_block us=154218 rms=0.0389 score=0.5345 decision=0
+1797870764.803 I (757357) rescuepulse: Background Noise (DSP) [0/4] score=0.53 f0=656Hz [RMS L:0.039 R:0.036] block_us=154218
+1797870765.830 RP_PERF block env=dsp idx=711 kind=dsp_block us=156058 rms=0.0768 score=0.1436 decision=1
+1797870766.865 RP_PERF block env=dsp idx=712 kind=dsp_block us=156280 rms=0.0903 score=1.0000 decision=1
+1797870767.663 I (760227) traffic_ctrl: Normal cycle: LANE_RIGHT now GREEN
+1797870767.915 RP_PERF block env=dsp idx=713 kind=dsp_block us=156408 rms=0.1494 score=0.0000 decision=0
+1797870768.948 RP_PERF block env=dsp idx=714 kind=dsp_block us=156471 rms=0.1011 score=0.9595 decision=0
+1797870768.959 I (761517) rescuepulse: Background Noise (DSP) [2/4] score=0.96 f0=688Hz [RMS L:0.101 R:0.046] block_us=156471
+1797870769.985 RP_PERF block env=dsp idx=715 kind=dsp_block us=156307 rms=0.1171 score=1.0000 decision=0
+1797870771.034 RP_PERF block env=dsp idx=716 kind=dsp_block us=155784 rms=0.0966 score=0.6397 decision=1
+1797870772.069 RP_PERF block env=dsp idx=717 kind=dsp_block us=155747 rms=0.0755 score=0.3986 decision=1
+1797870773.103 RP_PERF block env=dsp idx=718 kind=dsp_block us=156436 rms=0.0796 score=0.6079 decision=0
+1797870773.114 I (765667) rescuepulse: Background Noise (DSP) [2/4] score=0.61 f0=500Hz [RMS L:0.080 R:0.048] block_us=156436
+1797870774.155 RP_PERF block env=dsp idx=719 kind=dsp_block us=156333 rms=0.1068 score=0.1324 decision=0
+1797870775.189 RP_PERF block env=dsp idx=720 kind=dsp_block us=155730 rms=0.1693 score=0.5565 decision=0
+1797870776.224 RP_PERF block env=dsp idx=721 kind=dsp_block us=156277 rms=0.0813 score=0.9246 decision=0
+1797870777.272 RP_PERF block env=dsp idx=722 kind=dsp_block us=156046 rms=0.0804 score=0.1049 decision=0
+1797870777.283 I (769837) rescuepulse: Background Noise (DSP) [0/4] score=0.10 f0=531Hz [RMS L:0.080 R:0.046] block_us=156046
+1797870777.682 I (770247) traffic_ctrl: Normal cycle: LANE_CENTER now GREEN
+1797870778.310 RP_PERF block env=dsp idx=723 kind=dsp_block us=156619 rms=0.0852 score=1.0000 decision=0
+1797870779.345 RP_PERF block env=dsp idx=724 kind=dsp_block us=157030 rms=0.1057 score=0.7480 decision=0
+1797870780.395 RP_PERF block env=dsp idx=725 kind=dsp_block us=157334 rms=0.1021 score=0.4555 decision=1
+1797870781.427 RP_PERF block env=dsp idx=726 kind=dsp_block us=156171 rms=0.0934 score=0.7832 decision=1
+1797870781.439 I (773987) rescuepulse: Background Noise (DSP) [2/4] score=0.78 f0=562Hz [RMS L:0.093 R:0.053] block_us=156171
+1797870782.464 RP_PERF block env=dsp idx=727 kind=dsp_block us=156430 rms=0.1127 score=1.0000 decision=1
+1797870783.514 RP_PERF block env=dsp idx=728 kind=dsp_block us=156529 rms=0.0879 score=0.5895 decision=1
+1797870784.548 RP_PERF block env=dsp idx=729 kind=dsp_block us=155577 rms=0.1085 score=0.9521 decision=0
+1797870785.580 RP_PERF block env=dsp idx=730 kind=dsp_block us=154581 rms=0.0912 score=0.2103 decision=0
+1797870785.592 I (778147) rescuepulse: Background Noise (DSP) [2/4] score=0.21 f0=375Hz [RMS L:0.091 R:0.033] block_us=154581
+1797870786.633 RP_PERF block env=dsp idx=731 kind=dsp_block us=155198 rms=0.0823 score=0.0955 decision=0
+1797870787.667 RP_PERF block env=dsp idx=732 kind=dsp_block us=154831 rms=0.0886 score=0.1895 decision=1
+1797870787.761 I (780327) traffic_ctrl: Normal cycle: LANE_LEFT now GREEN
+1797870788.702 RP_PERF block env=dsp idx=733 kind=dsp_block us=154764 rms=0.1148 score=0.3757 decision=1
+1797870789.752 RP_PERF block env=dsp idx=734 kind=dsp_block us=155953 rms=0.1119 score=0.0677 decision=0
+1797870789.763 I (782317) rescuepulse: Background Noise (DSP) [2/4] score=0.07 f0=344Hz [RMS L:0.112 R:0.051] block_us=155953
+1797870790.789 RP_PERF block env=dsp idx=735 kind=dsp_block us=156776 rms=0.1186 score=0.3102 decision=0
+1797870791.823 RP_PERF block env=dsp idx=736 kind=dsp_block us=156096 rms=0.0952 score=0.9627 decision=0
+1797870792.873 RP_PERF block env=dsp idx=737 kind=dsp_block us=155641 rms=0.1192 score=0.2275 decision=1
+1797870793.906 RP_PERF block env=dsp idx=738 kind=dsp_block us=155338 rms=0.0728 score=0.6339 decision=1
+1797870793.917 I (786467) rescuepulse: Background Noise (DSP) [2/4] score=0.63 f0=469Hz [RMS L:0.073 R:0.050] block_us=155338
+1797870794.941 RP_PERF block env=dsp idx=739 kind=dsp_block us=154193 rms=0.1071 score=0.0510 decision=1
+1797870795.990 RP_PERF block env=dsp idx=740 kind=dsp_block us=153078 rms=0.0913 score=0.1403 decision=0
+1797870797.026 RP_PERF block env=dsp idx=741 kind=dsp_block us=153909 rms=0.0784 score=0.0109 decision=0
+1797870798.056 RP_PERF block env=dsp idx=742 kind=dsp_block us=151323 rms=0.0674 score=0.1220 decision=0
+1797870798.068 I (790617) rescuepulse: Background Noise (DSP) [1/4] score=0.12 f0=344Hz [RMS L:0.067 R:0.046] block_us=151323
+1797870798.073 I (790627) traffic_ctrl: Normal cycle: LANE_RIGHT now GREEN
+1797870799.109 RP_PERF block env=dsp idx=743 kind=dsp_block us=151825 rms=0.1056 score=0.7870 decision=0
+1797870800.144 RP_PERF block env=dsp idx=744 kind=dsp_block us=152294 rms=0.1163 score=0.8796 decision=0
+1797870801.180 RP_PERF block env=dsp idx=745 kind=dsp_block us=153436 rms=0.1227 score=0.0781 decision=0
+1797870802.228 RP_PERF block env=dsp idx=746 kind=dsp_block us=153197 rms=0.0815 score=0.6183 decision=0
+1797870802.239 I (794797) rescuepulse: Background Noise (DSP) [0/4] score=0.62 f0=562Hz [RMS L:0.081 R:0.056] block_us=153197
+1797870803.265 RP_PERF block env=dsp idx=747 kind=dsp_block us=153204 rms=0.1361 score=0.8057 decision=0
+1797870804.298 RP_PERF block env=dsp idx=748 kind=dsp_block us=152033 rms=0.1457 score=0.7758 decision=1
+1797870805.349 RP_PERF block env=dsp idx=749 kind=dsp_block us=152311 rms=0.1373 score=0.8368 decision=1
+1797870806.381 RP_PERF block env=dsp idx=750 kind=dsp_block us=151360 rms=0.1708 score=0.8658 decision=0
+1797870806.392 I (798947) rescuepulse: Background Noise (DSP) [2/4] score=0.87 f0=406Hz [RMS L:0.171 R:0.112] block_us=151360
+1797870807.416 RP_PERF block env=dsp idx=751 kind=dsp_block us=149977 rms=0.2447 score=1.0000 decision=1
+1797870808.210 I (800777) traffic_ctrl: Normal cycle: LANE_CENTER now GREEN
+1797870808.467 RP_PERF block env=dsp idx=752 kind=dsp_block us=150851 rms=0.2207 score=0.9220 decision=1
+1797870809.503 RP_PERF block env=dsp idx=753 kind=dsp_block us=151447 rms=0.1671 score=0.6317 decision=1
+1797870810.535 RP_PERF block env=dsp idx=754 kind=dsp_block us=150936 rms=0.1393 score=0.6327 decision=1
+1797870810.546 W (803097) rescuepulse: SIREN DETECTED (DSP) [CENTER] [4/4] score=0.63 f0=344Hz lag=1 maxpcm=16723 block_us=150936
+1797870810.552 I (803107) traffic_ctrl: 🚨 Siren detected: LANE_CENTER (confidence: 0.63)
+1797870810.561 I (803117) traffic_ctrl: Siren on active GREEN lane - extending without clearance
+1797870811.585 RP_PERF block env=dsp idx=755 kind=dsp_block us=149401 rms=0.2099 score=0.8918 decision=1
+1797870812.620 RP_PERF block env=dsp idx=756 kind=dsp_block us=149392 rms=0.1593 score=0.9112 decision=1
+1797870813.654 RP_PERF block env=dsp idx=757 kind=dsp_block us=148538 rms=0.1977 score=0.8679 decision=1
+1797870814.705 RP_PERF block env=dsp idx=758 kind=dsp_block us=150993 rms=0.1992 score=0.9540 decision=1
+1797870814.716 W (807267) rescuepulse: SIREN DETECTED (DSP) [CENTER] [4/4] score=0.95 f0=562Hz lag=1 maxpcm=21900 block_us=150993
+1797870814.724 I (807277) traffic_ctrl: 🚨 Siren detected: LANE_CENTER (confidence: 0.95)
+1797870815.743 RP_PERF block env=dsp idx=759 kind=dsp_block us=152220 rms=0.1894 score=0.7929 decision=1
+1797870816.778 RP_PERF block env=dsp idx=760 kind=dsp_block us=152478 rms=0.1716 score=0.9820 decision=1
+1797870817.828 RP_PERF block env=dsp idx=761 kind=dsp_block us=151850 rms=0.1598 score=0.2024 decision=1
+1797870818.860 RP_PERF block env=dsp idx=762 kind=dsp_block us=150868 rms=0.1988 score=0.8415 decision=1
+1797870818.871 W (811427) rescuepulse: SIREN DETECTED (DSP) [CENTER] [4/4] score=0.84 f0=500Hz lag=0 maxpcm=21362 block_us=150868
+1797870818.878 I (811437) traffic_ctrl: 🚨 Siren detected: LANE_CENTER (confidence: 0.84)
+1797870819.898 RP_PERF block env=dsp idx=763 kind=dsp_block us=151734 rms=0.1500 score=0.7512 decision=1
+1797870820.945 RP_PERF block env=dsp idx=764 kind=dsp_block us=149501 rms=0.1504 score=0.7667 decision=1
+1797870821.980 RP_PERF block env=dsp idx=765 kind=dsp_block us=149405 rms=0.1103 score=0.7489 decision=0
+1797870823.013 RP_PERF block env=dsp idx=766 kind=dsp_block us=149071 rms=0.1017 score=0.7416 decision=1
+1797870823.024 W (815577) rescuepulse: SIREN DETECTED (DSP) [CENTER] [3/4] score=0.74 f0=531Hz lag=1 maxpcm=15153 block_us=149071
+1797870823.031 I (815587) traffic_ctrl: 🚨 Siren detected: LANE_CENTER (confidence: 0.74)
+1797870824.065 RP_PERF block env=dsp idx=767 kind=dsp_block us=149797 rms=0.1223 score=0.5674 decision=1
+1797870825.101 RP_PERF block env=dsp idx=768 kind=dsp_block us=150108 rms=0.0823 score=0.7100 decision=1
+1797870826.134 RP_PERF block env=dsp idx=769 kind=dsp_block us=148573 rms=0.1234 score=0.8063 decision=1
+1797870827.183 RP_PERF block env=dsp idx=770 kind=dsp_block us=149601 rms=0.1163 score=0.7121 decision=1
+1797870827.194 W (819747) rescuepulse: SIREN DETECTED (DSP) [LEFT] [4/4] score=0.71 f0=312Hz lag=-32 maxpcm=16471 block_us=149601
+1797870827.200 I (819757) traffic_ctrl: 🚨 Siren detected: LANE_LEFT (confidence: 0.71)
+1797870827.209 I (819767) traffic_ctrl: Entering CLEARANCE mode: 2s all-red before emergency LANE_LEFT
+1797870828.219 RP_PERF block env=dsp idx=771 kind=dsp_block us=148205 rms=0.1483 score=0.8716 decision=1
+1797870829.255 RP_PERF block env=dsp idx=772 kind=dsp_block us=151433 rms=0.1335 score=0.9005 decision=1
+1797870829.264 I (821817) traffic_ctrl: Entering EMERGENCY mode: LANE_LEFT GREEN (emergency vehicle)
+1797870830.307 RP_PERF block env=dsp idx=773 kind=dsp_block us=152318 rms=0.1693 score=0.8855 decision=1
+1797870831.341 RP_PERF block env=dsp idx=774 kind=dsp_block us=152371 rms=0.1433 score=0.0115 decision=1
+1797870831.352 W (823907) rescuepulse: SIREN DETECTED (DSP) [RIGHT] [4/4] score=0.01 f0=438Hz lag=28 maxpcm=18285 block_us=152371
+1797870831.357 I (823917) traffic_ctrl: 🚨 Siren detected: LANE_RIGHT (confidence: 0.01)
+1797870831.367 I (823917) traffic_ctrl: Entering CLEARANCE mode: 2s all-red before emergency LANE_RIGHT
+1797870832.380 RP_PERF block env=dsp idx=775 kind=dsp_block us=154571 rms=0.0803 score=0.0326 decision=0
+1797870833.427 RP_PERF block env=dsp idx=776 kind=dsp_block us=153735 rms=0.0848 score=0.0984 decision=0
+1797870833.436 I (825997) traffic_ctrl: Entering EMERGENCY mode: LANE_RIGHT GREEN (emergency vehicle)
+1797870834.463 RP_PERF block env=dsp idx=777 kind=dsp_block us=152816 rms=0.1406 score=0.0034 decision=0
+1797870835.497 RP_PERF block env=dsp idx=778 kind=dsp_block us=153072 rms=0.0735 score=0.0106 decision=0
+1797870835.508 I (828067) rescuepulse: Background Noise (DSP) [0/4] score=0.01 f0=688Hz [RMS L:0.073 R:0.036] block_us=153072
+1797870836.549 RP_PERF block env=dsp idx=779 kind=dsp_block us=153707 rms=0.0483 score=0.0495 decision=0
