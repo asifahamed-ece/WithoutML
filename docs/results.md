@@ -1,7 +1,8 @@
 # ML vs non-ML siren detection on ESP32-S3
 
-RescuePulse's INT8 CNN against a hand-written DSP detector: same held-out audio
-on a PC, and speed measured on the same ESP32-S3.
+RescuePulse's INT8 CNN against a hand-written DSP detector, under the same
+rules: a final test on held-out audio on a PC, and on the ESP32-S3, speed and
+memory plus live tests with sirens, Indian traffic and music.
 
 ## Summary
 
