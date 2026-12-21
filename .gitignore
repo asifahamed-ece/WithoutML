@@ -35,3 +35,8 @@ results/raw/
 .tmp/
 .env
 .env.*
+
+# Claude Code personal notes
+CLAUDE.local.md
+.claude/settings.local.json
+.vscode/
