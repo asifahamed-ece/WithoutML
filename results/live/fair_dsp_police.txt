@@ -1,0 +1,282 @@
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x2b (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x14f0
+load:0x403c8700,len:0xdc8
+load:0x403cb700,len:0x3008
+entry 0x403c8900
+I (24) boot: ESP-IDF 6.0.1 2nd stage bootloader
+I (25) boot: compile time Dec 20 2026 21:53:18
+I (25) boot: Multicore bootloader
+I (25) boot: chip revision: v0.2
+I (28) boot: efuse block revision: v1.4
+I (31) boot.esp32s3: Boot SPI Speed : 80MHz
+I (35) boot.esp32s3: SPI Mode       : DIO
+I (39) boot.esp32s3: SPI Flash Size : 16MB
+I (43) boot: Enabling RNG early entropy source...
+I (47) boot: Partition Table:
+I (50) boot: ## Label            Usage          Type ST Offset   Length
+I (56) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (63) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (69) boot:  2 factory          factory app      00 00 00010000 00100000
+I (76) boot: End of partition table
+I (79) esp_image: segment 0: paddr=00010020 vaddr=3c020020 size=22b94h (142228) map
+I (112) esp_image: segment 1: paddr=00032bbc vaddr=3fc94400 size=03660h ( 13920) load
+I (115) esp_image: segment 2: paddr=00036224 vaddr=40374000 size=09df4h ( 40436) load
+I (125) esp_image: segment 3: paddr=00040020 vaddr=42000020 size=1e8b4h (125108) map
+I (147) esp_image: segment 4: paddr=0005e8dc vaddr=4037ddf4 size=0656ch ( 25964) load
+I (154) esp_image: segment 5: paddr=00064e50 vaddr=50000000 size=00024h (    36) load
+I (161) boot: Loaded app from partition at offset 0x10000
+I (161) boot: Disabling RNG early entropy source...
+I (174) octal_psram: vendor id    : 0x0d (AP)
+I (174) octal_psram: dev id       : 0x02 (generation 3)
+I (174) octal_psram: density      : 0x03 (64 Mbit)
+I (176) octal_psram: good-die     : 0x01 (Pass)
+I (180) octal_psram: Latency      : 0x01 (Fixed)
+I (185) octal_psram: VCC          : 0x01 (3V)
+I (189) octal_psram: SRF          : 0x01 (Fast Refresh)
+I (194) octal_psram: BurstType    : 0x01 (Hybrid Wrap)
+I (198) octal_psram: BurstLen     : 0x01 (32 Byte)
+I (203) octal_psram: Readlatency  : 0x02 (10 cycles@Fixed)
+I (208) octal_psram: DriveStrength: 0x00 (1/1)
+I (212) esp_psram: Found 8MB PSRAM device
+I (216) esp_psram: Speed: 40MHz
+I (219) cpu_start: Multicore app
+I (953) esp_psram: SPI SRAM memory test OK
+I (961) cpu_start: GPIO 44 and 43 are used as console UART I/O pins
+I (962) cpu_start: Pro cpu start user code
+I (962) cpu_start: cpu freq: 160000000 Hz
+I (963) app_init: Application information:
+I (967) app_init: Project name:     Rescue_Pulse_PIO
+I (972) app_init: App version:      v0.1.0-23-gaf0707c-dirty
+I (977) app_init: Compile time:     Dec 20 2026 21:51:10
+I (982) app_init: ELF file SHA256:  bd52f421c...
+I (987) app_init: ESP-IDF:          6.0.1
+I (990) efuse_init: Min chip rev:     v0.0
+I (994) efuse_init: Max chip rev:     v0.99 
+I (998) efuse_init: Chip rev:         v0.2
+I (1002) heap_init: Initializing. RAM available for dynamic allocation:
+I (1009) heap_init: At 3FCC74B0 len 00022260 (136 KiB): RAM
+I (1014) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+I (1019) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+I (1024) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM
+I (1030) esp_psram: Adding pool of 8192K of PSRAM memory to heap allocator
+I (1037) spi_flash: detected chip: generic
+I (1040) spi_flash: flash io: qio
+I (1043) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (1050) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (1057) main_task: Started on CPU0
+I (1087) main_task: Calling app_main()
+I (1087) rescuepulse: BUILD MARKER PHASE11 (ST7735S SPI TFT + Dual-Mic TDOA DoA Siren Detection)
+I (1087) st7735s: Initializing ST7735S SPI LCD (SCLK=12 MOSI=11 DC=10 CS=9 RST=8 BL=7) 128x128
+I (1217) st7735s: ui_display_task started on core 0
+I (1717) rescuepulse: ST7735S Display Init: OK
+I (1717) siren_dsp: init: sr=16000 frame=512 hop=160 harm=4 ema=0.10 on=0.65/0.35 sustain=10/8 glide=125Hz
+I (1717) rescuepulse: DSP Detector Init: OK (frame=512 hop=160)
+I (1717) i2s_capture: I2S RX ready: 16000 Hz, 32-bit slot -> 16-bit PCM, stereo (BCLK=15 WS=16 DIN=17)
+I (1727) rescuepulse: I2S Init: OK
+I (1737) traffic_ctrl: Initializing Emergency Vehicle Priority Traffic Controller
+I (1737) traffic_ctrl: GPIO pins configured: 1-6, 13-14, 21
+I (1747) traffic_ctrl: Traffic control task launched (priority 3, stack 4096 bytes)
+I (1747) traffic_ctrl: Traffic control task started on core 1
+I (1757) rescuepulse: Traffic Controller Init: OK
+I (1757) traffic_ctrl: Entering NORMAL mode: starting with LANE_LEFT GREEN
+RP_PERF bench env=dsp idx=0 kind=dsp_block us=145973 rms=0.0000 score=0.5771 decision=1
+RP_PERF bench env=dsp idx=1 kind=dsp_block us=145063 rms=0.0000 score=0.3216 decision=0
+RP_PERF bench env=dsp idx=2 kind=dsp_block us=144233 rms=0.0000 score=0.5771 decision=1
+RP_PERF bench env=dsp idx=3 kind=dsp_block us=145058 rms=0.0000 score=0.3216 decision=0
+RP_PERF bench env=dsp idx=4 kind=dsp_block us=144223 rms=0.0000 score=0.5771 decision=1
+RP_PERF bench env=dsp idx=5 kind=dsp_block us=145067 rms=0.0000 score=0.3216 decision=0
+RP_PERF bench env=dsp idx=6 kind=dsp_block us=144222 rms=0.0000 score=0.5771 decision=1
+RP_PERF bench env=dsp idx=7 kind=dsp_block us=145058 rms=0.0000 score=0.3216 decision=0
+RP_PERF bench env=dsp idx=8 kind=dsp_block us=144233 rms=0.0000 score=0.5771 decision=1
+RP_PERF bench env=dsp idx=9 kind=dsp_block us=145058 rms=0.0000 score=0.3216 decision=0
+RP_PERF bench env=dsp idx=10 kind=dsp_block us=144223 rms=0.0000 score=0.5771 decision=1
+RP_PERF bench env=dsp idx=11 kind=dsp_block us=145067 rms=0.0000 score=0.3216 decision=0
+RP_PERF bench env=dsp idx=12 kind=dsp_block us=144222 rms=0.0000 score=0.5771 decision=1
+RP_PERF bench env=dsp idx=13 kind=dsp_block us=145058 rms=0.0000 score=0.3216 decision=0
+RP_PERF bench env=dsp idx=14 kind=dsp_block us=144233 rms=0.0000 score=0.5771 decision=1
+RP_PERF bench env=dsp idx=15 kind=dsp_block us=145058 rms=0.0000 score=0.3216 decision=0
+RP_PERF bench env=dsp idx=16 kind=dsp_block us=144223 rms=0.0000 score=0.5771 decision=1
+RP_PERF bench env=dsp idx=17 kind=dsp_block us=145067 rms=0.0000 score=0.3216 decision=0
+RP_PERF bench env=dsp idx=18 kind=dsp_block us=144222 rms=0.0000 score=0.5771 decision=1
+RP_PERF bench env=dsp idx=19 kind=dsp_block us=145058 rms=0.0000 score=0.3216 decision=0
+RP_PERF bench env=dsp idx=20 kind=dsp_block us=144233 rms=0.0000 score=0.5771 decision=1
+RP_PERF bench env=dsp idx=21 kind=dsp_block us=145058 rms=0.0000 score=0.3216 decision=0
+RP_PERF bench env=dsp idx=22 kind=dsp_block us=144223 rms=0.0000 score=0.5771 decision=1
+RP_PERF bench env=dsp idx=23 kind=dsp_block us=145068 rms=0.0000 score=0.3216 decision=0
+RP_PERF bench env=dsp idx=24 kind=dsp_block us=144223 rms=0.0000 score=0.5771 decision=1
+RP_PERF bench env=dsp idx=25 kind=dsp_block us=145058 rms=0.0000 score=0.3216 decision=0
+RP_PERF bench env=dsp idx=26 kind=dsp_block us=144233 rms=0.0000 score=0.5771 decision=1
+RP_PERF bench env=dsp idx=27 kind=dsp_block us=145058 rms=0.0000 score=0.3216 decision=0
+RP_PERF bench env=dsp idx=28 kind=dsp_block us=144223 rms=0.0000 score=0.5771 decision=1
+RP_PERF bench env=dsp idx=29 kind=dsp_block us=145068 rms=0.0000 score=0.3216 decision=0
+RP_PERF bench env=dsp idx=30 kind=dsp_block us=144223 rms=0.0000 score=0.5771 decision=1
+RP_PERF bench env=dsp idx=31 kind=dsp_block us=145058 rms=0.0000 score=0.3216 decision=0
+RP_PERF bench env=dsp idx=32 kind=dsp_block us=144233 rms=0.0000 score=0.5771 decision=1
+RP_PERF bench env=dsp idx=33 kind=dsp_block us=145058 rms=0.0000 score=0.3216 decision=0
+RP_PERF bench env=dsp idx=34 kind=dsp_block us=144223 rms=0.0000 score=0.5771 decision=1
+RP_PERF bench env=dsp idx=35 kind=dsp_block us=145068 rms=0.0000 score=0.3216 decision=0
+RP_PERF bench env=dsp idx=36 kind=dsp_block us=144223 rms=0.0000 score=0.5771 decision=1
+RP_PERF bench env=dsp idx=37 kind=dsp_block us=145058 rms=0.0000 score=0.3216 decision=0
+RP_PERF bench env=dsp idx=38 kind=dsp_block us=144233 rms=0.0000 score=0.5771 decision=1
+RP_PERF bench env=dsp idx=39 kind=dsp_block us=145058 rms=0.0000 score=0.3216 decision=0
+RP_PERF bench env=dsp idx=40 kind=dsp_block us=144223 rms=0.0000 score=0.5771 decision=1
+RP_PERF bench env=dsp idx=41 kind=dsp_block us=145068 rms=0.0000 score=0.3216 decision=0
+RP_PERF bench env=dsp idx=42 kind=dsp_block us=144223 rms=0.0000 score=0.5771 decision=1
+RP_PERF bench env=dsp idx=43 kind=dsp_block us=145058 rms=0.0000 score=0.3216 decision=0
+RP_PERF bench env=dsp idx=44 kind=dsp_block us=144233 rms=0.0000 score=0.5771 decision=1
+RP_PERF bench env=dsp idx=45 kind=dsp_block us=145058 rms=0.0000 score=0.3216 decision=0
+RP_PERF bench env=dsp idx=46 kind=dsp_block us=144223 rms=0.0000 score=0.5771 decision=1
+RP_PERF bench env=dsp idx=47 kind=dsp_block us=145068 rms=0.0000 score=0.3216 decision=0
+RP_PERF bench env=dsp idx=48 kind=dsp_block us=144223 rms=0.0000 score=0.5771 decision=1
+RP_PERF bench env=dsp idx=49 kind=dsp_block us=145058 rms=0.0000 score=0.3216 decision=0
+RP_PERF bench env=dsp idx=50 kind=dsp_block us=144233 rms=0.0000 score=0.5771 decision=1
+RP_PERF bench env=dsp idx=51 kind=dsp_block us=145058 rms=0.0000 score=0.3216 decision=0
+RP_PERF bench env=dsp idx=52 kind=dsp_block us=144223 rms=0.0000 score=0.5771 decision=1
+RP_PERF bench env=dsp idx=53 kind=dsp_block us=145073 rms=0.0000 score=0.3216 decision=0
+RP_PERF bench env=dsp idx=54 kind=dsp_block us=144223 rms=0.0000 score=0.5771 decision=1
+RP_PERF bench env=dsp idx=55 kind=dsp_block us=145058 rms=0.0000 score=0.3216 decision=0
+RP_PERF bench env=dsp idx=56 kind=dsp_block us=144233 rms=0.0000 score=0.5771 decision=1
+RP_PERF bench env=dsp idx=57 kind=dsp_block us=145058 rms=0.0000 score=0.3216 decision=0
+RP_PERF bench env=dsp idx=58 kind=dsp_block us=144223 rms=0.0000 score=0.5771 decision=1
+RP_PERF bench env=dsp idx=59 kind=dsp_block us=145068 rms=0.0000 score=0.3216 decision=0
+RP_PERF bench env=dsp idx=60 kind=dsp_block us=144223 rms=0.0000 score=0.5771 decision=1
+RP_PERF bench env=dsp idx=61 kind=dsp_block us=145058 rms=0.0000 score=0.3216 decision=0
+RP_PERF bench env=dsp idx=62 kind=dsp_block us=144233 rms=0.0000 score=0.5771 decision=1
+RP_PERF bench env=dsp idx=63 kind=dsp_block us=145058 rms=0.0000 score=0.3216 decision=0
+RP_PERF bench env=dsp idx=64 kind=dsp_block us=144223 rms=0.0000 score=0.5771 decision=1
+RP_PERF bench env=dsp idx=65 kind=dsp_block us=145068 rms=0.0000 score=0.3216 decision=0
+RP_PERF bench env=dsp idx=66 kind=dsp_block us=144223 rms=0.0000 score=0.5771 decision=1
+I (11867) traffic_ctrl: Normal cycle: LANE_RIGHT now GREEN
+RP_PERF bench env=dsp idx=67 kind=dsp_block us=145166 rms=0.0000 score=0.3216 decision=0
+RP_PERF bench env=dsp idx=68 kind=dsp_block us=144260 rms=0.0000 score=0.5771 decision=1
+RP_PERF bench env=dsp idx=69 kind=dsp_block us=145059 rms=0.0000 score=0.3216 decision=0
+RP_PERF bench env=dsp idx=70 kind=dsp_block us=144233 rms=0.0000 score=0.5771 decision=1
+RP_PERF bench env=dsp idx=71 kind=dsp_block us=145069 rms=0.0000 score=0.3216 decision=0
+RP_PERF bench env=dsp idx=72 kind=dsp_block us=144232 rms=0.0000 score=0.5771 decision=1
+RP_PERF bench env=dsp idx=73 kind=dsp_block us=145059 rms=0.0000 score=0.3216 decision=0
+RP_PERF bench env=dsp idx=74 kind=dsp_block us=144244 rms=0.0000 score=0.5771 decision=1
+RP_PERF bench env=dsp idx=75 kind=dsp_block us=145059 rms=0.0000 score=0.3216 decision=0
+RP_PERF bench env=dsp idx=76 kind=dsp_block us=144233 rms=0.0000 score=0.5771 decision=1
+RP_PERF bench env=dsp idx=77 kind=dsp_block us=145069 rms=0.0000 score=0.3216 decision=0
+RP_PERF bench env=dsp idx=78 kind=dsp_block us=144232 rms=0.0000 score=0.5771 decision=1
+RP_PERF bench env=dsp idx=79 kind=dsp_block us=145059 rms=0.0000 score=0.3216 decision=0
+RP_PERF bench env=dsp idx=80 kind=dsp_block us=144244 rms=0.0000 score=0.5771 decision=1
+RP_PERF bench env=dsp idx=81 kind=dsp_block us=145059 rms=0.0000 score=0.3216 decision=0
+RP_PERF bench env=dsp idx=82 kind=dsp_block us=144233 rms=0.0000 score=0.5771 decision=1
+RP_PERF bench env=dsp idx=83 kind=dsp_block us=145069 rms=0.0000 score=0.3216 decision=0
+RP_PERF bench env=dsp idx=84 kind=dsp_block us=144232 rms=0.0000 score=0.5771 decision=1
+RP_PERF bench env=dsp idx=85 kind=dsp_block us=145059 rms=0.0000 score=0.3216 decision=0
+RP_PERF bench env=dsp idx=86 kind=dsp_block us=144244 rms=0.0000 score=0.5771 decision=1
+RP_PERF bench env=dsp idx=87 kind=dsp_block us=145059 rms=0.0000 score=0.3216 decision=0
+RP_PERF bench env=dsp idx=88 kind=dsp_block us=144233 rms=0.0000 score=0.5771 decision=1
+RP_PERF bench env=dsp idx=89 kind=dsp_block us=145069 rms=0.0000 score=0.3216 decision=0
+RP_PERF bench env=dsp idx=90 kind=dsp_block us=144232 rms=0.0000 score=0.5771 decision=1
+RP_PERF bench env=dsp idx=91 kind=dsp_block us=145059 rms=0.0000 score=0.3216 decision=0
+RP_PERF bench env=dsp idx=92 kind=dsp_block us=144244 rms=0.0000 score=0.5771 decision=1
+RP_PERF bench env=dsp idx=93 kind=dsp_block us=145059 rms=0.0000 score=0.3216 decision=0
+RP_PERF bench env=dsp idx=94 kind=dsp_block us=144233 rms=0.0000 score=0.5771 decision=1
+RP_PERF bench env=dsp idx=95 kind=dsp_block us=145069 rms=0.0000 score=0.3216 decision=0
+RP_PERF bench env=dsp idx=96 kind=dsp_block us=144232 rms=0.0000 score=0.5771 decision=1
+RP_PERF bench env=dsp idx=97 kind=dsp_block us=145059 rms=0.0000 score=0.3216 decision=0
+RP_PERF bench env=dsp idx=98 kind=dsp_block us=144244 rms=0.0000 score=0.5771 decision=1
+RP_PERF bench env=dsp idx=99 kind=dsp_block us=145059 rms=0.0000 score=0.3216 decision=0
+RP_PERF boot env=dsp free_heap=8549064 min_free_heap=8549064 stack_main=2584 reset_reason=1 cpu_mhz=160
+I (16767) rescuepulse: audio_capture_task started on core 0
+I (16767) rescuepulse: Pipeline started: capture(Core0) -> inference(Core1)
+I (16767) rescuepulse: inference_task (DSP) started on core 1
+I (16777) main_task: Returned from app_main()
+RP_PERF block env=dsp idx=0 kind=dsp_block us=150319 rms=0.1162 score=1.0000 decision=1
+RP_PERF block env=dsp idx=1 kind=dsp_block us=150150 rms=0.1076 score=1.0000 decision=1
+RP_PERF block env=dsp idx=2 kind=dsp_block us=149042 rms=0.1269 score=1.0000 decision=1
+RP_PERF block env=dsp idx=3 kind=dsp_block us=149313 rms=0.0687 score=0.8664 decision=1
+W (21027) rescuepulse: SIREN DETECTED (DSP) [CENTER] [4/4] score=0.87 f0=438Hz lag=2 maxpcm=8388 block_us=149313
+I (21037) traffic_ctrl: 🚨 Siren detected: LANE_CENTER (confidence: 0.87)
+I (21047) traffic_ctrl: Entering CLEARANCE mode: 2s all-red before emergency LANE_CENTER
+RP_PERF block env=dsp idx=4 kind=dsp_block us=152665 rms=0.0732 score=0.0618 decision=1
+RP_PERF block env=dsp idx=5 kind=dsp_block us=154143 rms=0.0470 score=0.0000 decision=0
+I (23107) traffic_ctrl: Entering EMERGENCY mode: LANE_CENTER GREEN (emergency vehicle)
+RP_PERF block env=dsp idx=6 kind=dsp_block us=154340 rms=0.0514 score=0.0428 decision=0
+RP_PERF block env=dsp idx=7 kind=dsp_block us=149963 rms=0.1086 score=0.9988 decision=1
+I (25187) rescuepulse: Background Noise (DSP) [2/4] score=1.00 f0=1094Hz [RMS L:0.109 R:0.079] block_us=149963
+RP_PERF block env=dsp idx=8 kind=dsp_block us=151857 rms=0.1409 score=1.0000 decision=1
+RP_PERF block env=dsp idx=9 kind=dsp_block us=150733 rms=0.1156 score=0.9723 decision=1
+RP_PERF block env=dsp idx=10 kind=dsp_block us=150023 rms=0.1050 score=1.0000 decision=1
+RP_PERF block env=dsp idx=11 kind=dsp_block us=149220 rms=0.1147 score=0.9581 decision=1
+W (29337) rescuepulse: SIREN DETECTED (DSP) [CENTER] [4/4] score=0.96 f0=875Hz lag=1 maxpcm=9586 block_us=149220
+I (29347) traffic_ctrl: 🚨 Siren detected: LANE_CENTER (confidence: 0.96)
+RP_PERF block env=dsp idx=12 kind=dsp_block us=151739 rms=0.1276 score=1.0000 decision=1
+RP_PERF block env=dsp idx=13 kind=dsp_block us=151927 rms=0.1306 score=1.0000 decision=1
+RP_PERF block env=dsp idx=14 kind=dsp_block us=150956 rms=0.0982 score=0.4040 decision=1
+RP_PERF block env=dsp idx=15 kind=dsp_block us=149761 rms=0.1211 score=1.0000 decision=1
+W (33507) rescuepulse: SIREN DETECTED (DSP) [CENTER] [4/4] score=1.00 f0=625Hz lag=1 maxpcm=12394 block_us=149761
+I (33517) traffic_ctrl: 🚨 Siren detected: LANE_CENTER (confidence: 1.00)
+RP_PERF block env=dsp idx=16 kind=dsp_block us=150297 rms=0.1211 score=0.9980 decision=1
+RP_PERF block env=dsp idx=17 kind=dsp_block us=151655 rms=0.1380 score=1.0000 decision=1
+RP_PERF block env=dsp idx=18 kind=dsp_block us=150758 rms=0.1231 score=1.0000 decision=1
+RP_PERF block env=dsp idx=19 kind=dsp_block us=150021 rms=0.0937 score=1.0000 decision=1
+W (37667) rescuepulse: SIREN DETECTED (DSP) [CENTER] [4/4] score=1.00 f0=719Hz lag=2 maxpcm=10519 block_us=150021
+I (37677) traffic_ctrl: 🚨 Siren detected: LANE_CENTER (confidence: 1.00)
+RP_PERF block env=dsp idx=20 kind=dsp_block us=149028 rms=0.1273 score=1.0000 decision=1
+RP_PERF block env=dsp idx=21 kind=dsp_block us=151557 rms=0.1170 score=1.0000 decision=1
+RP_PERF block env=dsp idx=22 kind=dsp_block us=151736 rms=0.1371 score=1.0000 decision=1
+RP_PERF block env=dsp idx=23 kind=dsp_block us=150516 rms=0.1096 score=0.9543 decision=1
+W (41817) rescuepulse: SIREN DETECTED (DSP) [LEFT] [4/4] score=0.95 f0=781Hz lag=-17 maxpcm=14674 block_us=150516
+I (41827) traffic_ctrl: 🚨 Siren detected: LANE_LEFT (confidence: 0.95)
+I (41837) traffic_ctrl: Entering CLEARANCE mode: 2s all-red before emergency LANE_LEFT
+RP_PERF block env=dsp idx=24 kind=dsp_block us=149880 rms=0.1029 score=1.0000 decision=1
+RP_PERF block env=dsp idx=25 kind=dsp_block us=149927 rms=0.1304 score=1.0000 decision=1
+I (43907) traffic_ctrl: Entering EMERGENCY mode: LANE_LEFT GREEN (emergency vehicle)
+RP_PERF block env=dsp idx=26 kind=dsp_block us=152048 rms=0.1327 score=1.0000 decision=1
+RP_PERF block env=dsp idx=27 kind=dsp_block us=150648 rms=0.1185 score=1.0000 decision=1
+W (45987) rescuepulse: SIREN DETECTED (DSP) [RIGHT] [4/4] score=1.00 f0=875Hz lag=17 maxpcm=12521 block_us=150648
+I (45997) traffic_ctrl: 🚨 Siren detected: LANE_RIGHT (confidence: 1.00)
+I (46007) traffic_ctrl: Entering CLEARANCE mode: 2s all-red before emergency LANE_RIGHT
+RP_PERF block env=dsp idx=28 kind=dsp_block us=150397 rms=0.1003 score=0.9455 decision=1
+RP_PERF block env=dsp idx=29 kind=dsp_block us=149299 rms=0.1152 score=0.9751 decision=1
+I (48057) traffic_ctrl: Entering EMERGENCY mode: LANE_RIGHT GREEN (emergency vehicle)
+RP_PERF block env=dsp idx=30 kind=dsp_block us=149244 rms=0.0739 score=0.9474 decision=1
+RP_PERF block env=dsp idx=31 kind=dsp_block us=152127 rms=0.0567 score=0.0173 decision=1
+W (50147) rescuepulse: SIREN DETECTED (DSP) [RIGHT] [4/4] score=0.02 f0=344Hz lag=3 maxpcm=6683 block_us=152127
+I (50157) traffic_ctrl: 🚨 Siren detected: LANE_RIGHT (confidence: 0.02)
+RP_PERF block env=dsp idx=32 kind=dsp_block us=153919 rms=0.0687 score=0.0176 decision=0
+RP_PERF block env=dsp idx=33 kind=dsp_block us=154040 rms=0.0746 score=0.0393 decision=0
+RP_PERF block env=dsp idx=34 kind=dsp_block us=150486 rms=0.1140 score=1.0000 decision=1
+RP_PERF block env=dsp idx=35 kind=dsp_block us=152220 rms=0.1138 score=1.0000 decision=1
+I (54307) rescuepulse: Background Noise (DSP) [2/4] score=1.00 f0=1156Hz [RMS L:0.114 R:0.075] block_us=152220
+RP_PERF block env=dsp idx=36 kind=dsp_block us=152214 rms=0.0895 score=1.0000 decision=1
+RP_PERF block env=dsp idx=37 kind=dsp_block us=150940 rms=0.0746 score=0.8267 decision=1
+RP_PERF block env=dsp idx=38 kind=dsp_block us=150525 rms=0.1103 score=0.9381 decision=1
+RP_PERF block env=dsp idx=39 kind=dsp_block us=152171 rms=0.1078 score=1.0000 decision=1
+W (58477) rescuepulse: SIREN DETECTED (DSP) [CENTER] [4/4] score=1.00 f0=1156Hz lag=1 maxpcm=10335 block_us=152171
+I (58477) traffic_ctrl: 🚨 Siren detected: LANE_CENTER (confidence: 1.00)
+I (58487) traffic_ctrl: Entering CLEARANCE mode: 2s all-red before emergency LANE_CENTER
+RP_PERF block env=dsp idx=40 kind=dsp_block us=152415 rms=0.1339 score=0.7872 decision=1
+RP_PERF block env=dsp idx=41 kind=dsp_block us=151091 rms=0.0767 score=1.0000 decision=1
+I (60537) traffic_ctrl: Entering EMERGENCY mode: LANE_CENTER GREEN (emergency vehicle)
+RP_PERF block env=dsp idx=42 kind=dsp_block us=150964 rms=0.1079 score=1.0000 decision=1
+RP_PERF block env=dsp idx=43 kind=dsp_block us=151247 rms=0.0940 score=0.6734 decision=1
+W (62627) rescuepulse: SIREN DETECTED (DSP) [CENTER] [4/4] score=0.67 f0=344Hz lag=1 maxpcm=9593 block_us=151247
+I (62637) traffic_ctrl: 🚨 Siren detected: LANE_CENTER (confidence: 0.67)
+RP_PERF block env=dsp idx=44 kind=dsp_block us=151833 rms=0.1252 score=1.0000 decision=1
+RP_PERF block env=dsp idx=45 kind=dsp_block us=151596 rms=0.0921 score=0.9813 decision=1
+RP_PERF block env=dsp idx=46 kind=dsp_block us=151305 rms=0.0715 score=0.9487 decision=1
+RP_PERF block env=dsp idx=47 kind=dsp_block us=150760 rms=0.0778 score=0.9557 decision=1
+W (66777) rescuepulse: SIREN DETECTED (DSP) [CENTER] [4/4] score=0.96 f0=781Hz lag=1 maxpcm=7174 block_us=150760
+I (66787) traffic_ctrl: 🚨 Siren detected: LANE_CENTER (confidence: 0.96)
+RP_PERF block env=dsp idx=48 kind=dsp_block us=152599 rms=0.0846 score=1.0000 decision=1
+RP_PERF block env=dsp idx=49 kind=dsp_block us=152668 rms=0.0894 score=1.0000 decision=1
+RP_PERF block env=dsp idx=50 kind=dsp_block us=151238 rms=0.0915 score=0.9589 decision=1
+RP_PERF block env=dsp idx=51 kind=dsp_block us=150876 rms=0.0973 score=1.0000 decision=1
+W (70947) rescuepulse: SIREN DETECTED (DSP) [CENTER] [4/4] score=1.00 f0=656Hz lag=2 maxpcm=9301 block_us=150876
+I (70957) traffic_ctrl: 🚨 Siren detected: LANE_CENTER (confidence: 1.00)
+RP_PERF block env=dsp idx=52 kind=dsp_block us=150687 rms=0.1218 score=0.8731 decision=1
+RP_PERF block env=dsp idx=53 kind=dsp_block us=152400 rms=0.1117 score=1.0000 decision=1
+RP_PERF block env=dsp idx=54 kind=dsp_block us=151515 rms=0.1224 score=0.8754 decision=1
+RP_PERF block env=dsp idx=55 kind=dsp_block us=151218 rms=0.0970 score=0.9581 decision=1
+W (75107) rescuepulse: SIREN DETECTED (DSP) [CENTER] [4/4] score=0.96 f0=719Hz lag=2 maxpcm=8221 block_us=151218
+I (75117) traffic_ctrl: 🚨 Siren detected: LANE_CENTER (confidence: 0.96)
+RP_PERF block env=dsp idx=56 kind=dsp_block us=151063 rms=0.1168 score=1.0000 decision=1
