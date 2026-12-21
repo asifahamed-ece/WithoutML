@@ -41,13 +41,15 @@ Both detectors use the same 3-of-4 block vote:
 | Median delay, when detected | 4.6 s | 4.4 s |
 | Horn streams with a false alarm | **0%** | 11% |
 | Traffic and engine streams with a false alarm | **0%** | 6% |
+| Music votes called siren, live on the board (11 songs, 1x and 2x) | **3%** | 66% |
 | Time to process 1.04 s of audio on the ESP32-S3 | 330 ms | **145 ms** |
 | Load on one core at 160 MHz | 31.7% | **13.9%** |
 | Static RAM, whole firmware | 283.7 KB | **209.1 KB** |
 | Flash, whole firmware | 622 KB | **280 KB** |
 
 Under equal rules DSP finds more of these sirens and costs less, while ML raises
-fewer false alarms. Without the vote, both react in about 1.5 s but false-alarm
+fewer false alarms. Music is where ML wins most clearly: DSP mistakes most
+melodies for sirens. Without the vote, both react in about 1.5 s but false-alarm
 more. Accuracy was scored
 on recordings used for neither training nor tuning, as far as could be
 checked. The sirens are worldwide, not specifically Indian ambulances. See

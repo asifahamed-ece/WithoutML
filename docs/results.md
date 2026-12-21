@@ -30,7 +30,8 @@ needs 3 of 4 blocks to agree.
 | Flash, whole firmware | 622 KB | 280 KB | DSP |
 
 Under equal rules DSP finds more of these sirens and ML raises fewer false
-alarms. The vote, not the detector, causes most of the delay. DSP with the vote
+alarms. On the board, music separates them most: DSP called 66% of music votes
+a siren, ML 3%. The vote, not the detector, causes most of the delay. DSP with the vote
 performs much like ML without it, at under half the processing time. Neither is
 ready to control a traffic light alone.
 
@@ -141,6 +142,65 @@ of 0.03 to 0.09. ML parity passed on the board before the run.
 
 On these three clips the two detectors performed the same. That is too few
 clips to separate them; the held-out test above is the larger comparison.
+
+## Music false-alarm test on the board
+
+2026-12-21, following [music-test-protocol.md](music-test-protocol.md), which
+was committed before recording. There were 11 songs, each played from 0:30 for
+30 s at normal speed and again at 2x. The setup matched the siren test above:
+same speakers, volume and board position, and the same 3-of-4 vote for both
+detectors. Raw logs and playback times are in `results/live/`.
+
+| | ML | DSP |
+|---|---|---|
+| Votes that called music a siren | **4 of 123 (3%)** | 90 of 136 (66%) |
+| Song segments with at least one false alarm | **1 of 21** | 18 of 21 |
+| Single 1.04 s blocks called siren | **38 of 605 (6%)** | 426 of 623 (68%) |
+
+All 1x and 2x segments are counted except one pair. The Krishna flute theme
+paused by itself after 7 s during the DSP 1x run, so that pair is left out of
+the first two rows; the table below shows it anyway. The block row includes
+every segment.
+
+| Speed | Genre | Song | DSP false alarms | ML false alarms |
+|---|---|---|---|---|
+| 1x | NCS progressive house | Elektronomia - Energy | 6 of 6 | 0 of 6 |
+| 1x | NCS progressive house | Jim Yosef - Firefly | 5 of 6 | 0 of 6 |
+| 1x | first seen | Janji - Heroes Tonight | 5 of 7 | 0 of 6 |
+| 1x | indian classical flute | Chaurasia flute | 1 of 7 | 0 of 3 |
+| 1x | indian classical flute | Krishna theme flute | 1 of 6 | 4 of 6 |
+| 1x | lofi hip hop | 1 A.M Study Session | 0 of 6 | 0 of 4 |
+| 1x | lofi hip hop | Best of lofi 2021 | 1 of 6 | 0 of 6 |
+| 1x | punjabi songs | For A Reason | 6 of 7 | 0 of 7 |
+| 1x | punjabi songs | Straight Up | 7 of 7 | 0 of 6 |
+| 1x | tamil songs | Aeroplane | 4 of 6 | 0 of 6 |
+| 1x | tamil songs | Veezha Veera | 6 of 6 | 0 of 7 |
+| 2x | NCS progressive house | Elektronomia - Energy | 7 of 7 | 0 of 6 |
+| 2x | NCS progressive house | Jim Yosef - Firefly | 7 of 7 | 0 of 7 |
+| 2x | first seen | Janji - Heroes Tonight | 6 of 7 | 0 of 6 |
+| 2x | indian classical flute | Chaurasia flute | 2 of 6 | 0 of 6 |
+| 2x | indian classical flute | Krishna theme flute | 5 of 6 | 4 of 7 |
+| 2x | lofi hip hop | 1 A.M Study Session | 0 of 7 | 0 of 4 |
+| 2x | lofi hip hop | Best of lofi 2021 | 0 of 7 | 0 of 6 |
+| 2x | punjabi songs | For A Reason | 6 of 6 | 0 of 6 |
+| 2x | punjabi songs | Straight Up | 6 of 6 | 0 of 6 |
+| 2x | tamil songs | Aeroplane | 4 of 7 | 0 of 6 |
+| 2x | tamil songs | Veezha Veera | 6 of 6 | 0 of 6 |
+| 1x | **All** | | **42 of 70** | **4 of 63** |
+| 2x | **All** | | **49 of 72** | **4 of 66** |
+
+What it shows:
+
+- **Music is where ML wins clearly.** DSP called siren on almost every song
+  with a melody: electronic, Punjabi and Tamil songs, at both speeds. Its
+  rule, a strong tone whose pitch slides in the siren band, also describes
+  sung and synthesised melodies. The only songs DSP did not trip on were
+  lofi beats.
+- **ML is not immune.** Its only false alarms came from the Krishna flute theme
+  (4 of 6 votes at 1x, 4 of 7 at 2x), where a sustained flute melody resembles
+  a siren. DSP also failed on that song at 2x (5 of 6).
+- The traffic controller acted on DSP's false alarms: it would have stopped
+  traffic for music from a passing car.
 
 ## Earlier live check
 

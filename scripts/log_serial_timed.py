@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Log the board's serial output with PC timestamps, without resetting it.
+"""Log the board's serial output with PC timestamps.
 
 Each line is written as ``<unix seconds> <line>`` so that decisions can be
 matched to what the PC was playing at that moment.
@@ -20,7 +20,9 @@ from capture_device_log import find_port
 def log(port: str, out: Path, seconds: float) -> int:
     link = serial.Serial()
     link.port, link.baudrate, link.timeout = port, 115200, 0.5
-    link.dtr = link.rts = False  # opening must not pulse EN or BOOT
+    # On the USB-UART socket, opening the port can still restart the board,
+    # so wait for its self-test before playing anything.
+    link.dtr = link.rts = False
     link.open()
     end, pending, count = time.time() + seconds, b"", 0
     with open(out, "w", encoding="utf-8") as handle:
