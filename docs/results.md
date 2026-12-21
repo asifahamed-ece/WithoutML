@@ -120,7 +120,29 @@ because upstream's FFT buffer is not aligned for the S3's SIMD instructions.
 Upstream RescuePulse has the same source line, so its builds may be affected,
 depending on where the linker places the buffer.
 
-## Live microphone check
+## Live test on the board
+
+2026-12-21: YouTube clips played on a loop through laptop speakers about 15 cm
+from the board, at the same volume for both builds. Each build heard the same
+part of each clip: playback was offset by the difference in self-test time.
+Both builds use the 3-of-4 vote.
+
+| Clip | ML: votes saying siren | DSP: votes saying siren |
+|---|---|---|
+| [Indian ambulance siren](https://youtu.be/z26NLCIjyNs), 60 s | 13 of 14 | 14 of 14 |
+| [Police siren](https://youtu.be/HKieGUH9pzg), 60 s | 12 of 14 | 12 of 14 |
+| [Indian traffic with horns](https://youtu.be/9wbA9FVtWF4), 120 s | 0 of 28 | 0 of 28 |
+
+Before the vote, 4 of 115 ML blocks and 11 of 115 DSP blocks called the traffic
+a siren. Both first detected each siren about 4.3 s after listening began,
+the earliest the vote allows. Live processing took 330 ms per block for ML and
+about 150 ms for DSP. Siren levels were about 0.1 to 0.2 RMS against room noise
+of 0.03 to 0.09. ML parity passed on the board before the run.
+
+On these three clips the two detectors performed the same. That is too few
+clips to separate them; the held-out test above is the larger comparison.
+
+## Earlier live check
 
 One informal session on 2026-12-20: a phone played the clips near the two
 INMP441 microphones, 120 s per recording, first with ML and then with DSP.
