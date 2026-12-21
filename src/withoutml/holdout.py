@@ -17,6 +17,7 @@ from __future__ import annotations
 import numpy as np
 
 from .dsp_detector import DspConfig, FrameFeatures, frame_features_stream, run_state_machine
+from .ml_detector import VoteState
 
 SR = 16000
 BLOCK = 16640
@@ -53,6 +54,29 @@ def dsp_block_decisions(pcm: np.ndarray, cfg: DspConfig) -> np.ndarray:
         owner += [b] * len(frames)
     on = run_state_machine(features, cfg)
     return np.bincount(np.array(owner)[on], minlength=n_blocks) > 0
+
+
+def loud_blocks(pcm: np.ndarray) -> np.ndarray:
+    """Blocks that pass the firmware's RMS gate."""
+    blocks = pcm[: len(pcm) // BLOCK * BLOCK].reshape(-1, BLOCK) / 32768.0
+    return blocks.std(axis=1) >= RMS_GATE
+
+
+def vote(on, loud) -> np.ndarray:
+    """The ML path's 3-of-4 vote applied to any per-block decisions."""
+    state = VoteState()
+    return np.array(
+        [state.update(int(a), 1.0, 1.0 if b else 0.0) for a, b in zip(on, loud, strict=True)],
+        dtype=bool,
+    )
+
+
+def ml_raw_block_decisions(pcm: np.ndarray, detector) -> np.ndarray:
+    """ML block votes (siren at >= 0.75 confidence) before the 3-of-4 vote."""
+    out = []
+    for b, loud in enumerate(loud_blocks(pcm)):
+        out.append(loud and detector.score_block(pcm[b * BLOCK : (b + 1) * BLOCK])[1][1] >= 0.75)
+    return np.array(out, dtype=bool)
 
 
 def ml_block_decisions(pcm: np.ndarray, detector) -> np.ndarray:

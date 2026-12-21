@@ -42,6 +42,8 @@ commit only (see `reference/UPSTREAM.md`).
 - Temporal logic: EMA confidence + hysteresis + sustain counters +
   pitch-glide gate (`GlideGate`) so steady tones and horns do not trigger.
   Two-tone (hi-lo) sirens do not glide and are a known miss.
+- Block vote: same 3-of-4 rule as the ML path (`firmware/src/siren_vote.h`),
+  with quiet blocks resetting it, so both detectors are compared equally.
 - All thresholds tuned on the **dev split only**, then frozen in
   `configs/dsp_params.json`. Test split is evaluated once, never tuned on.
 - Source clips (and everything derived from them) must not cross the

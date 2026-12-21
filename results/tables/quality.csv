@@ -1,4 +1,0 @@
-detector,operating_point,clip_n,clip_precision,clip_recall,clip_f1,stream_n,stream_precision,stream_recall,stream_f1
-ml,default,251,0.000,0.000,0.000,72,1.000,0.486,0.654
-ml-raw,raw,251,1.000,0.792,0.884,72,1.000,0.861,0.925
-dsp,default,251,0.864,0.972,0.915,72,1.000,1.000,1.000

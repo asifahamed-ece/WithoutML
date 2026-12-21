@@ -1,4 +1,0 @@
-detector,operating_point,recall@public
-ml,default,0.122
-ml-raw,raw,0.809
-dsp,default,0.979
