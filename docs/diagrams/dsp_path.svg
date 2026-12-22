@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 928 702" width="928" height="702" role="img" font-family="Helvetica, Arial, sans-serif">
+<title>DSP firmware: hand-written rules</title>
+<desc>Each 10 ms frame is scored on harmonics, peak strength and band energy; a siren also needs a sliding pitch, and three of four blocks must agree.</desc>
+<defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="#1a1a1a"/></marker></defs>
+<rect width="928" height="702" fill="#ffffff"/>
+<text x="24" y="26" font-size="17" font-weight="bold" fill="#1a1a1a" text-anchor="start">DSP firmware: hand-written rules</text>
+<rect x="574" y="14" width="14" height="14" fill="#f1f1f1" stroke="#555555"/>
+<text x="594" y="26" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="start">Same in both firmwares</text>
+<rect x="754" y="14" width="14" height="14" fill="#fef0e8" stroke="#f47230"/>
+<text x="774" y="26" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="start">Only in this one</text>
+<rect x="24" y="48" width="196" height="112" fill="#f1f1f1" stroke="#555555"/>
+<text x="34" y="68" font-size="13.5" font-weight="bold" fill="#1a1a1a" text-anchor="start">Two INMP441 mics</text>
+<text x="34" y="87" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="start">I2S, 16 kHz, stereo</text>
+<text x="34" y="103" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="start">24-bit data, top 16 bits used</text>
+<path d="M24 136H220" stroke="#555555"/>
+<text x="34" y="152" font-size="12" font-weight="normal" fill="#555555" text-anchor="start">left + right audio</text>
+<rect x="252" y="48" width="196" height="112" fill="#f1f1f1" stroke="#555555"/>
+<text x="262" y="68" font-size="13.5" font-weight="bold" fill="#1a1a1a" text-anchor="start">Capture (core 0)</text>
+<text x="262" y="87" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="start">FreeRTOS task fills two</text>
+<text x="262" y="103" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="start">buffers in turn</text>
+<path d="M252 136H448" stroke="#555555"/>
+<text x="262" y="152" font-size="12" font-weight="normal" fill="#555555" text-anchor="start">16,640 samples = 1.04 s block</text>
+<rect x="480" y="48" width="196" height="112" fill="#f1f1f1" stroke="#555555"/>
+<text x="490" y="68" font-size="13.5" font-weight="bold" fill="#1a1a1a" text-anchor="start">Loudness gate (core 1)</text>
+<text x="490" y="87" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="start">Both mics below 0.02 RMS:</text>
+<text x="490" y="103" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="start">skip block, restart the vote</text>
+<path d="M480 136H676" stroke="#555555"/>
+<text x="490" y="152" font-size="12" font-weight="normal" fill="#555555" text-anchor="start">loud blocks only</text>
+<rect x="708" y="48" width="196" height="48" fill="#f1f1f1" stroke="#555555"/>
+<text x="718" y="68" font-size="13.5" font-weight="bold" fill="#1a1a1a" text-anchor="start">Louder mic</text>
+<text x="718" y="87" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="start">one channel to the detector</text>
+<rect x="708" y="112" width="156" height="48" fill="#f1f1f1" stroke="#555555"/>
+<text x="718" y="132" font-size="13.5" font-weight="bold" fill="#1a1a1a" text-anchor="start">Direction finding</text>
+<text x="718" y="151" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="start">L/R cross-correlation</text>
+<path d="M864 136L884 136" fill="none" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#a)"/>
+<circle cx="894" cy="136" r="10" fill="#fff" stroke="#1a1a1a"/>
+<text x="894" y="140" font-size="12" font-weight="bold" fill="#1a1a1a" text-anchor="middle">A</text>
+<path d="M220 104L252 104" fill="none" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M448 104L480 104" fill="none" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M676 104L692 104L692 72L708 72" fill="none" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M676 104L692 104L692 136L708 136" fill="none" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M904 72L919 72L919 176L122.0 176L122.0 196" fill="none" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="24" y="196" width="196" height="152" fill="#fef0e8" stroke="#f47230"/>
+<text x="34" y="216" font-size="13.5" font-weight="bold" fill="#1a1a1a" text-anchor="start">Window + FFT</text>
+<text x="34" y="235" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="start">Hann, 512 points,</text>
+<text x="34" y="251" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="start">a frame every 10 ms</text>
+<path d="M24 324H220" stroke="#f47230"/>
+<text x="34" y="340" font-size="12" font-weight="normal" fill="#555555" text-anchor="start">101 frames x 257 bins</text>
+<rect x="252" y="196" width="424" height="48" fill="#fef0e8" stroke="#f47230"/>
+<text x="262" y="216" font-size="13.5" font-weight="bold" fill="#1a1a1a" text-anchor="start">Harmonic comb  (weight 0.5)</text>
+<text x="262" y="235" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="start">4 harmonics minus the gaps between them, pitch 300 to 1800 Hz</text>
+<path d="M220 272L236 272L236 220L252 220" fill="none" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M676 220L692 220L692 272L708 272" fill="none" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="252" y="248" width="424" height="48" fill="#fef0e8" stroke="#f47230"/>
+<text x="262" y="268" font-size="13.5" font-weight="bold" fill="#1a1a1a" text-anchor="start">Peak above noise  (weight 0.3)</text>
+<text x="262" y="287" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="start">0 at 20 dB, full score at 40 dB</text>
+<path d="M220 272L236 272L236 272L252 272" fill="none" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M676 272L692 272L692 272L708 272" fill="none" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="252" y="300" width="424" height="48" fill="#fef0e8" stroke="#f47230"/>
+<text x="262" y="320" font-size="13.5" font-weight="bold" fill="#1a1a1a" text-anchor="start">Share of energy in band  (weight 0.2)</text>
+<text x="262" y="339" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="start">300 to 4000 Hz</text>
+<path d="M220 272L236 272L236 324L252 324" fill="none" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M676 324L692 324L692 272L708 272" fill="none" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="708" y="196" width="196" height="152" fill="#fef0e8" stroke="#f47230"/>
+<text x="718" y="216" font-size="13.5" font-weight="bold" fill="#1a1a1a" text-anchor="start">Frame score</text>
+<text x="718" y="235" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="start">Weighted sum of the three,</text>
+<text x="718" y="251" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="start">from 0 to 1.</text>
+<text x="718" y="267" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="start">Zero if frame is below 0.02</text>
+<text x="718" y="283" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="start">RMS</text>
+<path d="M708 324H904" stroke="#f47230"/>
+<text x="718" y="340" font-size="12" font-weight="normal" fill="#555555" text-anchor="start">score + pitch per frame</text>
+<path d="M806.0 348L806.0 368L9 368L9 414L24 414" fill="none" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M806.0 348L806.0 368L9 368L9 478L24 478" fill="none" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="24" y="388" width="424" height="52" fill="#fef0e8" stroke="#f47230"/>
+<text x="34" y="408" font-size="13.5" font-weight="bold" fill="#1a1a1a" text-anchor="start">Smoothing</text>
+<text x="34" y="427" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="start">Running average of the score, 10% new per frame</text>
+<rect x="24" y="450" width="424" height="68" fill="#fef0e8" stroke="#f47230"/>
+<text x="34" y="470" font-size="13.5" font-weight="bold" fill="#1a1a1a" text-anchor="start">Pitch-glide gate</text>
+<text x="34" y="489" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="start">Opens when the tracked pitch slides 125 Hz or more,</text>
+<text x="34" y="505" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="start">then stays open 1 s. Blocks steady tones.</text>
+<path d="M448 414L464 414L464 453L480 453" fill="none" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M448 484L464 484L464 453L480 453" fill="none" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="480" y="388" width="196" height="130" fill="#fef0e8" stroke="#f47230"/>
+<text x="490" y="408" font-size="13.5" font-weight="bold" fill="#1a1a1a" text-anchor="start">On / off switch</text>
+<text x="490" y="427" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="start">On: gate open and average</text>
+<text x="490" y="443" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="start">0.65+ for 10 frames</text>
+<text x="490" y="459" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="start">Off: gate shut or below</text>
+<text x="490" y="475" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="start">0.35 for 8 frames</text>
+<path d="M480 494H676" stroke="#f47230"/>
+<text x="490" y="510" font-size="12" font-weight="normal" fill="#555555" text-anchor="start">on or off, per frame</text>
+<rect x="708" y="388" width="196" height="130" fill="#fef0e8" stroke="#f47230"/>
+<text x="718" y="408" font-size="13.5" font-weight="bold" fill="#1a1a1a" text-anchor="start">Block decision</text>
+<text x="718" y="427" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="start">Siren if any frame in</text>
+<text x="718" y="443" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="start">the block is on</text>
+<path d="M708 494H904" stroke="#f47230"/>
+<text x="718" y="510" font-size="12" font-weight="normal" fill="#555555" text-anchor="start">1 siren vote or none</text>
+<path d="M676 453L708 453" fill="none" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M806.0 518L806.0 538L122.0 538L122.0 558" fill="none" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="24" y="558" width="196" height="96" fill="#f1f1f1" stroke="#555555"/>
+<text x="34" y="578" font-size="13.5" font-weight="bold" fill="#1a1a1a" text-anchor="start">3-of-4 vote</text>
+<text x="34" y="597" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="start">Counts 4 blocks (4.16 s),</text>
+<text x="34" y="613" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="start">then starts again</text>
+<path d="M24 630H220" stroke="#555555"/>
+<text x="34" y="646" font-size="12" font-weight="normal" fill="#555555" text-anchor="start">siren if 3 or more agree</text>
+<rect x="252" y="558" width="196" height="96" fill="#f1f1f1" stroke="#555555"/>
+<text x="262" y="578" font-size="13.5" font-weight="bold" fill="#1a1a1a" text-anchor="start">Result</text>
+<text x="262" y="597" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="start">SIREN or NO SIREN,</text>
+<text x="262" y="613" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="start">with left, centre or right</text>
+<path d="M252 630H448" stroke="#555555"/>
+<text x="262" y="646" font-size="12" font-weight="normal" fill="#555555" text-anchor="start">after 4 loud blocks in a row</text>
+<rect x="500" y="558" width="404" height="40" fill="#f1f1f1" stroke="#555555"/>
+<text x="510" y="578" font-size="13.5" font-weight="bold" fill="#1a1a1a" text-anchor="start">TFT screen  (ST7735S, SPI)</text>
+<rect x="500" y="614" width="404" height="40" fill="#f1f1f1" stroke="#555555"/>
+<text x="510" y="634" font-size="13.5" font-weight="bold" fill="#1a1a1a" text-anchor="start">Traffic lights  (FreeRTOS queue, GPIO)</text>
+<path d="M220 606L252 606" fill="none" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M448 606L474 606L474 578L500 578" fill="none" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M448 606L474 606L474 634L500 634" fill="none" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#a)"/>
+<circle cx="350.0" cy="680" r="10" fill="#fff" stroke="#1a1a1a"/>
+<text x="350.0" y="684" font-size="12" font-weight="bold" fill="#1a1a1a" text-anchor="middle">A</text>
+<path d="M350.0 670L350.0 654" fill="none" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="368.0" y="684" font-size="12" font-weight="normal" fill="#555555" text-anchor="start">direction, from the first row</text>
+</svg>

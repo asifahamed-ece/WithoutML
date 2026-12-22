@@ -55,7 +55,7 @@ and limits are in [`docs/results.md`](docs/results.md).
 
 | | Better | Why |
 |---|---|---|
-| Music, singing, melodies | **ML, by far** | DSP's rule (a strong tone whose pitch slides in 500-1500 Hz) also fits melodies |
+| Music, singing, melodies | **ML, by far** | DSP's rule (a strong tone whose pitch slides within 300-1800 Hz) also fits melodies |
 | Ambulance and police sirens | **Similar** | 25 vs 26 of 28 votes said siren |
 | Indian traffic with horns | **ML** | Same on the measured clip (0 of 28 votes each), but nonstop horns in a video demo gave DSP 2 false alarms and ML none |
 | Speed, flash, RAM | **DSP** | 2.3x faster, 55% less flash, no 200 KB tensor arena |
@@ -74,6 +74,46 @@ and limits are in [`docs/results.md`](docs/results.md).
 ML is not perfect: one flute piece fooled it (4 of 6 votes). The live tests used
 a few clips from laptop speakers in one room, and neither detector was tested
 on real ambulances on a road.
+
+## How each firmware works
+
+Both firmwares share the microphones, loudness gate, direction finding, vote,
+screen and traffic lights (grey). Only the detector in the middle changes, and it
+is chosen when the firmware is compiled.
+
+### ML
+
+The detector turns each 1.04 s block into a 64 x 13 table of MFCCs, a compact
+description of the sound's spectrum over time. A small neural network, trained on
+siren and non-siren clips, scores that table.
+
+![ML firmware: two microphones, a loudness gate, MFCC features, an INT8 CNN with a 0.75 confidence check, then a 3-of-4 vote that drives the screen and traffic lights.](docs/diagrams/ml_path.svg)
+
+Activation and normalisation steps inside the CNN are left out of the drawing.
+
+### DSP
+
+The detector has no trained weights. It scores each frame with three hand-written
+measurements, and also requires the pitch to slide as a siren's does.
+
+![DSP firmware: two microphones, a loudness gate, an FFT every 10 ms, three weighted measurements, a pitch-glide gate and on/off switch, then the same 3-of-4 vote.](docs/diagrams/dsp_path.svg)
+
+`scripts/make_diagrams.py` draws both, reading the DSP settings from the firmware.
+
+## Tech stack
+
+| Part | Used |
+|---|---|
+| Board | ESP32-S3 (two cores, 16 MB flash, 8 MB PSRAM), run at 160 MHz |
+| Microphones | 2 x INMP441, digital I2S |
+| Screen | ST7735S 128 x 128 TFT, SPI |
+| Firmware | C, with C++ for the TensorFlow Lite Micro bridge |
+| Framework and build | ESP-IDF 6.0.1 with FreeRTOS, PlatformIO |
+| FFT and cross-correlation, both firmwares | ESP-DSP 1.8.2 |
+| Neural network, ML only | TensorFlow Lite Micro (esp-tflite-micro 1.3.7) with ESP-NN 1.2.5 |
+| Model | 1D CNN from RescuePulse, INT8, 108 KB |
+| PC tools and analysis | Python, NumPy, SciPy, TensorFlow, Matplotlib, pySerial |
+| Tests | pytest, including checks of the firmware C code against Python |
 
 ## How it was tested
 

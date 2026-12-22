@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 928 662" width="928" height="662" role="img" font-family="Helvetica, Arial, sans-serif">
+<title>ML firmware: INT8 neural network</title>
+<desc>Audio blocks become a 64 by 13 MFCC table, a small INT8 CNN scores it, and three of four blocks must agree.</desc>
+<defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="#1a1a1a"/></marker></defs>
+<rect width="928" height="662" fill="#ffffff"/>
+<text x="24" y="26" font-size="17" font-weight="bold" fill="#1a1a1a" text-anchor="start">ML firmware: INT8 neural network</text>
+<rect x="574" y="14" width="14" height="14" fill="#f1f1f1" stroke="#555555"/>
+<text x="594" y="26" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="start">Same in both firmwares</text>
+<rect x="754" y="14" width="14" height="14" fill="#e9f2fd" stroke="#257de0"/>
+<text x="774" y="26" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="start">Only in this one</text>
+<rect x="24" y="48" width="196" height="112" fill="#f1f1f1" stroke="#555555"/>
+<text x="34" y="68" font-size="13.5" font-weight="bold" fill="#1a1a1a" text-anchor="start">Two INMP441 mics</text>
+<text x="34" y="87" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="start">I2S, 16 kHz, stereo</text>
+<text x="34" y="103" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="start">24-bit data, top 16 bits used</text>
+<path d="M24 136H220" stroke="#555555"/>
+<text x="34" y="152" font-size="12" font-weight="normal" fill="#555555" text-anchor="start">left + right audio</text>
+<rect x="252" y="48" width="196" height="112" fill="#f1f1f1" stroke="#555555"/>
+<text x="262" y="68" font-size="13.5" font-weight="bold" fill="#1a1a1a" text-anchor="start">Capture (core 0)</text>
+<text x="262" y="87" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="start">FreeRTOS task fills two</text>
+<text x="262" y="103" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="start">buffers in turn</text>
+<path d="M252 136H448" stroke="#555555"/>
+<text x="262" y="152" font-size="12" font-weight="normal" fill="#555555" text-anchor="start">16,640 samples = 1.04 s block</text>
+<rect x="480" y="48" width="196" height="112" fill="#f1f1f1" stroke="#555555"/>
+<text x="490" y="68" font-size="13.5" font-weight="bold" fill="#1a1a1a" text-anchor="start">Loudness gate (core 1)</text>
+<text x="490" y="87" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="start">Both mics below 0.02 RMS:</text>
+<text x="490" y="103" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="start">skip block, restart the vote</text>
+<path d="M480 136H676" stroke="#555555"/>
+<text x="490" y="152" font-size="12" font-weight="normal" fill="#555555" text-anchor="start">loud blocks only</text>
+<rect x="708" y="48" width="196" height="48" fill="#f1f1f1" stroke="#555555"/>
+<text x="718" y="68" font-size="13.5" font-weight="bold" fill="#1a1a1a" text-anchor="start">Louder mic</text>
+<text x="718" y="87" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="start">one channel to the detector</text>
+<rect x="708" y="112" width="156" height="48" fill="#f1f1f1" stroke="#555555"/>
+<text x="718" y="132" font-size="13.5" font-weight="bold" fill="#1a1a1a" text-anchor="start">Direction finding</text>
+<text x="718" y="151" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="start">L/R cross-correlation</text>
+<path d="M864 136L884 136" fill="none" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#a)"/>
+<circle cx="894" cy="136" r="10" fill="#fff" stroke="#1a1a1a"/>
+<text x="894" y="140" font-size="12" font-weight="bold" fill="#1a1a1a" text-anchor="middle">A</text>
+<path d="M220 104L252 104" fill="none" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M448 104L480 104" fill="none" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M676 104L692 104L692 72L708 72" fill="none" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M676 104L692 104L692 136L708 136" fill="none" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M904 72L919 72L919 176L122.0 176L122.0 196" fill="none" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="24" y="196" width="196" height="112" fill="#e9f2fd" stroke="#257de0"/>
+<text x="34" y="216" font-size="13.5" font-weight="bold" fill="#1a1a1a" text-anchor="start">Pre-emphasis</text>
+<text x="34" y="235" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="start">Boosts high frequencies</text>
+<text x="34" y="251" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="start">y[n] = x[n] - 0.97 x[n-1]</text>
+<path d="M24 284H220" stroke="#257de0"/>
+<text x="34" y="300" font-size="12" font-weight="normal" fill="#555555" text-anchor="start">16,640 samples</text>
+<rect x="252" y="196" width="196" height="112" fill="#e9f2fd" stroke="#257de0"/>
+<text x="262" y="216" font-size="13.5" font-weight="bold" fill="#1a1a1a" text-anchor="start">Window + FFT</text>
+<text x="262" y="235" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="start">Hamming, 512 points,</text>
+<text x="262" y="251" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="start">a frame every 256 samples</text>
+<path d="M252 284H448" stroke="#257de0"/>
+<text x="262" y="300" font-size="12" font-weight="normal" fill="#555555" text-anchor="start">64 frames x 257 bins</text>
+<rect x="480" y="196" width="196" height="112" fill="#e9f2fd" stroke="#257de0"/>
+<text x="490" y="216" font-size="13.5" font-weight="bold" fill="#1a1a1a" text-anchor="start">Mel filter bank</text>
+<text x="490" y="235" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="start">40 bands, 20 to 8000 Hz,</text>
+<text x="490" y="251" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="start">in dB, 80 dB range</text>
+<path d="M480 284H676" stroke="#257de0"/>
+<text x="490" y="300" font-size="12" font-weight="normal" fill="#555555" text-anchor="start">64 x 40</text>
+<rect x="708" y="196" width="196" height="112" fill="#e9f2fd" stroke="#257de0"/>
+<text x="718" y="216" font-size="13.5" font-weight="bold" fill="#1a1a1a" text-anchor="start">DCT</text>
+<text x="718" y="235" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="start">Keeps 13 coefficients</text>
+<text x="718" y="251" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="start">per frame (MFCC)</text>
+<path d="M708 284H904" stroke="#257de0"/>
+<text x="718" y="300" font-size="12" font-weight="normal" fill="#555555" text-anchor="start">64 x 13</text>
+<path d="M220 252L252 252" fill="none" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M448 252L480 252" fill="none" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M676 252L708 252" fill="none" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M806.0 308L806.0 328L122.0 328L122.0 348" fill="none" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="24" y="348" width="196" height="130" fill="#e9f2fd" stroke="#257de0"/>
+<text x="34" y="368" font-size="13.5" font-weight="bold" fill="#1a1a1a" text-anchor="start">Scale to INT8</text>
+<text x="34" y="387" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="start">Training mean and spread</text>
+<text x="34" y="403" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="start">per coefficient, then</text>
+<text x="34" y="419" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="start">quantise</text>
+<path d="M24 454H220" stroke="#257de0"/>
+<text x="34" y="470" font-size="12" font-weight="normal" fill="#555555" text-anchor="start">832 int8 values</text>
+<rect x="252" y="348" width="424" height="130" fill="#e9f2fd" stroke="#257de0"/>
+<text x="262" y="368" font-size="13.5" font-weight="bold" fill="#1a1a1a" text-anchor="start">CNN  (TensorFlow Lite Micro, 108 KB)</text>
+<text x="262" y="387" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="start">Conv1D 64, kernel 3   &gt;  max-pool 2</text>
+<text x="262" y="403" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="start">Conv1D 128, kernel 3  &gt;  max-pool 2</text>
+<text x="262" y="419" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="start">Conv1D 128, kernel 3  &gt;  average over time</text>
+<text x="262" y="435" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="start">Dense 64  &gt;  Dense 2  &gt;  softmax</text>
+<text x="262" y="466" font-size="12" font-weight="normal" fill="#555555" text-anchor="start">out: noise score, siren score</text>
+<rect x="708" y="348" width="196" height="130" fill="#e9f2fd" stroke="#257de0"/>
+<text x="718" y="368" font-size="13.5" font-weight="bold" fill="#1a1a1a" text-anchor="start">Confidence check</text>
+<text x="718" y="387" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="start">Siren score must win</text>
+<text x="718" y="403" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="start">and be at least 0.75</text>
+<path d="M708 454H904" stroke="#257de0"/>
+<text x="718" y="470" font-size="12" font-weight="normal" fill="#555555" text-anchor="start">1 siren vote or none</text>
+<path d="M220 413L252 413" fill="none" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M676 413L708 413" fill="none" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M806.0 478L806.0 498L122.0 498L122.0 518" fill="none" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="24" y="518" width="196" height="96" fill="#f1f1f1" stroke="#555555"/>
+<text x="34" y="538" font-size="13.5" font-weight="bold" fill="#1a1a1a" text-anchor="start">3-of-4 vote</text>
+<text x="34" y="557" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="start">Counts 4 blocks (4.16 s),</text>
+<text x="34" y="573" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="start">then starts again</text>
+<path d="M24 590H220" stroke="#555555"/>
+<text x="34" y="606" font-size="12" font-weight="normal" fill="#555555" text-anchor="start">siren if 3 or more agree</text>
+<rect x="252" y="518" width="196" height="96" fill="#f1f1f1" stroke="#555555"/>
+<text x="262" y="538" font-size="13.5" font-weight="bold" fill="#1a1a1a" text-anchor="start">Result</text>
+<text x="262" y="557" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="start">SIREN or NO SIREN,</text>
+<text x="262" y="573" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="start">with left, centre or right</text>
+<path d="M252 590H448" stroke="#555555"/>
+<text x="262" y="606" font-size="12" font-weight="normal" fill="#555555" text-anchor="start">after 4 loud blocks in a row</text>
+<rect x="500" y="518" width="404" height="40" fill="#f1f1f1" stroke="#555555"/>
+<text x="510" y="538" font-size="13.5" font-weight="bold" fill="#1a1a1a" text-anchor="start">TFT screen  (ST7735S, SPI)</text>
+<rect x="500" y="574" width="404" height="40" fill="#f1f1f1" stroke="#555555"/>
+<text x="510" y="594" font-size="13.5" font-weight="bold" fill="#1a1a1a" text-anchor="start">Traffic lights  (FreeRTOS queue, GPIO)</text>
+<path d="M220 566L252 566" fill="none" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M448 566L474 566L474 538L500 538" fill="none" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M448 566L474 566L474 594L500 594" fill="none" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#a)"/>
+<circle cx="350.0" cy="640" r="10" fill="#fff" stroke="#1a1a1a"/>
+<text x="350.0" y="644" font-size="12" font-weight="bold" fill="#1a1a1a" text-anchor="middle">A</text>
+<path d="M350.0 630L350.0 614" fill="none" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="368.0" y="644" font-size="12" font-weight="normal" fill="#555555" text-anchor="start">direction, from the first row</text>
+</svg>
