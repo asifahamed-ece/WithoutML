@@ -133,6 +133,20 @@ run. That pair is excluded from the totals and shown as hatched in the figure.
 
 Raw logs and play times are in `results/live/music_*`.
 
+## Test 5: Video demo with sirens and dense horns
+
+**Purpose:** show both firmwares working, and try heavier honking than Test 3.
+
+1. Flash one build. A second phone, held near the board, plays police sirens,
+   then horn and traffic clips.
+2. Film the board and its TFT screen in one take. DSP was filmed first, then ML.
+3. Read the decisions from the video: the screen shows `SIREN` or `NO SIREN` and
+   updates about every 4 s. The start-up screen shows which build is running.
+
+Clip order, volume and phone position were not controlled, and only the "Non Stop
+Traffic Sound" clip was confirmed in both horn sections. These results are
+reported separately and are not in the scores or figures.
+
 ## Figures and scores
 
 `PYTHONPATH=src python scripts/make_figures.py` rebuilds every figure in

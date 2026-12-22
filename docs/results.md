@@ -13,6 +13,7 @@ needs 3 of 4 blocks to agree.
 |---|---|---|---|
 | Ambulance and police sirens: votes saying siren | 25 of 28 (89%) | 26 of 28 (93%) | similar |
 | Indian traffic with horns: false alarms | 0 of 28 | 0 of 28 | same |
+| Video demo, dense horns and traffic: false alarms | **0** (in 84 s) | 2 (in 111 s) | ML |
 | Music: votes called siren (11 songs, 1x and 2x) | **4 of 123 (3%)** | 90 of 136 (66%) | ML |
 | Precision (all live decisions) | **86%** | 22% | ML |
 | F1 | **88%** | 36% | ML |
@@ -24,8 +25,9 @@ needs 3 of 4 blocks to agree.
 | Static RAM, whole firmware | 283.7 KB | 209.1 KB | DSP |
 | Flash, whole firmware | 622 KB | 280 KB | DSP |
 
-Both detectors caught the sirens and ignored Indian traffic. Music separates
-them: DSP called 66% of music votes a siren, ML 3%. DSP is cheaper to run. The
+Both detectors caught the sirens and ignored the measured Indian traffic clip.
+Music separates them: DSP called 66% of music votes a siren, ML 3%. In a later
+video demo, nonstop horns also fooled DSP twice and ML never. DSP is cheaper to run. The
 live tests used a few clips from laptop speakers in one room, so they show the
 pattern, not exact real-world rates. Neither has been tested on a real road.
 
@@ -155,6 +157,28 @@ What it shows:
   a siren. DSP also failed on that song at 2x (5 of 6).
 - The traffic controller acted on DSP's false alarms: it would have stopped
   traffic for music from a passing car.
+
+## Video demo with dense horns
+
+2026-12-22: each build was filmed once with a phone while a second phone played
+police sirens, then horn and traffic clips, next to the board. Results were read
+from the TFT screen in the videos. Both used the 3-of-4 vote.
+
+| | ML | DSP |
+|---|---|---|
+| Police siren | Detected | Detected |
+| False alarms on all horn and traffic clips | **0** in 84 s | 2 in 111 s |
+| False alarms on the "Non Stop Traffic Sound" clip, played to both | **0** in about 58 s | 2 in about 59 s |
+
+Horns have evenly spaced harmonics, which DSP's comb looks for: one horn in the
+DSP video peaks at 1473, 1964, 2455 and 2946 Hz, about 491 Hz apart. A steady
+horn is normally rejected because DSP also needs the pitch to slide. A likely
+cause of the false alarms, not confirmed, is the pitch tracker moving between
+overlapping horns. The vote removes short errors, not ones that last 3 of 4
+blocks.
+
+This is a demo, not a controlled test: one run per build, a hand-held phone, and
+partly different clips. It is not counted in the scores or confusion matrices.
 
 ## Earlier live check
 
