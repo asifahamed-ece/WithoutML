@@ -14,7 +14,7 @@ needs 3 of 4 blocks to agree.
 | Ambulance and police sirens: votes saying siren | 25 of 28 (89%) | 26 of 28 (93%) | similar |
 | Indian traffic with horns: false alarms | 0 of 28 | 0 of 28 | same |
 | Video demo, dense horns and traffic: false alarms | **0** (in 84 s) | 2 (in 111 s) | ML |
-| Music: votes called siren (11 songs, 1x and 2x) | **4 of 123 (3%)** | 90 of 136 (66%) | ML |
+| Music wrongly called siren, lower is better (11 songs, 1x and 2x) | **4 of 123 (3%)** | 90 of 136 (66%) | ML |
 | Precision (all live decisions) | **86%** | 22% | ML |
 | F1 | **88%** | 36% | ML |
 | Accuracy (all live decisions) | **96%** (172 of 179) | 52% (100 of 192) | ML |

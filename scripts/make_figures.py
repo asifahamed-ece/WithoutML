@@ -255,11 +255,11 @@ def fig_music() -> plt.Figure:
         ax.set_xlim(0, 1.15)
         ax.xaxis.set_major_formatter(lambda v, _: f"{v:.0%}")
         ax.set_title(f"Played at {speed} speed", loc="left", fontsize=11)
-        ax.set_xlabel("Vote decisions that said siren")
+        ax.set_xlabel("Votes that wrongly said siren (lower is better)")
         recessive_grid(ax, "x")
     axes[1].legend(loc="lower right")
     fig.suptitle(
-        "Music mistaken for a siren, live on the ESP32-S3 (11 songs)",
+        "False alarms on music, live on the ESP32-S3 (11 songs): lower is better",
         fontsize=13,
         x=0.02,
         ha="left",

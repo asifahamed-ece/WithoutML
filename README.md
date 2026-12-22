@@ -21,21 +21,27 @@ choice.
 All results were measured on the ESP32-S3. Both detectors use the same rule:
 one decision per 1.04 s block, and 3 of 4 blocks must agree.
 
-| | ML (INT8 CNN) | DSP (hand-written) |
-|---|---|---|
-| **Live on the board** | | |
-| Music: votes called siren (11 songs, 1x and 2x) | **3%** (4 of 123) | 66% (90 of 136) |
-| Ambulance and police sirens: votes saying siren | 25 of 28 | 26 of 28 |
-| Indian traffic with horns: false alarms | 0 of 28 | 0 of 28 |
-| Video demo, dense horns and traffic: false alarms | **0** (in 84 s) | 2 (in 111 s) |
-| Precision, all live decisions | **86%** | 22% |
-| F1, all live decisions | **88%** | 36% |
-| Accuracy, all live decisions | **96%** (172 of 179) | 52% (100 of 192) |
-| Balanced accuracy | **93%** | 69% |
-| **Cost on the ESP32-S3 at 160 MHz** | | |
-| Time per 1.04 s block | 330 ms | **145 ms** |
-| Flash, whole firmware | 622 KB | **280 KB** |
-| Static RAM, whole firmware | 283.7 KB | **209.1 KB** |
+| | ML (INT8 CNN) | DSP (hand-written) | Winner |
+|---|---|---|---|
+| **Catching sirens** (higher is better) | | | |
+| Ambulance and police: votes that said siren | 89% (25 of 28) | 93% (26 of 28) | About equal |
+| **False alarms: wrongly calling a sound a siren** (lower is better) | | | |
+| Music, 11 songs at 1x and 2x | **3%** (4 of 123) | 66% (90 of 136) | **ML** |
+| Dense horns and traffic, video demo | **0** in 84 s | 2 in 111 s | **ML** |
+| Indian traffic clip, after the vote | 0 of 28 | 0 of 28 | Equal |
+| Same clip, single blocks before the vote | **3%** (4 of 115) | 10% (11 of 115) | **ML** |
+| **Overall scores, all live votes** (higher is better) | | | |
+| Accuracy | **96%** (172 of 179) | 52% (100 of 192) | **ML** |
+| Balanced accuracy | **93%** | 69% | **ML** |
+| Precision: when it says siren, how often it is right | **86%** | 22% | **ML** |
+| F1 | **88%** | 36% | **ML** |
+| **Cost on the ESP32-S3 at 160 MHz** (lower is better) | | | |
+| Time per 1.04 s block | 330 ms | **145 ms** | **DSP** |
+| Flash, whole firmware | 622 KB | **280 KB** | **DSP** |
+| Static RAM, whole firmware | 283.7 KB | **209.1 KB** | **DSP** |
+
+**How to read it:** a high music percentage is bad. DSP's 66% means it mistook
+music for a siren in about two of every three votes; ML did so in 3%.
 
 ![Confusion matrices](results/plots/v2/1_confusion_matrices.png)
 
