@@ -30,6 +30,8 @@ one decision per 1.04 s block, and 3 of 4 blocks must agree.
 | Video demo, dense horns and traffic: false alarms | **0** (in 84 s) | 2 (in 111 s) |
 | Precision, all live decisions | **86%** | 22% |
 | F1, all live decisions | **88%** | 36% |
+| Accuracy, all live decisions | **96%** (172 of 179) | 52% (100 of 192) |
+| Balanced accuracy | **93%** | 69% |
 | **Cost on the ESP32-S3 at 160 MHz** | | |
 | Time per 1.04 s block | 330 ms | **145 ms** |
 | Flash, whole firmware | 622 KB | **280 KB** |

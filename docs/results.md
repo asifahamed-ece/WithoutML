@@ -17,6 +17,8 @@ needs 3 of 4 blocks to agree.
 | Music: votes called siren (11 songs, 1x and 2x) | **4 of 123 (3%)** | 90 of 136 (66%) | ML |
 | Precision (all live decisions) | **86%** | 22% | ML |
 | F1 | **88%** | 36% | ML |
+| Accuracy (all live decisions) | **96%** (172 of 179) | 52% (100 of 192) | ML |
+| Balanced accuracy | **93%** | 69% | ML |
 
 | On the ESP32-S3 | ML (CNN) | DSP | Better |
 |---|---|---|---|
@@ -30,6 +32,10 @@ Music separates them: DSP called 66% of music votes a siren, ML 3%. In a later
 video demo, nonstop horns also fooled DSP twice and ML never. DSP is cheaper to run. The
 live tests used a few clips from laptop speakers in one room, so they show the
 pattern, not exact real-world rates. Neither has been tested on a real road.
+
+Accuracy depends on the mix of sounds, and most non-siren decisions here were
+music. On the siren and traffic clips alone the two are about equal: ML 53 of 56
+correct, DSP 54 of 56. Balanced accuracy weights sirens and non-sirens equally.
 
 ## Figures
 
