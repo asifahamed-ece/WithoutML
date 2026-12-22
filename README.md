@@ -172,6 +172,15 @@ docs/            results report, test guide, block diagrams
 tests/           host tests (no network required)
 ```
 
+## Demo videos
+
+Phone recordings of the board reacting to a police siren, then to horns and
+traffic:
+[Google Drive folder](https://drive.google.com/drive/folders/1uYcaPZR4tnGDB2N3rXMwYVTZ7IS92oB6)
+
+- **DSP:** `DSP_Performance.mp4`. It detects the siren, then gives false alarms on
+  horns at about 1:54 and 2:24.
+
 ## License
 
 Apache-2.0 (see `LICENSE`). Upstream RescuePulse artifacts are
