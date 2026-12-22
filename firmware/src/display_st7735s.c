@@ -20,10 +20,12 @@ static const char *TAG = "st7735s";
 #define UI_SPLASH_TITLE  "DSP"
 #define UI_SPLASH_STACK  "ESP32-S3+ESP-DSP"
 #define UI_VALUE_LABEL   "Score"
+#define UI_VALUE_SHORT   "S"
 #else
 #define UI_SPLASH_TITLE  "EDGE AI"
 #define UI_SPLASH_STACK  "ESP32-S3+TFLite"
 #define UI_VALUE_LABEL   "Conf"
+#define UI_VALUE_SHORT   "C"
 #endif
 
 static esp_lcd_panel_handle_t s_panel_handle = NULL;
@@ -341,7 +343,7 @@ static void render_siren_scene(ui_direction_t dir, float confidence, int lag, fl
     fb_draw_centered_string(51, dir_text, COLOR_YELLOW, COLOR_DARK_RED, 1);
 
     char detail_buf[20];
-    snprintf(detail_buf, sizeof(detail_buf), "C:%d%% Lag:%d", (int)(confidence * 100.0f), lag);
+    snprintf(detail_buf, sizeof(detail_buf), UI_VALUE_SHORT ":%d%% Lag:%d", (int)(confidence * 100.0f), lag);
     fb_draw_centered_string(63, detail_buf, COLOR_WHITE, COLOR_DARK_RED, 1);
 
     render_rms_bars(84, rms_l, rms_r, COLOR_BLACK);
