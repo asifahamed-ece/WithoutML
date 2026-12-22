@@ -14,6 +14,18 @@
 
 static const char *TAG = "st7735s";
 
+/* Text that depends on which detector this build runs. The DSP value is a
+ * siren score, not a class confidence, so it is labelled differently. */
+#ifdef CONFIG_RP_DETECTOR_DSP
+#define UI_SPLASH_TITLE  "DSP"
+#define UI_SPLASH_STACK  "ESP32-S3+ESP-DSP"
+#define UI_VALUE_LABEL   "Score"
+#else
+#define UI_SPLASH_TITLE  "EDGE AI"
+#define UI_SPLASH_STACK  "ESP32-S3+TFLite"
+#define UI_VALUE_LABEL   "Conf"
+#endif
+
 static esp_lcd_panel_handle_t s_panel_handle = NULL;
 
 /* ------------------------------------------------------------------ */
@@ -271,10 +283,10 @@ static void render_splash_scene(void)
     fb_fill_rect(0, 0, LCD_H_RES, LCD_V_RES, COLOR_BLACK);
     render_header("RESCUE PULSE", COLOR_NAVY, COLOR_WHITE);
 
-    fb_draw_centered_string(24, "EDGE AI", COLOR_CYAN, COLOR_BLACK, 2);
+    fb_draw_centered_string(24, UI_SPLASH_TITLE, COLOR_CYAN, COLOR_BLACK, 2);
     fb_draw_centered_string(44, "SIREN DETECT", COLOR_CYAN, COLOR_BLACK, 1);
 
-    fb_draw_centered_string(60, "ESP32-S3+TFLite", COLOR_WHITE, COLOR_BLACK, 1);
+    fb_draw_centered_string(60, UI_SPLASH_STACK, COLOR_WHITE, COLOR_BLACK, 1);
     fb_draw_centered_string(74, "Dual-Mic DoA", COLOR_LIGHT_GRAY, COLOR_BLACK, 1);
 
     fb_draw_centered_string(100, "INITIALIZING...", COLOR_GREEN, COLOR_BLACK, 1);
@@ -285,9 +297,10 @@ static void render_idle_scene(float rms_l, float rms_r)
     fb_fill_rect(0, 0, LCD_H_RES, LCD_V_RES, COLOR_BLACK);
     render_header("RESCUE PULSE", COLOR_DARK_GRAY, COLOR_CYAN);
 
-    fb_fill_rect(4, 20, LCD_H_RES - 8, 56, COLOR_DARK_GRAY);
-    fb_draw_centered_string(28, "LISTEN", COLOR_GREEN, COLOR_DARK_GRAY, 2);
-    fb_draw_centered_string(50, "Waiting...", COLOR_LIGHT_GRAY, COLOR_DARK_GRAY, 1);
+    /* Full-width box: "NO SIREN" at scale 2 is exactly 128 px wide */
+    fb_fill_rect(0, 20, LCD_H_RES, 56, COLOR_DARK_GRAY);
+    fb_draw_centered_string(28, "NO SIREN", COLOR_GREEN, COLOR_DARK_GRAY, 2);
+    fb_draw_centered_string(50, "Listening...", COLOR_LIGHT_GRAY, COLOR_DARK_GRAY, 1);
     fb_draw_centered_string(62, "Ambient OK", COLOR_LIGHT_GRAY, COLOR_DARK_GRAY, 1);
 
     render_rms_bars(84, rms_l, rms_r, COLOR_BLACK);
@@ -298,14 +311,14 @@ static void render_noise_scene(float confidence, float rms_l, float rms_r)
     fb_fill_rect(0, 0, LCD_H_RES, LCD_V_RES, COLOR_BLACK);
     render_header("NOISE DET.", COLOR_ORANGE, COLOR_BLACK);
 
-    fb_fill_rect(4, 20, LCD_H_RES - 8, 56, COLOR_DARK_GRAY);
-    fb_draw_centered_string(24, "TRAFFIC", COLOR_YELLOW, COLOR_DARK_GRAY, 2);
+    fb_fill_rect(0, 20, LCD_H_RES, 56, COLOR_DARK_GRAY);
+    fb_draw_centered_string(28, "NO SIREN", COLOR_GREEN, COLOR_DARK_GRAY, 2);
 
     char conf_buf[16];
-    snprintf(conf_buf, sizeof(conf_buf), "Conf: %d%%", (int)(confidence * 100.0f));
-    fb_draw_centered_string(46, conf_buf, COLOR_WHITE, COLOR_DARK_GRAY, 1);
+    snprintf(conf_buf, sizeof(conf_buf), UI_VALUE_LABEL ": %d%%", (int)(confidence * 100.0f));
+    fb_draw_centered_string(50, conf_buf, COLOR_WHITE, COLOR_DARK_GRAY, 1);
 
-    fb_draw_centered_string(60, "Non-Emergency", COLOR_LIGHT_GRAY, COLOR_DARK_GRAY, 1);
+    fb_draw_centered_string(62, "Non-Emergency", COLOR_LIGHT_GRAY, COLOR_DARK_GRAY, 1);
 
     render_rms_bars(84, rms_l, rms_r, COLOR_BLACK);
 }
@@ -317,20 +330,19 @@ static void render_siren_scene(ui_direction_t dir, float confidence, int lag, fl
 
     fb_fill_rect(4, 20, LCD_H_RES - 8, 56, COLOR_DARK_RED);
 
+    fb_draw_centered_string(23, "SIREN", COLOR_WHITE, COLOR_DARK_RED, 3);
+
+    const char *dir_text = "CENTER";
     if (dir == UI_DIR_LEFT) {
-        fb_draw_centered_string(24, "<< LEFT", COLOR_WHITE, COLOR_DARK_RED, 2);
-        fb_draw_centered_string(46, "FROM LEFT", COLOR_YELLOW, COLOR_DARK_RED, 1);
+        dir_text = "<< LEFT";
     } else if (dir == UI_DIR_RIGHT) {
-        fb_draw_centered_string(24, "RIGHT >>", COLOR_WHITE, COLOR_DARK_RED, 2);
-        fb_draw_centered_string(46, "FROM RIGHT", COLOR_YELLOW, COLOR_DARK_RED, 1);
-    } else {
-        fb_draw_centered_string(24, "CENTER", COLOR_WHITE, COLOR_DARK_RED, 2);
-        fb_draw_centered_string(46, "FRONT/BACK", COLOR_YELLOW, COLOR_DARK_RED, 1);
+        dir_text = "RIGHT >>";
     }
+    fb_draw_centered_string(51, dir_text, COLOR_YELLOW, COLOR_DARK_RED, 1);
 
     char detail_buf[20];
     snprintf(detail_buf, sizeof(detail_buf), "C:%d%% Lag:%d", (int)(confidence * 100.0f), lag);
-    fb_draw_centered_string(60, detail_buf, COLOR_WHITE, COLOR_DARK_RED, 1);
+    fb_draw_centered_string(63, detail_buf, COLOR_WHITE, COLOR_DARK_RED, 1);
 
     render_rms_bars(84, rms_l, rms_r, COLOR_BLACK);
 }
