@@ -178,8 +178,12 @@ Phone recordings of the board reacting to a police siren, then to horns and
 traffic:
 [Google Drive folder](https://drive.google.com/drive/folders/1uYcaPZR4tnGDB2N3rXMwYVTZ7IS92oB6)
 
-- **DSP:** `DSP_Performance.mp4`. It detects the siren, then gives false alarms on
-  horns at about 1:54 and 2:24.
+- **ML:** [`ML_Performance.mp4`](https://drive.google.com/file/d/1SPiuhguXAWly5WfFJ1CupJAZJL672GkT/view).
+  It detects the siren and gives no false alarms on horns and traffic.
+- **DSP:** [`DSP_Performance.mp4`](https://drive.google.com/file/d/1eAF-c2PcqJwoxKn0ZLnp-b0xfppa25gC/view).
+  It detects the siren, then gives false alarms on horns at about 1:54 and 2:24.
+
+Each firmware was filmed once, with partly different horn clips.
 
 ## License
 
