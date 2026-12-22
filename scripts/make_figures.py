@@ -100,6 +100,7 @@ def scores(c: dict) -> dict:
         "Specificity": spec,
         "Precision": precision,
         "F1": f1,
+        "Accuracy": (tp + tn) / (tp + fn + fp + tn),
         "Balanced accuracy": (recall + spec) / 2,
         "False-alarm rate": fp / (tn + fp),
     }

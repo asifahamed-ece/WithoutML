@@ -27,8 +27,11 @@ one decision per 1.04 s block, and 3 of 4 blocks must agree.
 | Music: votes called siren (11 songs, 1x and 2x) | **3%** (4 of 123) | 66% (90 of 136) |
 | Ambulance and police sirens: votes saying siren | 25 of 28 | 26 of 28 |
 | Indian traffic with horns: false alarms | 0 of 28 | 0 of 28 |
+| Video demo, dense horns and traffic: false alarms | **0** (in 84 s) | 2 (in 111 s) |
 | Precision, all live decisions | **86%** | 22% |
 | F1, all live decisions | **88%** | 36% |
+| Accuracy, all live decisions | **96%** (172 of 179) | 52% (100 of 192) |
+| Balanced accuracy | **93%** | 69% |
 | **Cost on the ESP32-S3 at 160 MHz** | | |
 | Time per 1.04 s block | 330 ms | **145 ms** |
 | Flash, whole firmware | 622 KB | **280 KB** |
@@ -54,7 +57,7 @@ and limits are in [`docs/results.md`](docs/results.md).
 |---|---|---|
 | Music, singing, melodies | **ML, by far** | DSP's rule (a strong tone whose pitch slides in 500-1500 Hz) also fits melodies |
 | Ambulance and police sirens | **Similar** | 25 vs 26 of 28 votes said siren |
-| Indian traffic with horns | **Same** | Neither gave a false alarm (0 of 28 votes each) |
+| Indian traffic with horns | **ML** | Same on the measured clip (0 of 28 votes each), but nonstop horns in a video demo gave DSP 2 false alarms and ML none |
 | Speed, flash, RAM | **DSP** | 2.3x faster, 55% less flash, no 200 KB tensor arena |
 
 > **Note: electronic music that sounds like a siren.** The test included three
@@ -81,6 +84,7 @@ firmware:
 2. Speed and memory measured on the board.
 3. Live sirens and traffic through the microphones.
 4. The music test, with its protocol committed before recording.
+5. A phone-filmed demo with sirens and dense horns.
 
 Raw board logs are in [`results/live/`](results/live/).
 

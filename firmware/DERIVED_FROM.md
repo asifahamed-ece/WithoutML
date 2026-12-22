@@ -30,6 +30,7 @@
    - src/main.c       (add CONFIG_RP_DETECTOR_ML / CONFIG_RP_DETECTOR_DSP switches)
    - platformio.ini   (add DSP envs and esp_dsp dependency)
    - src/mfcc.c       (16-byte align the FFT buffer; upstream's is unaligned, which breaks MFCC parity on the S3)
+   - src/display_st7735s.c  (show SIREN / NO SIREN as the main text, label the DSP build correctly; wiring and driver unchanged)
    - firmware/src/siren_dsp.h  (new DSP header)
    - firmware/src/siren_dsp.c  (new DSP source)
    - firmware/src/siren_vote.h  (new, DSP block vote)
