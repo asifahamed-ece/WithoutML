@@ -27,7 +27,7 @@ one decision per 1.04 s block, and 3 of 4 blocks must agree.
 | Ambulance and police: votes that said siren | 89% (25 of 28) | 93% (26 of 28) | About equal |
 | **False alarms: wrongly calling a sound a siren** (lower is better) | | | |
 | Music, 11 songs at 1x and 2x | **3%** (4 of 123) | 66% (90 of 136) | **ML** |
-| Dense horns and traffic, video demo | **0** in 84 s | 2 in 111 s | **ML** |
+| Nonstop horns, same clip, video demo (one run each) | 0 in about 58 s | 2 in about 59 s | Leans ML |
 | Indian traffic clip, after the vote | 0 of 28 | 0 of 28 | Equal |
 | Same clip, single blocks before the vote | **3%** (4 of 115) | 10% (11 of 115) | **ML** |
 | **Overall scores, all live votes** (higher is better) | | | |
@@ -63,7 +63,7 @@ and limits are in [`docs/results.md`](docs/results.md).
 |---|---|---|
 | Music, singing, melodies | **ML, by far** | DSP's rule (a strong tone whose pitch slides within 300-1800 Hz) also fits melodies |
 | Ambulance and police sirens | **Similar** | 25 vs 26 of 28 votes said siren |
-| Indian traffic with horns | **ML** | Same on the measured clip (0 of 28 votes each), but nonstop horns in a video demo gave DSP 2 false alarms and ML none |
+| Indian traffic with horns | **Leans ML** | Same on the measured clip (0 of 28 votes each). On one nonstop-horn clip, played for about the same time to each, DSP gave 2 false alarms and ML none; one short run is not proof |
 | Speed, flash, RAM | **DSP** | 2.3x faster, 55% less flash, no 200 KB tensor arena |
 
 > **Note: electronic music that sounds like a siren.** The test included three

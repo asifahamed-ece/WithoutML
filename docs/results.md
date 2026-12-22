@@ -13,7 +13,7 @@ needs 3 of 4 blocks to agree.
 |---|---|---|---|
 | Ambulance and police sirens: votes saying siren | 25 of 28 (89%) | 26 of 28 (93%) | similar |
 | Indian traffic with horns: false alarms | 0 of 28 | 0 of 28 | same |
-| Video demo, dense horns and traffic: false alarms | **0** (in 84 s) | 2 (in 111 s) | ML |
+| Video demo, same nonstop-horn clip, one run each: false alarms | 0 (in about 58 s) | 2 (in about 59 s) | Leans ML |
 | Music wrongly called siren, lower is better (11 songs, 1x and 2x) | **4 of 123 (3%)** | 90 of 136 (66%) | ML |
 | Precision (all live decisions) | **86%** | 22% | ML |
 | F1 | **88%** | 36% | ML |
@@ -173,8 +173,8 @@ from the TFT screen in the videos. Both used the 3-of-4 vote.
 | | ML | DSP |
 |---|---|---|
 | Police siren | Detected | Detected |
-| False alarms on all horn and traffic clips | **0** in 84 s | 2 in 111 s |
-| False alarms on the "Non Stop Traffic Sound" clip, played to both | **0** in about 58 s | 2 in about 59 s |
+| False alarms on all horn and traffic clips (unequal time, do not compare) | 0 in 84 s | 2 in 111 s |
+| False alarms on the "Non Stop Traffic Sound" clip, played to both | 0 in about 58 s | 2 in about 59 s |
 
 Horns have evenly spaced harmonics, which DSP's comb looks for: one horn in the
 DSP video peaks at 1473, 1964, 2455 and 2946 Hz, about 491 Hz apart. A steady
