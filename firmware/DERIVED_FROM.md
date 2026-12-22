@@ -22,9 +22,6 @@
    - Rescue_Pulse_PIO/CMakeLists.txt          -> firmware/CMakeLists.txt
    - Rescue_Pulse_PIO/partitions_16MB.csv     -> firmware/partitions_16MB.csv
    - Rescue_Pulse_PIO/.gitignore              -> firmware/.gitignore
-   - Rescue_Pulse_PIO/include/README          -> firmware/include/README
-   - Rescue_Pulse_PIO/lib/README              -> firmware/lib/README
-   - Rescue_Pulse_PIO/test/README             -> firmware/test/README
  License: Apache-2.0 (see repo LICENSE)
  This tree is derived and must not be edited by hand except the files listed as intentionally modified:
    - src/main.c       (add CONFIG_RP_DETECTOR_ML / CONFIG_RP_DETECTOR_DSP switches)

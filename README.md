@@ -168,7 +168,7 @@ configs/         frozen tuned DSP parameters (dev-only tuning)
 firmware/        derived ESP32-S3 firmware (ML/DSP compile-time switch)
 reference/       pinned upstream info + asset lockfile
 results/         generated tables, plots, device metrics
-docs/            design spec, implementation plan, results report
+docs/            results report, test guide, block diagrams
 tests/           host tests (no network required)
 ```
 
